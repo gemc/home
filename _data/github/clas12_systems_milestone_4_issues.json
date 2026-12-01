@@ -154,6 +154,7 @@
     "repository_url": "https://api.github.com/repos/gemc/clas12-systems",
     "state": "closed",
     "state_reason": "completed",
+    "status": null,
     "sub_issues_summary": {
       "completed": 0,
       "percent_completed": 0,
@@ -318,6 +319,7 @@
     "repository_url": "https://api.github.com/repos/gemc/clas12-systems",
     "state": "open",
     "state_reason": null,
+    "status": null,
     "sub_issues_summary": {
       "completed": 0,
       "percent_completed": 0,
