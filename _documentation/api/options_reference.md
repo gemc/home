@@ -16,6 +16,7 @@ This page is generated from `gemc -h`. Click each item for help.<br/><br/>
 | [`printSystemsMaterials`](/home/documentation/api/options/printsystemsmaterials)<br/> | print the materials used in this simulation |
 | [`print_summary`](/home/documentation/api/options/print_summary)<br/> | print a timing summary at the end of the simulation (total wall-clock time, total time since beamOn, and the average event rate). On by default; disable with -print_summary=false. |
 | [`recordZeroEdep`](/home/documentation/api/options/recordzeroedep)<br/> | Record particle even if they do not deposit energy in the sensitive volumes |
+| [`runs_to_separate_files`](/home/documentation/api/options/runs_to_separate_files)<br/> | Write each conditions run to files with _run<run> before any thread suffix. Default: false; runs in this job append to the same output. Files are finalized at job shutdown. This applies to ordinary event/run outputs; SRO filenames are implementation-defined. |
 | [`save_all_ancestors`](/home/documentation/api/options/save_all_ancestors)<br/> | save initial information for hit-producing tracks and all their ancestors |
 | [`save_original_track`](/home/documentation/api/options/save_original_track)<br/> | save the original Geant4 track ID in each true-information hit |
 | [`showPhysics`](/home/documentation/api/options/showphysics)<br/> | Log Geant4 Physics Available Modules that can be used with the "phys_list" option and exit |

@@ -11,20 +11,21 @@ human_reviewed: false
 
 <br/>
 
-GEMC utilizza [PyVista](https://docs.pyvista.org/) per visualizzare la geometria del rivelatore
-direttamente da Python. La geometria può essere visualizzata in modo interattivo, esportata come file `.vtksz`
-per la visualizzazione sul web o renderizzata come screenshot.
-Consulta la [documentazione dell'API PyVista](/home/documentation/api/pyvista_api)
-per la documentazione di riferimento completa dell'API.
+GEMC usa [PyVista](https://docs.pyvista.org/) per visualizzare la geometria del rivelatore direttamente da Python.
+La geometria può essere visualizzata in modo interattivo, esportata come file `.vtksz` per la visualizzazione web
+o renderizzata come screenshot. Consulta la [documentazione dell'API PyVista](/home/documentation/api/pyvista_api)
+per una descrizione completa dell'API.
 
 <br/>
 
 ## Avvio rapido
 
-Copia l'esempio nella directory corrente:
+Copia l'esempio nella tua directory corrente:
+
+{% include notes/example-copy-note.md example="basic/pyvista" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/basic/pyvista .
+gemc-example basic/pyvista
 cd pyvista
 ./gemc_pyvista.py
 ```

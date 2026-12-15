@@ -6,44 +6,46 @@ lang: fr
 human_reviewed: false
 ---
 
-# Exemple des miroirs
+# Exemple de miroirs
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-Cet exemple met en valeur les surfaces optiques (« miroirs ») de GEMC. Trois électrons identiques de 1 GeV
-traversent un radiateur gazeux à faible indice, chacun visant le centre d'une plaque réflectrice. Les photons
-Cherenkov restent dans un cône étroit vers l'avant autour de chaque électron et atteignent la plaque de cet
-électron. Chaque plaque illustre une définition de miroir différente :
+Cet exemple illustre les surfaces optiques (« miroirs ») de GEMC. Trois électrons identiques de 1 GeV
+traversent un radiateur gazeux à faible indice de réfraction, chacun visant le centre d'une plaque réflectrice.
+Les photons Cherenkov restent dans un cône étroit dirigé vers l'avant autour de chaque électron et atteignent
+la plaque correspondante. Chaque plaque illustre une définition de miroir différente :
 
-* %%polished_metal%% - surface de type peau (skin surface) `dielectric_metal` / `polished` / `unified` avec une
-  table de réflectivité explicite : un miroir typique revêtu de métal ;
-* %%rough_metal%% - la même surface de type peau avec une finition `ground` : la réflexion se fait dans un lobe
-  spéculaire (%%specularlobe%% = 1) dont le flou est fixé par %%sigmaAlpha%% ;
-* %%semi_transparent%% - un miroir semi-réfléchissant défini comme **surface de bord** (border surface) entre le
-  radiateur et sa plaque : 60 % des photons sont réfléchis, 30 % sont transmis à travers la plaque
-  (%%transmittance%%) et 10 % sont absorbés.
+* %%polished_metal%% - surface d'enveloppe `dielectric_metal` / `polished` / `unified` avec une table de
+  réflectivité explicite : un miroir classique à revêtement métallique ;
+* %%rough_metal%% - la même surface d'enveloppe avec une finition `ground` : la réflexion se fait dans un
+  lobe spéculaire (%%specularlobe%% = 1) dont l'étalement est défini par %%sigmaAlpha%% ;
+* %%semi_transparent%% - un miroir semi-réfléchissant défini comme une **surface frontière** entre le
+  radiateur et sa plaque : 60 % des photons sont réfléchis, 30 % sont transmis à travers la
+  plaque (%%transmittance%%) et 10 % sont absorbés.
 
-Chaque plaque réfléchit ses photons vers son propre panneau détecteur de photons situé en amont (en utilisant la
-numérisation %%gPhotonDetector%% et dessiné dans la couleur de son miroir), de sorte que les panneaux voient des
-conditions identiques et que seule la réflexion diffère. Un quatrième panneau compte les photons transmis après
-qu'ils ont franchi un large espace derrière la plaque semi-transparente. Comptages relatifs de photons typiques
-(panneau plat = 1) :
+Chaque plaque renvoie ses photons vers son propre panneau de détection de photons situé en amont, qui utilise
+la digitisation %%gPhotonDetector%% et est représenté dans la couleur du miroir correspondant. Les panneaux
+sont ainsi soumis à des conditions identiques et seule la réflexion diffère. Un quatrième panneau compte les
+photons transmis après leur traversée d'un grand espace derrière la plaque semi-transparente. Nombres relatifs
+typiques de photons (panneau plat = 1) :
 
-| Panneau | Surface | Comptage relatif |
+| Panneau | Surface | Nombre relatif |
 |---|---|---|
-| plat (or) | polished, R = 0,90 | 1,00 |
-| rugueux (tomate) | lobe spéculaire, sigmaAlpha = 0,03 | environ 0,99 (image floue, légère fuite) |
-| semi (bleu) | réfléchi, R = 0,60 | environ 0,69 (= 0,60 / 0,90) |
-| derrière (bleu) | transmis, T = 0,30 | environ 0,37 (= 0,30 / 0,90) |
+| plat (doré) | polie, R = 0,90 | 1,00 |
+| rugueux (rouge tomate) | lobe spéculaire, sigmaAlpha = 0,03 | environ 0,99 (image floue, légère perte) |
+| semi (bleu) | réflexion, R = 0,60 | environ 0,69 (= 0,60 / 0,90) |
+| arrière (bleu) | transmission, T = 0,30 | environ 0,37 (= 0,30 / 0,90) |
 
 <br/>
 
 ## Démarrage rapide
 
 Copiez l'exemple dans votre répertoire courant.
-Pour créer la géométrie, exécuter 10 événements et produire des fichiers de sortie CSV :
+Pour créer la géométrie, simuler 10 événements et produire des fichiers de sortie CSV :
+
+{% include notes/example-copy-note.md example="optical/mirrors" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/optical/mirrors .
+gemc-example optical/mirrors
 cd mirrors
 ./mirrors.py
 gemc mirrors.yaml -n=10
@@ -54,18 +56,17 @@ gemc mirrors.yaml -n=10
 ## Géométrie
 
 La géométrie est définie dans `mirrors.py`. Le volume monde %%root%% contient un radiateur gazeux de 1 m^3
-(%%radiatorGas%%, un gaz de démonstration dont l'indice de réfraction est d'environ 1,001). À l'intérieur du
-radiateur :
+(%%radiatorGas%%, un gaz de démonstration d'indice de réfraction d'environ 1,001). À l'intérieur du radiateur :
 
-* trois plaques fines au milieu du radiateur : deux plaques en aluminium portant les miroirs de type peau, et la
-  plaque semi-transparente - faite de gaz radiateur afin que les photons transmis continuent sans être perturbés
-  - visée par la surface de bord %%semi_transparent%% ;
-* trois panneaux détecteurs de photons en amont, chacun aligné avec une plaque et dessiné dans la couleur de son
-  miroir, collectant les photons réfléchis par cette plaque ;
-* un long espace de transmission derrière la plaque semi-transparente, rempli d'un vide optique (indice de
-  réfraction 1) afin que l'électron ne rayonne aucune lumière Cherenkov dans l'espace et que l'on puisse voir
-  les photons transmis le traverser ;
-* un quatrième panneau à l'extrémité de l'espace, collectant les photons transmis.
+* trois plaques minces au milieu du radiateur : deux plaques d'aluminium portant les surfaces d'enveloppe
+  des miroirs, et la plaque semi-transparente, constituée du gaz du radiateur pour que les photons transmis
+  poursuivent leur trajet sans perturbation, à laquelle s'applique la surface frontière %%semi_transparent%% ;
+* trois panneaux de détection de photons en amont, chacun aligné avec une plaque et représenté dans la couleur
+  du miroir correspondant, qui recueillent les photons réfléchis par cette plaque ;
+* un long espace de transmission derrière la plaque semi-transparente, rempli d'un vide optique
+  (indice de réfraction 1) afin que l'électron n'y émette aucune lumière Cherenkov et que les photons
+  transmis puissent être observés pendant leur traversée ;
+* un quatrième panneau à l'extrémité de cet espace, qui recueille les photons transmis.
 
 Visualiseur interactif :
 
@@ -89,7 +90,7 @@ caption="Mirrors simulation with 1 generated event."
 
 ## Définitions des miroirs
 
-Chaque miroir est un `GMirror` publié aux côtés de la géométrie :
+Chaque miroir est un `GMirror` publié avec la géométrie :
 
 ```python
 polished = GMirror("polished_metal")
@@ -108,8 +109,8 @@ et les volumes y font référence par leur nom :
 plate.mirror = "polished_metal"
 ```
 
-Consultez la [documentation des miroirs](/home/documentation/optical/mirrors) pour la référence complète des
-champs.
+Consultez la [documentation sur les miroirs](/home/documentation/optical/mirrors) pour une description
+complète des champs.
 
 <br/>
 
@@ -130,9 +131,9 @@ G4World: created 3 optical surfaces, attached to 2 skin and 1 border logical sur
 ```
 
 
-## Tracés avec l'analyseur GEMC
+## Tracé avec l'analyseur GEMC
 
-Exécutez d'abord GEMC avec 10 événements. Le fichier YAML par défaut écrit les flux CSV de l'analyseur.
+Exécutez d'abord GEMC avec 10 événements. Le fichier YAML par défaut produit les flux CSV de l'analyseur.
 
 ```shell
 gemc mirrors.yaml -n=10
@@ -140,17 +141,17 @@ gemc mirrors.yaml -n=10
 
 ### y en fonction de x par panneau
 
-Les tracés ci-dessous répartissent les positions des impacts de photons optiques par %%panel%%. Le panneau de
-transmission arrière est présenté comme son propre tracé, et non fusionné avec le tracé du panneau réfléchi
-semi-transparent. Le comptage affiché sur chaque image correspond au nombre de lignes sélectionnées dans le flux
-d'informations vraies.
+Les graphiques ci-dessous répartissent les positions d'impact des photons optiques selon %%panel%%. Le panneau
+arrière qui recueille les photons transmis dispose de son propre graphique, distinct de celui du panneau
+recueillant les photons réfléchis par le miroir semi-transparent. Le nombre affiché sur chaque image correspond
+au nombre de lignes sélectionnées dans le flux de données de vérité de simulation.
 
 | | |
 |:---:|:---:|
-| ![flat panel y vs x][mirrors-flat-panel-yvsx] | ![rough panel y vs x][mirrors-rough-panel-yvsx] |
-| panneau réfléchi plat<br>comptages = 2 445 | panneau réfléchi rugueux<br>comptages = 2 269 |
-| ![semi panel y vs x][mirrors-semi-panel-yvsx] | ![back panel y vs x][mirrors-back-panel-yvsx] |
-| panneau réfléchi semi-transparent<br>comptages = 1 681 | panneau transmis arrière<br>comptages = 918 |
+| ![panneau plat : y en fonction de x][mirrors-flat-panel-yvsx] | ![panneau rugueux : y en fonction de x][mirrors-rough-panel-yvsx] |
+| panneau plat en réflexion<br>nombre = 2 445 | panneau rugueux en réflexion<br>nombre = 2 269 |
+| ![panneau semi-transparent : y en fonction de x][mirrors-semi-panel-yvsx] | ![panneau arrière : y en fonction de x][mirrors-back-panel-yvsx] |
+| panneau semi-transparent en réflexion<br>nombre = 1 681 | panneau arrière en transmission<br>nombre = 918 |
 
 [mirrors-flat-panel-yvsx]: /home/assets/images/examples/mirrors/flat_panel_y_vs_x.png
 [mirrors-rough-panel-yvsx]: /home/assets/images/examples/mirrors/rough_panel_y_vs_x.png

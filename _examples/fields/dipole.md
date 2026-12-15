@@ -17,8 +17,10 @@ checking the field association on a single volume and the visual field-line star
 
 Copy the example to your current directory, build the geometry database, and open the field display:
 
+{% include notes/example-copy-note.md example="fields/dipole" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/fields/dipole .
+gemc-example fields/dipole
 cd dipole
 ./dipole.py
 gemc dipole.yaml -gui

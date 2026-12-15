@@ -21,8 +21,10 @@ You can run this example in your browser: [![{{ example.title }}]({{ example.bad
 Copy the example to your current directory.
 To create the geometry, run 10 events, and produce ROOT and CSV output files:
 
+{% include notes/example-copy-note.md example="basic/simple_flux" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/simple_flux .
+gemc-example basic/simple_flux
 cd simple_flux
 ./simple_flux.py
 gemc simple_flux.yaml -n=10

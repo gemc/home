@@ -18,7 +18,7 @@ release_notes: https://github.com/gemc/src/releases
 prelease_notes: https://github.com/gemc/pygemc/releases
 crelease_notes: https://github.com/gemc/clas12-systems/releases
 binary_tag: dev
-binary_geant4_tag: 11.4.3
+binary_geant4_tag: 11.5.0
 path_prefix: /path/to/gemc
 docker_local_mount: ~/mywork
 docker_remote_mount: /mywork
@@ -59,6 +59,7 @@ these tools and catalogs. GUI language is detected automatically, with an option
 
 - [Install the Python API](#install-the-python-api)
 - [Download a precompiled binary distribution](#download-a-precompiled-binary-distribution)
+- [Copy an installed example](#copy-an-installed-example)
 - [Build from source](#build-from-source)
 - [Run in a Docker container](#run-in-a-docker-container)
 - [Run using Apptainer](#run-using-apptainer)
@@ -79,9 +80,12 @@ these tools and catalogs. GUI language is detected automatically, with an option
 Use Python 3.10-3.14 in a virtual environment for direct `pip` installs. On macOS, use
 `brew install python@3.14` and select `python3.14` instead of an unversioned `python3` when creating it.
 
-Upcoming with the next release: pygemc declares Python `>=3.10,<3.15`. Its Meson subproject manages
+Upcoming with the next release: pygemc supports Python 3.10-3.15 (`>=3.10,<3.16`). Its Meson subproject manages
 both Python environments for GEMC and CLAS12 systems, selects a supported installed interpreter,
-and installs the dependencies during `meson install`. `pymeshlab` remains required.
+and installs the core dependencies during `meson install`. Mesh repair and robust boolean previews
+require the optional `mesh` extra (`python -m pip install "pygemc[mesh]"`). Use a compatible Python
+interpreter for this extra when pymeshlab has no distribution for your version/platform; without it,
+boolean previews warn and use the less reliable VTK fallback.
 
 Create and activate the environment:
 
@@ -321,6 +325,22 @@ test_gdynamic_plugin_load
 test_gdata_event_verbose
 ```
 
+
+<br/>
+
+## Copy an installed example
+
+The `gemc-example` helper ships with GEMC source installs and binary distributions. It requires Python 3;
+the geometry scripts also require `pygemc` in your active Python environment.
+
+{% include notes/example-copy-note.md example="basic/b1" %}
+
+```shell
+gemc-example basic/b1
+cd b1
+./b1.py
+gemc b1.yaml -n=10
+```
 
 <br/>
 

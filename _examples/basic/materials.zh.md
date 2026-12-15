@@ -11,21 +11,24 @@ human_reviewed: false
 
 <br/>
 
-本示例演示了在 GEMC 中定义材料的四种方式：使用 Geant4 内置材料、按原子数由元素组合材料、
-按质量分数由现有材料组合材料，以及为闪烁或切伦科夫辐射添加光学属性。
+本示例演示了在 GEMC 中定义材料的四种方式：使用 Geant4 内置材料、
+按原子数由元素组成材料、按质量分数由现有材料组成材料，
+以及添加用于闪烁或切伦科夫辐射的光学属性。
 
 <br/>
 
 {% assign example = site.data.examples | where: "title", "Materials" | first %}
 你可以在浏览器中运行本示例：[![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
 
-## 快速上手
+## 快速开始
 
 将示例复制到当前目录。
-创建几何并运行 10 个事件：
+创建几何体并运行 10 个事例：
+
+{% include notes/example-copy-note.md example="basic/material" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/basic/material .
+gemc-example basic/material
 cd material
 ./materials.py
 gemc materials.yaml -n=10
@@ -33,13 +36,13 @@ gemc materials.yaml -n=10
 
 <br/>
 
-## 几何
+## 几何体
 
-几何在 `materials.py` 中定义。
+几何体定义在 `materials.py` 中。
 
-世界体（一个名为 %%root%% 的盒状几何体）包含沿 z 轴放置的五个相同的圆管。
-所有圆管形状相同：直径 10 cm，厚 1 cm，从 z = 0 开始，彼此间隔 3 cm。
-它们只在颜色和材料定义上有所不同：
+世界体（一个名为 %%root%% 的长方体）中包含五个沿 z 轴放置的相同圆管。
+所有圆管的形状均相同：直径 10 cm，厚 1 cm，从 z = 0 开始排列，彼此间隔 3 cm。
+它们仅在颜色和材料定义上有所不同：
 
 | 圆管 | 几何体名称 | 材料 | 定义方法 |
 |------|-------------|----------|-------------------|
@@ -47,7 +50,7 @@ gemc materials.yaml -n=10
 | 2 | %%tube_water%% | %%custom_water%% | 分子组成（H2O） |
 | 3 | %%tube_mixture%% | %%air_water_mixture%% | 质量分数（80% 空气，20% 水） |
 | 4 | %%tube_scintillator%% | %%my_scintillator%% | 具有闪烁属性的类 NaI 材料 |
-| 5 | %%tube_optical%% | %%optical_glass%% | 具有折射率的 SiO2 |
+| 5 | %%tube_optical%% | %%optical_glass%% | 设置了折射率的 SiO2 |
 
 
 交互式查看器：
@@ -70,19 +73,19 @@ gemc materials.yaml -n=10
 
 最简单的情况：将
 [Geant4 材料数据库](https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/Appendix/materialNames.html)
-中的名称直接赋给 `gvolume.material`：
+中的名称直接赋值给 `gvolume.material`：
 
 ```python
 tube1.material = "G4_C"
 ```
 
-无需 `GMaterial` 对象；GEMC 会在运行时解析该名称。
+无需创建 `GMaterial` 对象；GEMC 会在运行时解析该名称。
 
 <br/>
 
 ### 圆管 2 — 分子组成
 
-使用 `GMaterial` 和 `addNAtoms` 指定化学式中的原子及其数量：
+使用 `GMaterial` 和 `addNAtoms` 指定化学式中的原子种类及其数量：
 
 ```python
 water = GMaterial("custom_water")
@@ -115,8 +118,8 @@ mixture.publish(cfg)
 
 ### 圆管 4 — 闪烁属性
 
-设置 `photonEnergy` 及各闪烁字段以启用光学光子发射。
-所有随能量变化的量必须与 `photonEnergy` 具有相同数量的条目：
+设置 `photonEnergy` 和闪烁相关字段，以启用光学光子发射。
+所有随能量变化的量，其条目数必须与 `photonEnergy` 的条目数相同：
 
 ```python
 scintillator = GMaterial("my_scintillator")
@@ -140,9 +143,9 @@ scintillator.publish(cfg)
 
 ### 圆管 5 — 折射率（切伦科夫）
 
-设置 `photonEnergy`、`indexOfRefraction`，以及可选的 `absorptionLength`，
-以在材料中启用切伦科夫辐射。这与
-[切伦科夫示例](/home/examples/optical/cherenkov) 中采用的方式一致：
+设置 `photonEnergy`、`indexOfRefraction`，并可选地设置 `absorptionLength`，以启用
+材料中的切伦科夫辐射。这与
+[切伦科夫示例](/home/examples/optical/cherenkov) 中采用的方法一致：
 
 ```python
 optical_glass = GMaterial("optical_glass")
@@ -157,9 +160,10 @@ optical_glass.publish(cfg)
 
 <br/>
 
-## 物理列表
+## 物理过程列表
 
-在 YAML 文件中选择了 `FTFP_BERT + G4OpticalPhysics`，以便追踪来自闪烁和切伦科夫辐射的光学光子。
+在 YAML 文件中选择了 `FTFP_BERT + G4OpticalPhysics`，以便跟踪
+闪烁和切伦科夫辐射产生的光学光子。
 
 ```yaml
 phys_list: FTFP_BERT + G4OpticalPhysics
@@ -169,7 +173,7 @@ phys_list: FTFP_BERT + G4OpticalPhysics
 
 <br/>
 
-## 生成器
+## 粒子发生器
 
 粒子的运动学参数在 YAML 文件中定义：
 
@@ -183,11 +187,11 @@ gparticle:
     multiplicity: 1
 ```
 
-更多信息另见[内部生成器文档]( /home/documentation/generator/internal )。
+更多信息另请参阅[内部发生器文档]( /home/documentation/generator/internal )。
 
 <br/>
 
-## 用法
+## 使用方法
 
 ### 构建探测器
 
@@ -195,7 +199,7 @@ gparticle:
 ./materials.py
 ```
 
-更多信息另见[构建几何]( /home/documentation/geometry/geometry_building )。
+更多信息另请参阅[构建几何体]( /home/documentation/geometry/geometry_building )。
 
 <br/>
 
@@ -205,19 +209,19 @@ gparticle:
 gemc materials.yaml -n=10
 ```
 
-场景标注和装饰保存在 `annotations.yaml` 中。单独运行主 YAML 可获得简洁的视图，
-或同时传入两个 YAML 文件以包含标签和比例尺装饰：
+场景注释和装饰保存在 `annotations.yaml` 中。单独运行主 YAML 文件可获得简洁的视图，
+或同时传入两个 YAML 文件以显示标签和比例尺装饰：
 
 ```shell
 gemc materials.yaml -n=10
 gemc materials.yaml annotations.yaml -n=10
 ```
 
-添加 `-gui` 可交互式运行。
+添加 `-gui` 以交互方式运行。
 
 <br/>
 
-## 运行事件
+## 运行事例
 
 {% include figure.html
 src="/assets/images/examples/materials/gemc_view.png"
@@ -228,7 +232,7 @@ caption="Materials simulation: particles traversing the material samples."
 
 ## 输出
 
-在 YAML 文件中配置了两个输出流：
+YAML 文件中配置了两个输出流：
 
 ```yaml
 gstreamer:
@@ -236,4 +240,4 @@ gstreamer:
     filename: material
 ```
 
-更多信息另见[输出文档]( /home/documentation/output )。
+更多信息另请参阅[输出文档]( /home/documentation/output )。

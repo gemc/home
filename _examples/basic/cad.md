@@ -21,8 +21,10 @@ irradiation time.
 Copy the example to your current directory. To upload the CAD definitions, run 200 events producing
 CSV output, and plot the dose in each organ:
 
+{% include notes/example-copy-note.md example="basic/cad" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/cad .
+gemc-example basic/cad
 cd cad
 ./cad.py
 gemc cad.yaml -n=200

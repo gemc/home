@@ -11,8 +11,7 @@ human_reviewed: false
 
 <br/>
 
-Cet exemple utilise la numérisation %%flux%% pour enregistrer les informations de vérité et les informations
-numérisées dans la sortie.
+Cet exemple utilise la numérisation %%flux%% pour enregistrer les informations vraies et numérisées dans la sortie.
 
 {% assign example = site.data.examples | where: "title", "Simple Flux" | first %}
 
@@ -25,8 +24,10 @@ Vous pouvez exécuter cet exemple dans votre navigateur : [![{{ example.title }}
 Copiez l'exemple dans votre répertoire courant.
 Pour créer la géométrie, exécuter 10 événements et produire des fichiers de sortie ROOT et CSV :
 
+{% include notes/example-copy-note.md example="basic/simple_flux" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/simple_flux .
+gemc-example basic/simple_flux
 cd simple_flux
 ./simple_flux.py
 gemc simple_flux.yaml -n=10
@@ -60,7 +61,7 @@ Visualiseur interactif :
 
 ## Liste de physique
 
-`QBBC` est utilisée par défaut et sélectionnée dans le fichier YAML avec `phys_list: QBBC`.
+`QBBC` est utilisée par défaut, sélectionnée dans le fichier YAML avec `phys_list: QBBC`.
 
 {% include notes/physics-list-note.md %}
 
@@ -81,28 +82,27 @@ gparticle:
     multiplicity: 10
 ```
 
-Consultez également la [documentation du générateur interne]( /home/documentation/generator/internal )
-pour plus d'informations.
+Consultez également la [documentation du générateur interne]( /home/documentation/generator/internal ) pour plus d'informations.
 
 <br/>
 
 
 ## Numérisation
 
-La sensibilité de %%FluxPlane%% est définie dans `simple_flux.py` par la numérisation %%flux%%
-(l'une des routines prédéfinies disponibles dans GEMC), avec l'identifiant %%flux_plane = 1%%.
+La sensibilité de %%FluxPlane%% est définie par la numérisation %%flux%% (l'une des routines intégrées à GEMC)
+dans `simple_flux.py`, avec l'identifiant %%flux_plane = 1%%.
 
 ```python
 gvolume.digitization = "flux"
 gvolume.set_identifier("flux_plane", 1)
 ```
 
-Dans ce cas, %%identifier%% contient un seul nom : %%flux_plane%%.
+Dans ce cas, l'%%identifier%% contient un seul nom : %%flux_plane%%.
 
-Consultez la [documentation du flux]( /home/documentation/sensitivity/flux ) pour plus d'informations.
+Consultez la [documentation sur le flux]( /home/documentation/sensitivity/flux ) pour plus d'informations.
 
 
-En plus des variables numérisées, les informations de vérité sont enregistrées dans le flux de sortie.
+En plus des variables numérisées, les informations vraies sont enregistrées dans le flux de sortie.
 
 {% include notes/true_info-note.md %}
 
@@ -113,26 +113,23 @@ En plus des variables numérisées, les informations de vérité sont enregistr�
 
 ### Construction du détecteur
 
-Utilisez le script Python `simple_flux.py` pour construire le détecteur. Par défaut, la configuration est stockée
-dans un fichier SQLite nommé `gemc.db`. Les options en ligne de commande permettent de définir le type de base de
-données, les variations et le numéro de run.
+Utilisez le script Python `simple_flux.py` pour construire le détecteur. La configuration est stockée par défaut
+dans un fichier SQLite nommé `gemc.db`. Les options en ligne de commande définissent le type de base de données, les variations et le numéro de run.
 
-Consultez également la [documentation sur la construction de la géométrie]( /home/documentation/geometry/geometry_building )
-pour plus d'informations.
+Consultez également la [documentation sur la construction de la géométrie]( /home/documentation/geometry/geometry_building ) pour plus d'informations.
 
 
 <br/>
 
 ### Exécution de GEMC
 
-Le fichier `simple_flux.yaml` permet d'exécuter la configuration. Ajoutez `-gui` pour une exécution interactive :
+Le fichier `simple_flux.yaml` permet d'exécuter la simulation. Ajoutez `-gui` pour l'exécuter en mode interactif :
 
 ```shell
 gemc simple_flux.yaml -gui
 ```
 
-Modifiez `simple_flux.yaml` selon vos besoins, en particulier pour ajouter des particules, contrôler le nombre de
-threads ou modifier la sortie.
+Modifiez `simple_flux.yaml` selon vos besoins, notamment pour ajouter des particules, régler le nombre de threads ou modifier la sortie.
 
 <br/>
 
@@ -159,12 +156,12 @@ Comme %%flux%% est une numérisation par événement, GEMC produira un fichier d
 Pour les fichiers ROOT, vous pouvez utiliser `hadd` pour fusionner les fichiers.
 
 
-Consultez également la [documentation sur les sorties]( /home/documentation/output ) pour plus d'informations.
+Consultez également la [documentation sur la sortie]( /home/documentation/output ) pour plus d'informations.
 
 
 <br/>
 
-## Tracé avec l'analyseur GEMC
+## Tracé de graphiques avec l'analyseur GEMC
 
 Exécutez d'abord GEMC avec 10 000 événements. Le fichier YAML par défaut écrit les flux CSV de l'analyseur.
 
@@ -172,22 +169,22 @@ Exécutez d'abord GEMC avec 10 000 événements. Le fichier YAML par défaut éc
 gemc simple_flux.yaml -n=10000
 ```
 
-Tracez l'énergie totale déposée par hit :
+Tracez l'énergie totale déposée par impact :
 
 ```shell
 gemc-analyzer simple_flux_t0_digitized.csv totEdep --kind csv
 ```
 
-![simple_flux : énergie totale déposée par hit][simple_flux-analyzer_totEdep]{:width="70%"}
+![simple_flux : énergie totale déposée par impact][simple_flux-analyzer_totEdep]{:width="70%"}
 
 [simple_flux-analyzer_totEdep]: /home/assets/images/examples/simple_flux/analyzer_totEdep.png
 
-Tracez l'énergie vraie associée à la trajectoire de la particule :
+Tracez l'énergie vraie de la particule le long de sa trajectoire :
 
 ```shell
 gemc-analyzer simple_flux_t0_true_info.csv E --kind csv --data true_info
 ```
 
-![simple_flux : énergie vraie associée à la trajectoire de la particule][simple_flux-analyzer_true_energy]{:width="70%"}
+![simple_flux : énergie vraie de la particule le long de sa trajectoire][simple_flux-analyzer_true_energy]{:width="70%"}
 
 [simple_flux-analyzer_true_energy]: /home/assets/images/examples/simple_flux/analyzer_true_energy.png

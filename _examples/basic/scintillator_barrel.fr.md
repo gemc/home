@@ -11,10 +11,10 @@ human_reviewed: false
 
 <br/>
 
-Cet exemple construit un détecteur cylindrique à scintillateur en tonneau composé de 48 lattes trapézoïdales
-disposées en anneau complet. Il illustre l'API `distribute_on_circle` servant à répliquer un
-volume à intervalles angulaires réguliers autour d'un cercle et montre comment dimensionner les
-lattes pour que les faces adjacentes soient quasi jointives.
+Cet exemple construit un détecteur cylindrique en tonneau composé de 48 lattes scintillantes
+trapézoïdales disposées en un anneau complet. Il illustre l'API `distribute_on_circle`, qui permet de
+répliquer un volume à intervalles angulaires réguliers autour d'un cercle, et montre comment dimensionner
+les lattes pour que les faces adjacentes soient presque jointives.
 
 
 {% assign example = site.data.examples | where: "title", "Scintillator Barrel" | first %}
@@ -27,8 +27,10 @@ Vous pouvez exécuter cet exemple dans votre navigateur : [![{{ example.title }}
 Copiez l'exemple dans votre répertoire courant.
 Pour créer la géométrie et exécuter 3 événements :
 
+{% include notes/example-copy-note.md example="basic/scintillator_barrel" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/scintillator_barrel .
+gemc-example basic/scintillator_barrel
 cd scintillator_barrel
 ./scintillator_barrel.py
 gemc scintillator_barrel.yaml
@@ -41,19 +43,19 @@ gemc scintillator_barrel.yaml
 La géométrie est définie dans `scintillator_barrel.py`. Le monde (une boîte nommée %%root%%) contient
 48 volumes %%paddle%% identiques disposés en anneau :
 
-- Chaque %%paddle%% est un solide trapézoïdal général `G4Trap` (%%G4_PLASTIC_SC_VINYLTOLUENE%%) dont la
-  face la plus large est orientée radialement vers l'extérieur et la face la plus étroite vers l'axe du faisceau.
-- Les lattes sont dimensionnées avec la formule de la corde afin que les faces externes adjacentes
+- Chaque %%paddle%% est un trapèze général `G4Trap` (%%G4_PLASTIC_SC_VINYLTOLUENE%%) dont la face
+  la plus large est orientée radialement vers l'extérieur et la face la plus étroite vers l'axe du faisceau.
+- Les lattes sont dimensionnées à l'aide de la formule de la corde pour que les faces extérieures adjacentes
   soient jointives :
-  - demi-largeur externe : `pX  = (radius + pY) × sin(π/n)`
-  - demi-largeur interne : `pLTX = (radius − pY) × sin(π/n)`
-- `distribute_on_circle(n=48, radius=400 mm, align=True, axis='z')` place et fait pivoter chaque
-  copie autour de l'axe z par pas égaux de 7,5°.
+  - demi-largeur extérieure : `pX  = (radius + pY) × sin(π/n)`
+  - demi-largeur intérieure : `pLTX = (radius − pY) × sin(π/n)`
+- `distribute_on_circle(n=48, radius=400 mm, align=True, axis='z')` place chaque copie et la fait tourner
+  autour de l'axe z par pas angulaires égaux de 7,5°.
 
-Consultez la documentation [Fonctions utilitaires de structure](/home/documentation/geometry/structure) pour
-la référence complète de l'API `distribute_on_circle` et la géométrie de dimensionnement.
+Consultez la documentation des [fonctions utilitaires de structure](/home/documentation/geometry/structure)
+pour la référence complète de l'API `distribute_on_circle` et les relations géométriques de dimensionnement.
 
-Visualiseur interactif (tonneau complet de 48 lattes) :
+Visionneuse interactive (tonneau complet de 48 lattes) :
 
 <iframe
   src="{{ site.baseurl }}/assets/vtkjs-viewer.html?fileURL={{ site.baseurl }}/assets/images/examples/scintillator_barrel/scintillator_barrel.vtksz"
@@ -68,7 +70,7 @@ Visualiseur interactif (tonneau complet de 48 lattes) :
 
 ## Liste de physique
 
-`QBBC` est utilisée par défaut, sélectionnée dans le fichier YAML avec `phys_list: QBBC`.
+La liste `QBBC` est utilisée par défaut ; elle est sélectionnée dans le fichier YAML avec `phys_list: QBBC`.
 
 {% include notes/physics-list-note.md %}
 
@@ -87,7 +89,8 @@ gparticle:
     multiplicity: 3
 ```
 
-Consultez aussi la [documentation du générateur interne]( /home/documentation/generator/internal ) pour en savoir plus.
+Consultez également la [documentation du générateur interne]( /home/documentation/generator/internal )
+pour plus d'informations.
 
 <br/>
 
@@ -101,15 +104,15 @@ paddle.digitization = "flux"
 v.set_identifier("paddle", i)
 ```
 
-Consultez la [documentation Flux]( /home/documentation/sensitivity/flux ) pour plus d'informations.
+Consultez la [documentation de Flux]( /home/documentation/sensitivity/flux ) pour plus d'informations.
 
 <br/>
 
 ## L'API `distribute_on_circle`
 
-La méthode `distribute_on_circle` de `GVolume` réplique le volume modèle `n` fois
-autour d'un cercle de rayon `radius` donné. Avec `align=True`, chaque copie subit en plus une rotation
-autour de l'axe choisi selon sa position angulaire φᵢ, ce qui maintient le repère local de chaque latte
+La méthode `distribute_on_circle` de `GVolume` réplique le volume modèle `n` fois autour d'un cercle
+de rayon `radius` donné. Avec `align=True`, chaque copie subit également une rotation autour de l'axe
+choisi, d'un angle égal à sa position angulaire φᵢ, ce qui maintient le repère local de chaque latte
 aligné radialement :
 
 ```python
@@ -118,9 +121,10 @@ for i, v in enumerate(paddle.distribute_on_circle(n, radius, align=True, axis='z
     v.publish(cfg)
 ```
 
-La méthode renvoie une liste de copies `GVolume` indépendantes, une par pas angulaire, chacune nommée
+La méthode renvoie une liste de copies indépendantes de `GVolume`, une par pas angulaire, chacune nommée
 `<name>_i` et positionnée en `(radius·cos φᵢ, radius·sin φᵢ, 0)`.
-Référence complète de l'API : [Fonctions utilitaires de structure](/home/documentation/geometry/structure).
+La référence complète de l'API figure dans la documentation des
+[fonctions utilitaires de structure](/home/documentation/geometry/structure).
 
 <br/>
 
@@ -128,31 +132,33 @@ Référence complète de l'API : [Fonctions utilitaires de structure](/home/docu
 
 ### Construction du détecteur
 
-Utilisez le script Python `scintillator_barrel.py` pour construire le détecteur. Par défaut, la configuration
-est stockée dans un fichier SQLite nommé `gemc.db`. Des options en ligne de commande permettent de définir le
-type de base de données, les variations et le numéro de run.
+Utilisez le script Python `scintillator_barrel.py` pour construire le détecteur. Par défaut, la
+configuration est stockée dans un fichier SQLite nommé `gemc.db`. Les options de ligne de commande
+permettent de définir le type de base de données, les variantes et le numéro de run.
 
-Pour en savoir plus, consultez aussi [Construction de la géométrie]( /home/documentation/geometry/geometry_building ).
+Consultez également la documentation sur la
+[construction de la géométrie]( /home/documentation/geometry/geometry_building ) pour plus d'informations.
 
 <br/>
 
 ### Exécution de GEMC
 
-Le fichier `scintillator_barrel.yaml` lance la simulation. Ajoutez `-gui` pour l'exécuter de manière interactive :
+Le fichier `scintillator_barrel.yaml` permet d'exécuter la simulation. Ajoutez `-gui` pour l'exécuter
+en mode interactif :
 
 ```shell
 gemc scintillator_barrel.yaml -gui
 ```
 
-Modifiez `scintillator_barrel.yaml` selon vos besoins, en particulier pour changer le nombre d'événements,
-ajouter des threads ou sélectionner les formats de sortie.
+Modifiez `scintillator_barrel.yaml` selon vos besoins, en particulier pour changer le nombre
+d'événements, ajouter des threads ou sélectionner les formats de sortie.
 
 <br/>
 
 ## Exécution des événements
 
-La vue ci-dessous montre le tonneau de face après un événement, avec 3 protons émis radialement
-vers l'extérieur à θ = 90°. Chaque proton traverse une latte de scintillateur.
+La vue ci-dessous montre le tonneau vu en bout après un événement, avec 3 protons émis radialement
+vers l'extérieur à θ = 90°. Chaque proton traverse une latte scintillante.
 
 {% include figure.html
 src="/assets/images/examples/scintillator_barrel/gemc_view.png"
@@ -164,7 +170,7 @@ travel radially outward, each depositing energy in one paddle."
 
 ## Sortie
 
-L'option %%gstreamer%% sélectionne les noms de fichiers de sortie et le format :
+L'option %%gstreamer%% sélectionne les noms des fichiers de sortie et le format :
 
 ```yaml
 gstreamer:
@@ -172,11 +178,11 @@ gstreamer:
     filename: barrel
 ```
 
-Consultez également la [documentation sur les sorties]( /home/documentation/output ) pour plus d'informations.
+Consultez également la [documentation des sorties]( /home/documentation/output ) pour plus d'informations.
 
 <br/>
 
-## Tracé de graphiques avec l'analyseur GEMC
+## Tracé avec l'analyseur GEMC
 
 Exécutez d'abord GEMC avec 1 000 événements. Le fichier YAML par défaut écrit les flux CSV de l'analyseur.
 
@@ -184,22 +190,22 @@ Exécutez d'abord GEMC avec 1 000 événements. Le fichier YAML par défaut écr
 gemc scintillator_barrel.yaml -n=1000
 ```
 
-Tracez l'énergie totale déposée par hit :
+Tracez l'énergie totale déposée par impact :
 
 ```shell
 gemc-analyzer barrel_t0_digitized.csv totEdep --kind csv
 ```
 
-![scintillator_barrel : énergie totale déposée par hit][scintillator_barrel-analyzer_totEdep]{:width="70%"}
+![scintillator_barrel : énergie totale déposée par impact][scintillator_barrel-analyzer_totEdep]{:width="70%"}
 
 [scintillator_barrel-analyzer_totEdep]: /home/assets/images/examples/scintillator_barrel/analyzer_totEdep.png
 
-Tracez l'énergie vraie de la particule le long de sa trajectoire :
+Tracez l'énergie vraie associée à la trajectoire de la particule :
 
 ```shell
 gemc-analyzer barrel_t0_true_info.csv E --kind csv --data true_info
 ```
 
-![scintillator_barrel : énergie vraie de la trajectoire de la particule][scintillator_barrel-analyzer_true_energy]{:width="70%"}
+![scintillator_barrel : énergie vraie de la trajectoire][scintillator_barrel-analyzer_true_energy]{:width="70%"}
 
 [scintillator_barrel-analyzer_true_energy]: /home/assets/images/examples/scintillator_barrel/analyzer_true_energy.png

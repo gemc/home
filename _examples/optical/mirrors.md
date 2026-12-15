@@ -39,8 +39,10 @@ after they cross a large gap behind the semi-transparent plate. Typical relative
 Copy the example to your current directory.
 To create the geometry, run 10 events, and produce CSV output files:
 
+{% include notes/example-copy-note.md example="optical/mirrors" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/optical/mirrors .
+gemc-example optical/mirrors
 cd mirrors
 ./mirrors.py
 gemc mirrors.yaml -n=10

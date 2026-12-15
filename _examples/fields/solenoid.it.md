@@ -6,11 +6,11 @@ lang: it
 human_reviewed: false
 ---
 
-# Esempio di Mappa di Campo ASCII per Solenoide
+# Esempio di mappa di campo ASCII di un solenoide
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-Questo esempio di campo mostra una mappa di campo ASCII cilindrica caricata tramite il plugin di campo `asciimap`.
-Il file della mappa è volutamente piccolo, in modo che l'esempio sia facile da ispezionare e modificare.
+Questo esempio mostra una mappa di campo ASCII cilindrica caricata tramite il plugin di campo `asciimap`.
+Il file della mappa è volutamente piccolo, così l'esempio è facile da esaminare e modificare.
 
 {% assign example = site.data.examples | where: "title", "Solenoid ASCII Field Map" | first %}
 
@@ -18,10 +18,12 @@ Il file della mappa è volutamente piccolo, in modo che l'esempio sia facile da 
 
 ## Avvio rapido
 
-Copia l'esempio nella tua directory corrente, costruisci il database della geometria e apri la visualizzazione del campo:
+Copia l'esempio nella directory corrente, crea il database della geometria e apri la visualizzazione del campo:
+
+{% include notes/example-copy-note.md example="fields/solenoid" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/fields/solenoid .
+gemc-example fields/solenoid
 cd solenoid
 ./solenoid.py
 gemc solenoid.yaml -gui
@@ -31,8 +33,8 @@ gemc solenoid.yaml -gui
 
 ## Geometria
 
-La geometria è definita in `solenoid.py`. Il volume world %%root%% contiene un tubo trasparente,
-%%solenoid_field_tube%%, con la sua proprietà %%mfield%% impostata a %%solenoid%%.
+La geometria è definita in `solenoid.py`. Il volume mondo %%root%% contiene un tubo trasparente,
+%%solenoid_field_tube%%, con la proprietà %%mfield%% impostata a %%solenoid%%.
 
 <br/>
 
@@ -61,7 +63,7 @@ componenti trasversale e longitudinale del campo in tesla.
 
 {% include figure.html
 src="/assets/images/examples/solenoid/gemc_view.png"
-caption="Visualizzazione della mappa ASCII del solenoide: un tubo trasparente con linee di campo da una mappa cilindrica."
+caption="Solenoid ASCII-map display: a transparent tube with field lines from a cylindrical map."
 %}
 
 <br/>
@@ -69,7 +71,7 @@ caption="Visualizzazione della mappa ASCII del solenoide: un tubo trasparente co
 ## Utilizzo
 
 Il file `solenoid.yaml` imposta `n: 0`, quindi non è necessario alcun `/run/beamOn` per questa scena di
-visualizzazione. Aggiungi `-fieldAt` per ispezionare il campo configurato in un punto:
+visualizzazione. Aggiungi `-fieldAt` per esaminare il campo configurato in un punto:
 
 ```shell
 gemc solenoid.yaml -fieldAt="1*m 0*m 0*m"

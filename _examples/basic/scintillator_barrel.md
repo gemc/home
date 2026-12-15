@@ -24,8 +24,10 @@ You can run this example in your browser: [![{{ example.title }}]({{ example.bad
 Copy the example to your current directory.
 To create the geometry and run 3 events:
 
+{% include notes/example-copy-note.md example="basic/scintillator_barrel" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/scintillator_barrel .
+gemc-example basic/scintillator_barrel
 cd scintillator_barrel
 ./scintillator_barrel.py
 gemc scintillator_barrel.yaml

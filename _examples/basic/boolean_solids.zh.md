@@ -11,19 +11,21 @@ human_reviewed: false
 
 <br/>
 
-本示例演示 GEMC 的布尔实体运算。它利用未放置的组件几何体构建三个已放置的实体：
-一块通过差集运算得到的带孔板、一个通过并集运算得到的十字形实体，以及一个
-通过对两个球体取交集得到的透镜形实体。
+本示例演示 GEMC 的布尔实体运算。它使用未放置的组成几何体构建三个已放置的实体：
+通过差集运算得到的带孔平板、通过并集运算得到的十字形实体，以及
+通过两个球体的交集运算得到的透镜形实体。
 
 <br/>
 
 ## 快速开始
 
 将示例复制到当前目录。
-要创建几何模型并运行 10 个事件，请执行：
+创建几何并运行 10 个事件：
+
+{% include notes/example-copy-note.md example="basic/boolean_solids" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/basic/boolean_solids .
+gemc-example basic/boolean_solids
 cd boolean_solids
 ./boolean_solids.py
 gemc boolean_solids.yaml -n=10
@@ -33,19 +35,19 @@ gemc boolean_solids.yaml -n=10
 
 ## 几何
 
-几何模型在 `boolean_solids.py` 中定义。
+几何在 `boolean_solids.py` 中定义。
 
-世界体（一个名为 %%root%% 的盒形体）包含三个可见的布尔几何体：
+世界体（一个名为 %%root%% 的长方体）包含三个可见的布尔几何体：
 
-| 几何体 | 运算 | 组件 |
+| 几何体 | 运算 | 组成几何体 |
 |--------|-----------|------------|
 | %%plate_with_hole%% | 差集 | %%plate_box - plate_hole%% |
 | %%cross%% | 并集 | %%bar + bar_rotated%% |
 | %%lens%% | 交集 | %%sphere_one * sphere_two%% |
 
-组件几何体使用特殊材料 %%Component%%。它们定义布尔表达式的操作数，
-但不会作为可见的探测器几何体放置。生成的布尔几何体与其他 `GVolume` 一样
-进行放置，并具有各自的材料、颜色、位置和旋转。
+组成几何体使用特殊材料 %%Component%%。它们定义布尔表达式的操作数，
+但不会作为可见的探测器几何体放置。生成的布尔几何体
+与其他 `GVolume` 一样进行放置，并具有各自的材料、颜色、位置和旋转。
 
 交互式查看器：
 
@@ -72,15 +74,15 @@ cross.solidsOpr = 'bar + bar_rotated'
 lens.solidsOpr = 'sphere_one * sphere_two'
 ```
 
-第一个操作数以自身原点为基准进行求值。第二个操作数使用自身相对于
-第一个操作数的位置和旋转。例如，%%plate_hole%% 在从 %%plate_box%% 中减去之前
-先偏移 30 mm，因此孔洞不在板的中心。
+第一个操作数在其自身原点处参与运算。第二个操作数则使用相对于第一个操作数的位置和
+旋转。例如，%%plate_hole%% 在从 %%plate_box%% 中减去之前
+会先平移 30 mm，因此孔洞偏离中心。
 
 <br/>
 
 ## 生成器
 
-粒子的运动学参数在 YAML 文件中定义：
+粒子运动学参数在 YAML 文件中定义：
 
 ```yaml
 gparticle:
@@ -92,7 +94,7 @@ gparticle:
     randomVertexModel: uniform
 ```
 
-更多信息请参阅[内部生成器文档]( /home/documentation/generator/internal )。
+更多信息请参阅[内置生成器文档]( /home/documentation/generator/internal )。
 
 <br/>
 
@@ -100,20 +102,20 @@ gparticle:
 
 ### 构建探测器
 
-使用 Python 脚本 `boolean_solids.py` 构建探测器。默认情况下，探测器配置存储在
+使用 Python 脚本 `boolean_solids.py` 构建探测器。默认情况下，配置存储在
 名为 `gemc.db` 的 SQLite 文件中。
 
 ```shell
 ./boolean_solids.py
 ```
 
-更多信息请参阅[构建几何模型]( /home/documentation/geometry/geometry_building )。
+更多信息请参阅[构建几何]( /home/documentation/geometry/geometry_building )。
 
 <br/>
 
 ### 运行 GEMC
 
-可以使用文件 `boolean_solids.yaml` 运行该配置。添加 `-gui` 可交互式运行：
+可使用文件 `boolean_solids.yaml` 运行该配置。添加 `-gui` 即可交互运行：
 
 ```shell
 gemc boolean_solids.yaml -gui

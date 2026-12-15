@@ -6,12 +6,12 @@ lang: it
 human_reviewed: false
 ---
 
-# Esempio di Specchio Parabolico
+# Esempio di specchio parabolico
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-Questo esempio costruisce uno specchio ottico simile a un telescopio a partire da due solidi
+Questo esempio costruisce uno specchio ottico di tipo telescopico a partire da due solidi
 `G4Paraboloid` di Geant4. Un fascio parallelo di fotoni ottici entra in un volume di vuoto ottico,
-si riflette dalla superficie interna del guscio dello specchio e viene raccolto da un piccolo
+si riflette sulla superficie interna del guscio dello specchio e viene raccolto da un piccolo
 pannello %%gPhotonDetector%% in prossimità del fuoco nominale.
 
 <br/>
@@ -20,8 +20,10 @@ pannello %%gPhotonDetector%% in prossimità del fuoco nominale.
 
 Copia l'esempio nella tua directory corrente, crea la geometria ed esegui un evento:
 
+{% include notes/example-copy-note.md example="optical/parabolic_mirror" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/optical/parabolic_mirror .
+gemc-example optical/parabolic_mirror
 cd parabolic_mirror
 ./parabolic_mirror.py
 gemc parabolic_mirror.yaml -n=1
@@ -37,8 +39,8 @@ costruzione:
 * %%outer_dish%% - il `G4Paraboloid` esterno;
 * %%inner_dish%% - un `G4Paraboloid` leggermente più piccolo che definisce la cavità vuota.
 
-Entrambi gli operandi vengono pubblicati con %%exist%% impostato a %%0%%. Non vengono collocati come
-volumi rivelatore, ma i loro solidi restano disponibili per l'operazione booleana finale:
+Entrambi gli operandi vengono pubblicati con %%exist%% impostato a %%0%%. Non vengono posizionati come
+volumi del rivelatore, ma i loro solidi restano disponibili per l'operazione booleana finale:
 
 ```python
 mirror = GVolume("parabolic_dish")
@@ -51,8 +53,9 @@ mirror.mirror = "parabolic_reflector"
 mirror.publish(cfg)
 ```
 
-`G4Paraboloid` richiede che il raggio a %%-dz%% sia minore del raggio a %%+dz%%. Il guscio finale viene
-ruotato di 180 gradi attorno a x in modo che il lato aperto sia rivolto verso i fotoni in arrivo.
+`G4Paraboloid` richiede che il raggio a %%-dz%% sia più piccolo del raggio a %%+dz%%. Il guscio finale
+viene ruotato di 180 gradi attorno all'asse x in modo che il lato aperto sia rivolto verso i fotoni in
+ingresso.
 
 Visualizzatore interattivo:
 
@@ -76,8 +79,7 @@ caption="Parabolic mirror simulation with 1 generated optical-photon event."
 
 ## Superficie dello specchio
 
-Il rivestimento dello specchio è una superficie di tipo skin `GMirror` applicata al guscio booleano
-finale:
+Il rivestimento dello specchio è una superficie `GMirror` di tipo skin associata al guscio booleano finale:
 
 ```python
 reflector = GMirror("parabolic_reflector")
@@ -101,7 +103,7 @@ superficie dello specchio.
 
 ## Rivelatore di fotoni
 
-Il rivelatore è collocato in prossimità del punto focale nominale e utilizza %%gPhotonDetector%%:
+Il rivelatore viene posizionato in prossimità del punto focale nominale e utilizza %%gPhotonDetector%%:
 
 ```python
 detector = GVolume("focus_detector")
@@ -113,7 +115,8 @@ detector.set_identifier("panel", 1)
 detector.publish(cfg)
 ```
 
-La steering card abilita la fisica ottica e lancia fotoni ottici nell'apertura dello specchio:
+La scheda di configurazione abilita la fisica ottica e lancia fotoni ottici nell'apertura dello
+specchio:
 
 ```yaml
 phys_list: FTFP_BERT + G4OpticalPhysics
@@ -128,4 +131,4 @@ gparticle:
 ```
 
 Geant4 potrebbe avvisare che i fotoni ottici generati hanno polarizzazione nulla e assegnare una
-polarizzazione casuale. Tale avviso è previsto per questa semplice sorgente.
+polarizzazione casuale. Questo avviso è previsto per questa sorgente semplice.

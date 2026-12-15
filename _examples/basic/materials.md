@@ -22,8 +22,10 @@ You can run this example in your browser: [![{{ example.title }}]({{ example.bad
 Copy the example to your current directory.
 To create the geometry and run 10 events:
 
+{% include notes/example-copy-note.md example="basic/material" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/material .
+gemc-example basic/material
 cd material
 ./materials.py
 gemc materials.yaml -n=10

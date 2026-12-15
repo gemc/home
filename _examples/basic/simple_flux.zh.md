@@ -11,21 +11,23 @@ human_reviewed: false
 
 <br/>
 
-本示例使用 %%flux%% 数字化处理将真值信息和数字化信息保存到输出中。
+本示例使用 %%flux%% 数字化处理，将真实信息和数字化信息保存到输出中。
 
 {% assign example = site.data.examples | where: "title", "Simple Flux" | first %}
 
-你可以在浏览器中运行本示例：[![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
+你可以在浏览器中运行此示例：[![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
 
 <br/>
 
 ## 快速开始
 
 将示例复制到当前目录。
-要创建几何结构、运行 10 个事例并生成 ROOT 和 CSV 输出文件：
+要创建几何体、运行 10 个事件并生成 ROOT 和 CSV 输出文件：
+
+{% include notes/example-copy-note.md example="basic/simple_flux" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/basic/simple_flux .
+gemc-example basic/simple_flux
 cd simple_flux
 ./simple_flux.py
 gemc simple_flux.yaml -n=10
@@ -33,14 +35,14 @@ gemc simple_flux.yaml -n=10
 
 <br/>
 
-## 几何结构
+## 几何体
 
-如下所示的几何结构定义在 `simple_flux.py` 中。
+下图所示的几何体在 `simple_flux.py` 中定义。
 
 世界体（一个名为 %%root%% 的长方体）包含：
 
 - %%target%%，一个圆柱形液氢靶（%%G4_lH2%%）
-- %%FluxPlane%%，一个由空气（%%G4_AIR%%）构成并指定使用 %%flux%% 数字化处理的长方体
+- %%FluxPlane%%，一个材料为空气（%%G4_AIR%%）且指定使用 %%flux%% 数字化处理的长方体
 
 
 交互式查看器：
@@ -80,27 +82,27 @@ gparticle:
     multiplicity: 10
 ```
 
-更多信息请参阅[内部发生器文档]( /home/documentation/generator/internal )。
+更多信息另请参阅[内部发生器文档]( /home/documentation/generator/internal )。
 
 <br/>
 
 
 ## 数字化
 
-%%FluxPlane%% 的灵敏探测器响应通过 %%flux%% 数字化处理（GEMC 预置例程之一）
-在 `simple_flux.py` 中指定，其标识符为 %%flux_plane = 1%%。
+%%FluxPlane%% 的敏感属性在 `simple_flux.py` 中通过 %%flux%% 数字化例程（GEMC 内置例程之一）指定，
+标识符为 %%flux_plane = 1%%。
 
 ```python
 gvolume.digitization = "flux"
 gvolume.set_identifier("flux_plane", 1)
 ```
 
-在本例中，%%identifier%% 包含一个名称：%%flux_plane%%。
+在这种情况下，%%identifier%% 包含一个名称：%%flux_plane%%。
 
 更多信息请参阅[通量文档]( /home/documentation/sensitivity/flux )。
 
 
-除数字化变量外，真值信息也会保存到输出流中。
+除了数字化变量之外，真实信息也会保存到输出流中。
 
 {% include notes/true_info-note.md %}
 
@@ -111,17 +113,17 @@ gvolume.set_identifier("flux_plane", 1)
 
 ### 构建探测器
 
-使用 Python 脚本 `simple_flux.py` 构建探测器。默认情况下，探测器配置存储在名为
-`gemc.db` 的 SQLite 文件中。命令行选项可以指定数据库类型、变体和运行编号。
+使用 Python 脚本 `simple_flux.py` 构建探测器。默认情况下，探测器配置存储在名为 `gemc.db` 的 SQLite 文件中。
+命令行选项可用于指定数据库类型、变体和运行编号。
 
-更多信息请参阅[构建几何结构]( /home/documentation/geometry/geometry_building )。
+更多信息另请参阅[构建几何体]( /home/documentation/geometry/geometry_building )。
 
 
 <br/>
 
 ### 运行 GEMC
 
-可以使用文件 `simple_flux.yaml` 来运行该探测器配置。添加 `-gui` 以交互方式运行：
+可以使用文件 `simple_flux.yaml` 来运行该探测器配置。添加 `-gui` 可以交互式运行：
 
 ```shell
 gemc simple_flux.yaml -gui
@@ -131,7 +133,7 @@ gemc simple_flux.yaml -gui
 
 <br/>
 
-## 运行事例
+## 运行事件
 
 {% include figure.html
 src="/assets/images/examples/simple_flux/gemc_view.png"
@@ -150,30 +152,30 @@ gstreamer:
     filename: simple_flux
 ```
 
-由于 %%flux%% 按事例进行数字化处理，GEMC 将为每个线程生成一个输出文件。
+由于 %%flux%% 按事件进行数字化处理，GEMC 将为每个线程生成一个输出文件。
 对于 ROOT 文件，你可以使用 `hadd` 来合并这些文件。
 
 
-更多信息请参阅[输出文档]( /home/documentation/output )。
+更多信息另请参阅[输出文档]( /home/documentation/output )。
 
 
 <br/>
 
 ## 使用 GEMC 分析器绘图
 
-请先使用 GEMC 运行 10,000 个事例。默认的 YAML 文件会输出供分析器使用的 CSV 数据流。
+首先使用 GEMC 运行 10,000 个事件。默认 YAML 文件会将分析器所需的数据流写入 CSV 文件。
 
 ```shell
 gemc simple_flux.yaml -n=10000
 ```
 
-绘制每次击中所沉积的总能量：
+绘制每次击中的总能量沉积：
 
 ```shell
 gemc-analyzer simple_flux_t0_digitized.csv totEdep --kind csv
 ```
 
-![simple_flux 每次击中所沉积的总能量][simple_flux-analyzer_totEdep]{:width="70%"}
+![simple_flux 每次击中的总能量沉积][simple_flux-analyzer_totEdep]{:width="70%"}
 
 [simple_flux-analyzer_totEdep]: /home/assets/images/examples/simple_flux/analyzer_totEdep.png
 

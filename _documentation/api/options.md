@@ -88,6 +88,14 @@ Set another snapshot name with:
 gemc config.yaml -conf_yaml=run17
 ```
 
+**Upcoming with the next release:** the saved configuration is valid YAML that can be replayed directly
+by passing it back to `gemc`, reproducing the run with its boolean switches, unset options, empty lists,
+and nested values preserved:
+
+```sh
+gemc gemc.saved_configuration.yaml
+```
+
 ## Switches
 
 Switches are boolean flags enabled by their presence:

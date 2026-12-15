@@ -6,11 +6,11 @@ lang: it
 human_reviewed: false
 ---
 
-# Esempio di Campo di Dipolo
+# Esempio di campo dipolare
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-Questo esempio di campo mostra un campo di dipolo trasversale ideale generato da `gmultipoles`. È utile per
-verificare l'associazione del campo su un singolo volume e le opzioni visive di avvio delle linee di campo.
+Questo esempio mostra un campo dipolare trasversale ideale generato da `gmultipoles`. È utile per
+verificare l'associazione del campo a un singolo volume e le opzioni iniziali di visualizzazione delle linee di campo.
 
 {% assign example = site.data.examples | where: "title", "Dipole Field" | first %}
 
@@ -18,10 +18,12 @@ verificare l'associazione del campo su un singolo volume e le opzioni visive di 
 
 ## Avvio rapido
 
-Copia l'esempio nella directory corrente, costruisci il database della geometria e apri la visualizzazione del campo:
+Copia l'esempio nella directory corrente, genera il database della geometria e apri la visualizzazione del campo:
+
+{% include notes/example-copy-note.md example="fields/dipole" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/fields/dipole .
+gemc-example fields/dipole
 cd dipole
 ./dipole.py
 gemc dipole.yaml -gui
@@ -31,8 +33,8 @@ gemc dipole.yaml -gui
 
 ## Geometria
 
-La geometria è definita in `dipole.py`. Il volume world %%root%% contiene una scatola trasparente,
-%%dipole_field_box%%, con la sua proprietà %%mfield%% impostata a %%dipole%%.
+La geometria è definita in `dipole.py`. Il volume mondo %%root%% contiene una scatola trasparente,
+%%dipole_field_box%%, con la proprietà %%mfield%% impostata su %%dipole%%.
 
 <br/>
 
@@ -49,7 +51,7 @@ gmultipoles:
     rotation_angle: "30*deg"
 ```
 
-Le opzioni di visualizzazione richiedono 80 linee di campo e i bordi della geometria ausiliaria:
+Le opzioni di visualizzazione richiedono 80 linee di campo e gli spigoli della geometria ausiliaria:
 
 ```yaml
 show_field_lines: 80
@@ -69,8 +71,8 @@ caption="Dipole field display: a transparent field box with ideal transverse fie
 
 ## Utilizzo
 
-Il file `dipole.yaml` imposta `n: 0`, quindi non è necessario alcun `/run/beamOn` per questa scena di
-visualizzazione. Aggiungi `-fieldAt` per ispezionare il campo configurato in un punto:
+Il file `dipole.yaml` imposta `n: 0`, quindi non è necessario alcun `/run/beamOn` per questa scena di visualizzazione.
+Aggiungi `-fieldAt` per esaminare il campo configurato in un punto:
 
 ```shell
 gemc dipole.yaml -fieldAt="0*cm 0*cm 0*cm"

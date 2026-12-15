@@ -99,6 +99,8 @@ for event in data["events"]:
 
 ## Notes
 
+- **Upcoming with the next release:** each event object also includes a `run` field naming the conditions
+  run, alongside `event`, `timestamp`, and `thread`.
 - The plugin performs lightweight JSON escaping internally and has no external JSON dependency.
 - String values in hit variables are escaped; numeric values are written as-is.
 - The top-level structure (`events` or `frames`) is determined by the first publish call

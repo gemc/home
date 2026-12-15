@@ -11,19 +11,21 @@ human_reviewed: false
 
 <br/>
 
-GEMC は [PyVista](https://docs.pyvista.org/) を使用して、Python から直接検出器ジオメトリを可視化します。
+GEMC は [PyVista](https://docs.pyvista.org/) を使用して、検出器ジオメトリを Python から直接可視化します。
 ジオメトリはインタラクティブに表示したり、Web 表示用に `.vtksz` ファイルとしてエクスポートしたり、
-スクリーンショットとしてレンダリングしたりできます。完全な API リファレンスについては、
+スクリーンショットとしてレンダリングしたりできます。完全な API リファレンスについては
 [PyVista API ドキュメント](/home/documentation/api/pyvista_api) を参照してください。
 
 <br/>
 
 ## クイックスタート
 
-サンプルをカレントディレクトリにコピーします:
+サンプルを現在のディレクトリにコピーします:
+
+{% include notes/example-copy-note.md example="basic/pyvista" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/basic/pyvista .
+gemc-example basic/pyvista
 cd pyvista
 ./gemc_pyvista.py
 ```
@@ -38,8 +40,8 @@ cd pyvista
 
 ## ジオメトリ
 
-このサンプルでは `pyvista_basic_shapes.py` で 4 つのボリュームを定義しています: 透明なコンテナボックス、
-中実の円柱、球、およびコンテナ内部に角度を付けて配置した小さなボックスです。
+このサンプルでは `pyvista_basic_shapes.py` 内に 4 つのボリュームを定義しています: 透明なコンテナボックス、
+中実の円柱、球、およびコンテナ内部で回転させて配置した小さなボックスです。
 
 インタラクティブビューア:
 
@@ -56,7 +58,7 @@ cd pyvista
 
 ## 使い方
 
-### ジオメトリの構築
+### ジオメトリのビルド
 
 ```shell
 ./gemc_pyvista.py

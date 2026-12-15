@@ -19,8 +19,10 @@ made from the intersection of two spheres.
 Copy the example to your current directory.
 To create the geometry and run 10 events:
 
+{% include notes/example-copy-note.md example="basic/boolean_solids" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/boolean_solids .
+gemc-example basic/boolean_solids
 cd boolean_solids
 ./boolean_solids.py
 gemc boolean_solids.yaml -n=10

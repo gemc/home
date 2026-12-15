@@ -17,8 +17,10 @@ minimal scene for checking field-line visualization without running events.
 
 Copy the example to your current directory, build the geometry database, and open the field display:
 
+{% include notes/example-copy-note.md example="fields/constant" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/fields/constant .
+gemc-example fields/constant
 cd constant
 ./constant.py
 gemc constant.yaml -gui

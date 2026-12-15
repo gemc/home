@@ -6,11 +6,11 @@ lang: zh
 human_reviewed: false
 ---
 
-# Torus ASCII 场图示例
+# 环面 ASCII 场图示例
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-本场示例展示了一张通过 `asciimap` 场插件加载的按 phi 分段的 ASCII 场图。它使用一个透明的环面（torus）形状体
-来让场区域易于辨识。
+本示例展示了通过 `asciimap` 场插件加载的按方位角 phi 分段的 ASCII 场图。
+示例使用透明的环面几何体，使场区域易于辨识。
 
 {% assign example = site.data.examples | where: "title", "Torus ASCII Field Map" | first %}
 
@@ -20,8 +20,10 @@ human_reviewed: false
 
 将示例复制到当前目录，构建几何数据库，然后打开场显示：
 
+{% include notes/example-copy-note.md example="fields/torus" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/fields/torus .
+gemc-example fields/torus
 cd torus
 ./torus.py
 gemc torus.yaml -gui
@@ -31,14 +33,14 @@ gemc torus.yaml -gui
 
 ## 几何
 
-几何定义在 `torus.py` 中。世界体 %%root%% 包含一个透明环面 %%torus_field_volume%%，其 %%mfield%% 属性设置为
-%%torus%%。
+几何在 `torus.py` 中定义。世界体 %%root%% 包含一个透明的环面几何体
+%%torus_field_volume%%，其 %%mfield%% 属性设置为 %%torus%%。
 
 <br/>
 
 ## 场定义
 
-该 YAML 文件将 `torus_map.txt` 加载为一张按 phi 分段的 ASCII 场图：
+该 YAML 文件将 `torus_map.txt` 作为按方位角 phi 分段的 ASCII 场图加载：
 
 ```yaml
 gfields:
@@ -55,8 +57,8 @@ gfields:
     coordinate3: "longitudinal, 6, 100*cm, 600*cm"
 ```
 
-场图的前三列是 %%azimuthal%%、%%transverse%% 和 %%longitudinal%%。接下来的三列是以 kilogauss 为单位的
-%%Bx%%、%%By%% 和 %%Bz%%。
+场图的前三列是 %%azimuthal%%、%%transverse%% 和 %%longitudinal%%。接下来的三列
+是 %%Bx%%、%%By%% 和 %%Bz%%，单位为千高斯。
 
 <br/>
 
@@ -71,8 +73,8 @@ caption="Torus ASCII-map display: a transparent torus with field lines from a ph
 
 ## 用法
 
-文件 `torus.yaml` 设置了 `n: 0`，因此此显示场景无需 `/run/beamOn`。添加 `-fieldAt` 可在某一点检查所配置的
-场：
+文件 `torus.yaml` 设置了 `n: 0`，因此该显示场景无需 `/run/beamOn`。添加
+`-fieldAt` 可查看所配置的场在某一点处的值：
 
 ```shell
 gemc torus.yaml -fieldAt="250*cm 0*cm 350*cm"

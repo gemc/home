@@ -6,10 +6,10 @@ lang: it
 human_reviewed: false
 ---
 
-# Esempio di Mappa di Campo ASCII Torus
+# Esempio di Mappa di Campo ASCII a Toro
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-Questo esempio di campo mostra una mappa di campo ASCII segmentata in phi caricata tramite il plugin
+Questo esempio di campo mostra una mappa di campo ASCII segmentata in phi, caricata tramite il plugin
 di campo `asciimap`. Utilizza un volume trasparente a forma di toro per rendere facilmente
 riconoscibile la regione del campo.
 
@@ -19,11 +19,13 @@ riconoscibile la regione del campo.
 
 ## Avvio rapido
 
-Copia l'esempio nella tua directory corrente, costruisci il database della geometria e apri la
+Copia l'esempio nella directory corrente, costruisci il database della geometria e apri la
 visualizzazione del campo:
 
+{% include notes/example-copy-note.md example="fields/torus" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/fields/torus .
+gemc-example fields/torus
 cd torus
 ./torus.py
 gemc torus.yaml -gui
@@ -57,8 +59,8 @@ gfields:
     coordinate3: "longitudinal, 6, 100*cm, 600*cm"
 ```
 
-Le prime tre colonne della mappa sono %%azimuthal%%, %%transverse%% e %%longitudinal%%. Le tre
-colonne successive sono %%Bx%%, %%By%% e %%Bz%% in kilogauss.
+Le prime tre colonne della mappa sono %%azimuthal%%, %%transverse%% e %%longitudinal%%. Le tre colonne
+successive sono %%Bx%%, %%By%% e %%Bz%% in kilogauss.
 
 <br/>
 
@@ -73,8 +75,8 @@ caption="Torus ASCII-map display: a transparent torus with field lines from a ph
 
 ## Utilizzo
 
-Il file `torus.yaml` imposta `n: 0`, quindi per questa scena di visualizzazione non è necessario alcun
-`/run/beamOn`. Aggiungi `-fieldAt` per ispezionare il campo configurato in un punto:
+Il file `torus.yaml` imposta `n: 0`, quindi non è necessario alcun `/run/beamOn` per questa scena di
+visualizzazione. Aggiungi `-fieldAt` per ispezionare il campo configurato in un punto:
 
 ```shell
 gemc torus.yaml -fieldAt="250*cm 0*cm 350*cm"

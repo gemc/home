@@ -9,9 +9,8 @@ human_reviewed: false
 # Exemple de champ dipolaire
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-Cet exemple de champ affiche un champ dipolaire transverse idéal issu de `gmultipoles`. Il est utile pour
-vérifier l'association du champ sur un volume unique ainsi que les options visuelles de démarrage des lignes de
-champ.
+Cet exemple affiche un champ dipolaire transverse idéal issu de `gmultipoles`. Il permet de vérifier
+l'association du champ à un volume unique et les options d'affichage des lignes de champ au démarrage.
 
 {% assign example = site.data.examples | where: "title", "Dipole Field" | first %}
 
@@ -22,8 +21,10 @@ champ.
 Copiez l'exemple dans votre répertoire courant, construisez la base de données de géométrie et ouvrez
 l'affichage du champ :
 
+{% include notes/example-copy-note.md example="fields/dipole" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/fields/dipole .
+gemc-example fields/dipole
 cd dipole
 ./dipole.py
 gemc dipole.yaml -gui
@@ -34,13 +35,13 @@ gemc dipole.yaml -gui
 ## Géométrie
 
 La géométrie est définie dans `dipole.py`. Le volume monde %%root%% contient une boîte transparente,
-%%dipole_field_box%%, dont la propriété %%mfield%% est réglée sur %%dipole%%.
+%%dipole_field_box%%, dont la propriété %%mfield%% est définie sur %%dipole%%.
 
 <br/>
 
 ## Définition du champ
 
-Le fichier YAML définit un dipôle de 2 T incliné de 30 degrés autour de l'axe z :
+Le fichier YAML définit un dipôle de 2 T tourné de 30 degrés autour de l'axe z :
 
 ```yaml
 gmultipoles:
@@ -71,8 +72,8 @@ caption="Dipole field display: a transparent field box with ideal transverse fie
 
 ## Utilisation
 
-Le fichier `dipole.yaml` fixe `n: 0`, de sorte qu'aucun `/run/beamOn` n'est nécessaire pour cette scène
-d'affichage. Ajoutez `-fieldAt` pour inspecter le champ configuré en un point :
+Le fichier `dipole.yaml` définit `n: 0` ; aucune commande `/run/beamOn` n'est donc nécessaire pour cette scène.
+Ajoutez `-fieldAt` pour examiner le champ configuré en un point :
 
 ```shell
 gemc dipole.yaml -fieldAt="0*cm 0*cm 0*cm"

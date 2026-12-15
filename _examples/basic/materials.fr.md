@@ -6,15 +6,15 @@ lang: fr
 human_reviewed: false
 ---
 
-# Exemple sur les matériaux
+# Exemple de matériaux
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
-Cet exemple illustre les quatre façons de définir un matériau dans GEMC : utiliser un matériau intégré à
-Geant4, composer un matériau à partir d'éléments par nombre d'atomes, composer un matériau à partir de
-matériaux existants par fraction massique, et ajouter des propriétés optiques pour la scintillation ou le
-rayonnement Tcherenkov.
+Cet exemple illustre les quatre façons de définir un matériau dans GEMC : en utilisant un matériau
+prédéfini de Geant4, en composant un matériau à partir d'éléments selon leur nombre d'atomes, en composant
+un matériau à partir de matériaux existants selon leurs fractions massiques, et en ajoutant des propriétés
+optiques pour la scintillation ou le rayonnement Cherenkov.
 
 <br/>
 
@@ -26,8 +26,10 @@ Vous pouvez exécuter cet exemple dans votre navigateur : [![{{ example.title }}
 Copiez l'exemple dans votre répertoire courant.
 Pour créer la géométrie et exécuter 10 événements :
 
+{% include notes/example-copy-note.md example="basic/material" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/material .
+gemc-example basic/material
 cd material
 ./materials.py
 gemc materials.yaml -n=10
@@ -42,14 +44,14 @@ La géométrie est définie dans `materials.py`.
 Le monde (une boîte nommée %%root%%) contient cinq tubes identiques placés le long de l'axe z.
 Tous les tubes ont la même forme : 10 cm de diamètre et 1 cm d'épaisseur. Ils sont disposés à partir de
 z = 0, avec un espace de 3 cm entre eux.
-Ils ne diffèrent que par leur couleur et la définition de leur matériau :
+Ils ne diffèrent que par leur couleur et leur mode de définition du matériau :
 
 | Tube | Nom du volume | Matériau | Méthode de définition |
 |------|-------------|----------|-------------------|
-| 1 | %%tube_carbon%% | %%G4_C%% | Intégré à Geant4 (graphite) |
+| 1 | %%tube_carbon%% | %%G4_C%% | Prédéfini dans Geant4 (graphite) |
 | 2 | %%tube_water%% | %%custom_water%% | Composition moléculaire (H2O) |
 | 3 | %%tube_mixture%% | %%air_water_mixture%% | Fractions massiques (80 % d'air, 20 % d'eau) |
-| 4 | %%tube_scintillator%% | %%my_scintillator%% | Type NaI avec propriétés de scintillation |
+| 4 | %%tube_scintillator%% | %%my_scintillator%% | De type NaI avec propriétés de scintillation |
 | 5 | %%tube_optical%% | %%optical_glass%% | SiO2 avec indice de réfraction |
 
 
@@ -69,10 +71,10 @@ Visualiseur interactif :
 
 ## Définitions des matériaux
 
-### Tube 1 — Matériau intégré à Geant4
+### Tube 1 — Matériau prédéfini de Geant4
 
-Le cas le plus simple : affecter directement un nom de la
-[base de données de matériaux de Geant4](https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/Appendix/materialNames.html)
+Le cas le plus simple : attribuer directement un nom issu de la
+[base de données des matériaux de Geant4](https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/Appendix/materialNames.html)
 à `gvolume.material` :
 
 ```python
@@ -141,11 +143,11 @@ scintillator.publish(cfg)
 
 <br/>
 
-### Tube 5 — Indice de réfraction (Tcherenkov)
+### Tube 5 — Indice de réfraction (Cherenkov)
 
-Définissez `photonEnergy`, `indexOfRefraction` et, éventuellement, `absorptionLength` pour activer le
-rayonnement Tcherenkov dans le matériau. Cela reprend l'approche utilisée dans cet
-[exemple de rayonnement Tcherenkov](/home/examples/optical/cherenkov) :
+Définissez `photonEnergy`, `indexOfRefraction` et, facultativement, `absorptionLength` pour activer le
+rayonnement Cherenkov dans le matériau. Cela reprend l'approche utilisée dans
+l'[exemple Cherenkov](/home/examples/optical/cherenkov) :
 
 ```python
 optical_glass = GMaterial("optical_glass")
@@ -162,8 +164,8 @@ optical_glass.publish(cfg)
 
 ## Liste de physique
 
-`FTFP_BERT + G4OpticalPhysics` est sélectionné dans le fichier YAML afin que les photons optiques issus de la
-scintillation et du rayonnement Tcherenkov soient suivis.
+`FTFP_BERT + G4OpticalPhysics` est sélectionné dans le fichier YAML afin que les photons optiques issus de
+la scintillation et du rayonnement Cherenkov soient suivis.
 
 ```yaml
 phys_list: FTFP_BERT + G4OpticalPhysics
@@ -200,8 +202,8 @@ plus d'informations.
 ./materials.py
 ```
 
-Consultez également la [documentation sur la construction de la géométrie]( /home/documentation/geometry/geometry_building )
-pour plus d'informations.
+Consultez également la [construction de la géométrie]( /home/documentation/geometry/geometry_building ) pour
+plus d'informations.
 
 <br/>
 
@@ -212,15 +214,15 @@ gemc materials.yaml -n=10
 ```
 
 Les annotations et décorations de la scène sont conservées dans `annotations.yaml`. Exécutez le fichier YAML
-principal seul pour une vue épurée, ou passez les deux fichiers YAML pour inclure les étiquettes et
-l'indication d'échelle :
+principal seul pour une vue épurée, ou passez les deux fichiers YAML pour inclure les étiquettes et le
+repère d'échelle :
 
 ```shell
 gemc materials.yaml -n=10
 gemc materials.yaml annotations.yaml -n=10
 ```
 
-Ajoutez `-gui` pour exécuter en mode interactif.
+Ajoutez `-gui` pour une exécution interactive.
 
 <br/>
 
@@ -243,4 +245,4 @@ gstreamer:
     filename: material
 ```
 
-Consultez également la [documentation sur les sorties]( /home/documentation/output ) pour plus d'informations.
+Consultez également la [documentation des sorties]( /home/documentation/output ) pour plus d'informations.

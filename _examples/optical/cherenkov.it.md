@@ -14,13 +14,13 @@ human_reviewed: false
 [highy-img]: /home/assets/images/examples/cherenkov/high_index_radiator_y_vs_x.png
 
 
-# Esempio Cherenkov
+# Esempio Cherenkov 
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
 Questo esempio mostra come attivare la radiazione Cherenkov in un rivelatore GEMC.
-I tre nomi dei radiatori sono etichette dimostrative neutre. Le loro costanti ottiche potrebbero non essere
+I nomi dei tre radiatori sono etichette dimostrative neutre. Le loro costanti ottiche potrebbero non essere
 fisicamente realistiche e non vanno interpretate come definizioni di materiali reali.
 
 {% assign example = site.data.examples | where: "title", "Cherenkov" | first %}
@@ -31,11 +31,13 @@ Puoi eseguire questo esempio nel tuo browser: [![{{ example.title }}]({{ example
 
 ## Avvio rapido
 
-Copia l'esempio nella tua directory corrente.
+Copia l'esempio nella directory corrente.
 Per creare la geometria, eseguire 1 evento e produrre i file di output ROOT e CSV:
 
+{% include notes/example-copy-note.md example="optical/cherenkov" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/optical/cherenkov .
+gemc-example optical/cherenkov
 cd cherenkov
 ./cherenkov.py
 gemc cherenkov.yaml -n=1
@@ -48,7 +50,8 @@ gemc cherenkov.yaml -n=1
 La geometria, mostrata di seguito, è definita in `cherenkov.py`. Viene prodotta in tre varianti:
 %%default%%, %%mediumIndexRadiator%% e %%highIndexRadiator%%.
 
-Il mondo (un box chiamato %%root%%) contiene un box %%radiator%%. Il materiale del radiatore dipende dalla variante selezionata:
+Il volume mondo (un box chiamato %%root%%) contiene un box %%radiator%%.
+Il materiale del radiatore dipende dalla variante selezionata:
 
 {:.zebra .compact-table}
 
@@ -59,7 +62,8 @@ Il mondo (un box chiamato %%root%%) contiene un box %%radiator%%. Il materiale d
 | %%highIndexRadiator%% | %%highIndexRadiator%% | verde | 1.0500-1.0530 |
 
 
-- un rivelatore %%gPhotonDetector%% composto da quattro box (%%detector_left%%, %%detector_right%%, %%detector_top%% e %%detector_bottom%%). Questo lascia un piccolo foro al centro per il fascio.
+- un rivelatore %%gPhotonDetector%% composto da quattro box (%%detector_left%%, %%detector_right%%,
+  %%detector_top%% e %%detector_bottom%%). Questa disposizione lascia un piccolo foro al centro per il fascio.
 
 Visualizzatore interattivo:
 
@@ -80,9 +84,10 @@ caption="Cherenkov geometry with 1 generated electron. The highIndexRadiator vol
 
 <br/>
 
-## Lista della fisica
+## Lista di fisica
 
-Per impostazione predefinita, nel file YAML viene usato `FTFP_BERT + G4OpticalPhysics`. Il componente di fisica ottica è necessario per produrre fotoni ottici.
+Nel file YAML viene usato per impostazione predefinita `FTFP_BERT + G4OpticalPhysics`.
+Il componente di fisica ottica è necessario per produrre fotoni ottici.
 
 {% include notes/physics-list-note.md %}
 
@@ -99,25 +104,26 @@ gparticle:
     vz: -50*cm
 ```
 
-Vedi anche la [Documentazione del generatore interno]( /home/documentation/generator/internal ) per maggiori informazioni.
+Vedi anche la [Documentazione del generatore interno]( /home/documentation/generator/internal )
+per maggiori informazioni.
 
 
 <br/>
 
 
-## Digitalizzazione
+## Digitizzazione
 
-Le sensibilità dei volumi del rivelatore sono specificate con la digitalizzazione %%gPhotonDetector%% (una delle routine GEMC predefinite disponibili)
-in `cherenkov.py`.
+La sensibilità dei volumi del rivelatore è specificata tramite la digitizzazione %%gPhotonDetector%%
+(una delle routine già disponibili in GEMC) in `cherenkov.py`.
 
-L'%%identifier%% è usato per distinguere i diversi box del rivelatore:
+L'%%identifier%% viene usato per distinguere i diversi box del rivelatore:
 
 ```python
 backplate.digitization = "gPhotonDetector"
 backplate.set_identifier("detector", panel_id)
 ```
 
-Vedi la [Documentazione sul flusso]( /home/documentation/sensitivity/gPhotonDetector ) per maggiori informazioni.
+Vedi la [Documentazione del flusso]( /home/documentation/sensitivity/gPhotonDetector ) per maggiori informazioni.
 
 
 <br/>
@@ -126,33 +132,38 @@ Vedi la [Documentazione sul flusso]( /home/documentation/sensitivity/gPhotonDete
 
 ### Costruzione del rivelatore
 
-Usa lo script Python `cherenkov.py` per costruire il rivelatore. Per impostazione predefinita, la configurazione è salvata in un file SQLite
-chiamato `gemc.db`. Le opzioni da riga di comando possono definire il tipo di database, le varianti e il numero di run.
+Usa lo script Python `cherenkov.py` per costruire il rivelatore. Per impostazione predefinita, la configurazione
+è memorizzata in un file SQLite chiamato `gemc.db`. Le opzioni da riga di comando permettono di definire
+il tipo di database, le varianti e il numero di run.
 
-Vedi anche [Costruzione della geometria]( /home/documentation/geometry/geometry_building ) per maggiori informazioni.
+Vedi anche [Costruzione della geometria]( /home/documentation/geometry/geometry_building )
+per maggiori informazioni.
 
 <br/>
 
 ### Esecuzione di GEMC
 
-Il file `cherenkov.yaml` può essere usato per eseguire la configurazione. Aggiungi `-gui` per eseguire in modo interattivo:
+Il file `cherenkov.yaml` può essere usato per eseguire la configurazione.
+Aggiungi `-gui` per eseguire in modalità interattiva:
 
 ```shell
 gemc cherenkov.yaml -gui
 ```
 
-Il file YAML imposta `g4view.cloudPoints: 60000` in modo che i volumi in stile nuvola siano abbastanza densi per gli screenshot della geometria renderizzata.
+Il file YAML imposta `g4view.cloudPoints: 60000` in modo che i volumi visualizzati come nuvole di punti
+siano abbastanza densi per le schermate della geometria renderizzata.
 
-Modifica `cherenkov.yaml` secondo necessità, in particolare per aggiungere particelle, controllare il numero di thread o cambiare l'output.
-La digitalizzazione %%gPhotonDetector%% registra i fotoni ottici anche quando depositano energia nulla, quindi %%recordZeroEdep%%
-non è necessario per questo esempio.
+Modifica `cherenkov.yaml` secondo necessità, in particolare per aggiungere particelle, controllare il numero
+di thread o cambiare l'output.
+La digitizzazione %%gPhotonDetector%% registra i fotoni ottici anche quando non depositano energia,
+quindi %%recordZeroEdep%% non è necessario per questo esempio.
 
 <br/>
 
 ### Varianti
 
-All'interno del file YAML, la variante è impostata su %%mediumIndexRadiator%%. Puoi sostituirla con %%default%% o %%highIndexRadiator%%
-per cambiare il materiale. Ad esempio:
+All'interno del file YAML, la variante è impostata su %%mediumIndexRadiator%%.
+Puoi sostituirla con %%default%% o %%highIndexRadiator%% per cambiare il materiale. Ad esempio:
 
 ```yaml
 gsystem:
@@ -160,19 +171,21 @@ gsystem:
     variation: highIndexRadiator
 ```
 
-Materiali del radiatore diversi producono rese e angoli fotonici diversi, come mostrato di seguito.
+Materiali diversi per il radiatore producono quantità di fotoni e angoli di emissione differenti,
+come mostrato di seguito.
 Le loro costanti ottiche sono valori dimostrativi e potrebbero non essere fisicamente realistici.
-Usa il nome della variante nel nome del file %%gstreamer%% quando vuoi file di output separati per ogni variante.
+Usa il nome della variante nel nome del file %%gstreamer%% quando vuoi file di output separati
+per ciascuna variante.
 
 
 <br/>
 
 |:---:|:---:|:---:|
-| ![low index radiator](/home/assets/images/examples/cherenkov/low_index_radiator.png) | ![medium index radiator](/home/assets/images/examples/cherenkov/medium_index_radiator.png) | ![high index radiator](/home/assets/images/examples/cherenkov/high_index_radiator.png) |
-| ![low index radiator y vs x](/home/assets/images/examples/cherenkov/low_index_radiator_y_vs_x.png) | ![medium index radiator y vs x](/home/assets/images/examples/cherenkov/medium_index_radiator_y_vs_x.png) | ![high index radiator y vs x](/home/assets/images/examples/cherenkov/high_index_radiator_y_vs_x.png) |
+| ![radiatore a basso indice](/home/assets/images/examples/cherenkov/low_index_radiator.png) | ![radiatore a indice medio](/home/assets/images/examples/cherenkov/medium_index_radiator.png) | ![radiatore ad alto indice](/home/assets/images/examples/cherenkov/high_index_radiator.png) |
+| ![radiatore a basso indice, y rispetto a x](/home/assets/images/examples/cherenkov/low_index_radiator_y_vs_x.png) | ![radiatore a indice medio, y rispetto a x](/home/assets/images/examples/cherenkov/medium_index_radiator_y_vs_x.png) | ![radiatore ad alto indice, y rispetto a x](/home/assets/images/examples/cherenkov/high_index_radiator_y_vs_x.png) |
 
 <p class="image-caption">
-  Sinistra: <span class="gstring">lowIndexRadiator</span>, Centro: <span class="gstring">mediumIndexRadiator</span>, Destra: <span class="gstring">highIndexRadiator</span>.
+  A sinistra: <span class="gstring">lowIndexRadiator</span>, al centro: <span class="gstring">mediumIndexRadiator</span>, a destra: <span class="gstring">highIndexRadiator</span>.
 </p>
 
 <br/>
@@ -197,14 +210,14 @@ gstreamer:
     filename: cherenkov
 ```
 
-Poiché %%gPhotonDetector%% è una digitalizzazione per evento, GEMC produrrà un file di output per thread.
+Poiché %%gPhotonDetector%% è una digitizzazione per evento, GEMC produrrà un file di output per thread.
 Per i file ROOT, puoi usare `hadd` per unire i file.
 
-Vedi anche la [Documentazione sull'output]( /home/documentation/output ) per maggiori informazioni.
+Vedi anche la [Documentazione dell'output]( /home/documentation/output ) per maggiori informazioni.
 
 <br/>
 
-## Creazione di grafici con l'Analizzatore GEMC
+## Creazione di grafici con l'analizzatore GEMC
 
 Esegui prima GEMC con 1 evento. Il file YAML predefinito scrive i flussi CSV dell'analizzatore.
 
@@ -212,22 +225,22 @@ Esegui prima GEMC con 1 evento. Il file YAML predefinito scrive i flussi CSV del
 gemc cherenkov.yaml -n=1
 ```
 
-Traccia l'energia totale depositata per hit:
+Rappresenta l'energia totale depositata per hit:
 
 ```shell
 gemc-analyzer cherenkov_t0_digitized.csv totEdep --kind csv
 ```
 
-![cherenkov total energy deposited per hit][cherenkov-analyzer_totEdep]{:width="70%"}
+![energia totale depositata per hit nell'esempio Cherenkov][cherenkov-analyzer_totEdep]{:width="70%"}
 
 [cherenkov-analyzer_totEdep]: /home/assets/images/examples/cherenkov/analyzer_totEdep.png
 
-Traccia le posizioni degli hit y vs x:
+Rappresenta le posizioni degli hit, y rispetto a x:
 
 ```shell
 gemc-analyzer cherenkov_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins 80
 ```
 
-![cherenkov y vs x hit positions][cherenkov-analyzer_yvsx]{:width="70%"}
+![posizioni degli hit nell'esempio Cherenkov, y rispetto a x][cherenkov-analyzer_yvsx]{:width="70%"}
 
 [cherenkov-analyzer_yvsx]: /home/assets/images/examples/cherenkov/analyzer_yvsx.png

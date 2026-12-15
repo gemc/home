@@ -6,14 +6,14 @@ lang: fr
 human_reviewed: false
 ---
 
-# Visualisation de la géométrie avec PyVista
+# Visualisation de géométrie avec PyVista
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
-GEMC utilise [PyVista](https://docs.pyvista.org/) pour visualiser la géométrie du détecteur directement
-depuis Python. La géométrie peut être affichée de façon interactive, exportée dans un fichier `.vtksz`
-pour un affichage web, ou rendue sous forme de capture d'écran. Consultez la
+GEMC s'appuie sur [PyVista](https://docs.pyvista.org/) pour visualiser la géométrie des détecteurs
+directement depuis Python. La géométrie peut être affichée de façon interactive, exportée dans un fichier
+`.vtksz` pour un affichage web, ou rendue sous forme de capture d'écran. Consultez la
 [documentation de l'API PyVista](/home/documentation/api/pyvista_api) pour la référence complète de l'API.
 
 <br/>
@@ -22,8 +22,10 @@ pour un affichage web, ou rendue sous forme de capture d'écran. Consultez la
 
 Copiez l'exemple dans votre répertoire courant :
 
+{% include notes/example-copy-note.md example="basic/pyvista" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/pyvista .
+gemc-example basic/pyvista
 cd pyvista
 ./gemc_pyvista.py
 ```
@@ -39,9 +41,9 @@ Pour prévisualiser la géométrie de façon interactive (ouvre une fenêtre PyV
 ## Géométrie
 
 L'exemple définit quatre volumes dans `pyvista_basic_shapes.py` : une boîte conteneur transparente,
-un cylindre plein, une sphère, et une petite boîte pivotée à l'intérieur du conteneur.
+un cylindre plein, une sphère et une petite boîte pivotée à l'intérieur du conteneur.
 
-Visualiseur interactif :
+Visionneuse interactive :
 
 <iframe
   src="{{ site.baseurl }}/assets/vtkjs-viewer.html?fileURL={{ site.baseurl }}/assets/images/examples/pyvista/pyvista.vtksz"

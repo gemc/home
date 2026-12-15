@@ -6,12 +6,11 @@ lang: fr
 human_reviewed: false
 ---
 
-# Exemple de Carte de Champ ASCII en Tore
+# Exemple de carte de champ ASCII pour un tore
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 Cet exemple de champ affiche une carte de champ ASCII segmentée en phi, chargée via le plugin de champ
-`asciimap`. Il utilise un volume transparent en forme de tore pour rendre la région du champ facile à
-repérer.
+`asciimap`. Il utilise un volume transparent en forme de tore pour rendre la région du champ facilement reconnaissable.
 
 {% assign example = site.data.examples | where: "title", "Torus ASCII Field Map" | first %}
 
@@ -19,11 +18,12 @@ repérer.
 
 ## Démarrage rapide
 
-Copiez l'exemple dans votre répertoire courant, construisez la base de données de géométrie, puis ouvrez
-l'affichage du champ :
+Copiez l'exemple dans votre répertoire courant, construisez la base de données géométrique et ouvrez l'affichage du champ :
+
+{% include notes/example-copy-note.md example="fields/torus" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/fields/torus .
+gemc-example fields/torus
 cd torus
 ./torus.py
 gemc torus.yaml -gui
@@ -34,13 +34,13 @@ gemc torus.yaml -gui
 ## Géométrie
 
 La géométrie est définie dans `torus.py`. Le volume monde %%root%% contient un tore transparent,
-%%torus_field_volume%%, dont la propriété %%mfield%% est définie à %%torus%%.
+%%torus_field_volume%%, dont la propriété %%mfield%% est définie sur %%torus%%.
 
 <br/>
 
 ## Définition du champ
 
-Le fichier YAML charge `torus_map.txt` comme carte ASCII segmentée en phi :
+Le fichier YAML charge `torus_map.txt` en tant que carte ASCII segmentée en phi :
 
 ```yaml
 gfields:
@@ -73,8 +73,8 @@ caption="Torus ASCII-map display: a transparent torus with field lines from a ph
 
 ## Utilisation
 
-Le fichier `torus.yaml` définit `n: 0`, donc aucun `/run/beamOn` n'est nécessaire pour cette scène
-d'affichage. Ajoutez `-fieldAt` pour inspecter le champ configuré en un point :
+Le fichier `torus.yaml` définit `n: 0`, aucun `/run/beamOn` n'est donc nécessaire pour cette scène d'affichage. Ajoutez
+`-fieldAt` pour inspecter le champ configuré en un point :
 
 ```shell
 gemc torus.yaml -fieldAt="250*cm 0*cm 350*cm"

@@ -29,4 +29,7 @@ gemc help run_weights
    13 0.2
    
    will simulate 10% of events with run number 11 conditions, 70% for run 12 and 20% for run 13.
+   Weights must be finite and non-negative, with a positive sum. Invalid or incomplete pairs
+   and empty files fail at startup, including with -n=0. All listed runs have their detector
+   conditions checked before events start, even when allocated zero events.
 ```

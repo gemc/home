@@ -24,10 +24,16 @@ those warnings.
 
 ## Dependencies
 
-`cure_mesh` uses [pymeshlab](https://pymeshlab.readthedocs.io) (MeshLab's engine), which is a pygemc
-dependency and is pre-installed in the GEMC Python environment (`python_env/`) created during
-`meson install`. No separate installation is needed when using the `gemc-cure-mesh` command or the
-`python3` interpreter from that environment.
+Upcoming with the next release: `cure_mesh` uses [pymeshlab](https://pymeshlab.readthedocs.io)
+(MeshLab's engine) through pygemc's optional `mesh` extra. Install it in the environment used for mesh work:
+
+```shell
+python -m pip install "pygemc[mesh]"
+```
+
+The default GEMC Python environment no longer installs this extra during `meson install`. If pymeshlab
+has no distribution for your Python version/platform, use a compatible environment, such as Python 3.14,
+for `gemc-cure-mesh` and `gemc-remove-holes`.
 
 ## What it does
 

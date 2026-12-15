@@ -17,8 +17,10 @@ The map file is intentionally small, so the example is easy to inspect and modif
 
 Copy the example to your current directory, build the geometry database, and open the field display:
 
+{% include notes/example-copy-note.md example="fields/solenoid" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/fields/solenoid .
+gemc-example fields/solenoid
 cd solenoid
 ./solenoid.py
 gemc solenoid.yaml -gui

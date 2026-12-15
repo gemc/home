@@ -18,7 +18,7 @@ release_notes: https://github.com/gemc/src/releases
 prelease_notes: https://github.com/gemc/pygemc/releases
 crelease_notes: https://github.com/gemc/clas12-systems/releases
 binary_tag: dev
-binary_geant4_tag: 11.4.3
+binary_geant4_tag: 11.5.0
 path_prefix: /path/to/gemc
 docker_local_mount: ~/mywork
 docker_remote_mount: /mywork
@@ -28,7 +28,7 @@ human_reviewed: false
 
 ### Licence
 
-Voir les [conditions de licence](/home/license/).
+Consultez les [conditions de licence](/home/license/).
 
 <br/>
 
@@ -45,25 +45,26 @@ Voir les [conditions de licence](/home/license/).
 
 <br/>
 
-La [lecture en flux continu](/home/documentation/sro/plugins/) nécessite les interfaces SRO de GEMC 0.5 et des
-plugins d'expérience recompilés avec la même installation de GEMC. L'encodeur JLAB de FT-Cal
-appartient à `clas12-systems` ; installer `pygemc` seul ne fournit pas l'implémentation SRO native.
+La [lecture en continu (streaming readout)](/home/documentation/sro/plugins/) nécessite les interfaces SRO de
+GEMC 0.5 ainsi que les plugins d'expérience recompilés avec la même installation de GEMC. L'encodeur JLAB de
+FT-Cal appartient à `clas12-systems` ; installer `pygemc` seul ne fournit pas l'implémentation SRO native.
 
-Les [exemples sur le vertex et les angles](/home/examples/basic/generator_manipulations)
-comprennent 11 cartes de pilotage et des graphiques Analyzer préparés. Utilisez GEMC 0.5 ou une version
-ultérieure ; les graphiques de l'interface graphique nécessitent Qt Charts. Leurs simulations par lots et
-leurs vérifications CSV fonctionnent également sans Qt Charts.
+Les [exemples de vertex et d'angles](/home/examples/basic/generator_manipulations)
+comprennent 11 cartes de pilotage et des graphiques Analyzer prêts à l'emploi. Utilisez GEMC 0.5 ou une version
+ultérieure ; les graphiques de l'interface graphique nécessitent Qt Charts. Leurs simulations par lots et les
+vérifications CSV fonctionnent également sans Qt Charts.
 
-À venir dans la prochaine version : les outils Qt Linguist compilent les catalogues de traduction de
-l'interface graphique pendant la compilation ; les données de traduction Qt traduisent les boîtes de dialogue
-standard. Les commandes d'installation des paquets ci-dessous incluent les deux. Qt fourni par Homebrew inclut
-ces outils et catalogues. La langue de l'interface graphique est détectée automatiquement ; l'option facultative
-`-language=<code>` permet de la choisir explicitement.
+À venir dans la prochaine version : les outils Qt Linguist compilent les catalogues de traduction de l'interface
+graphique lors de la compilation ; les données de traduction Qt traduisent les boîtes de dialogue standard.
+Les commandes d'installation de paquets ci-dessous incluent les deux. La version Homebrew de Qt fournit ces outils
+et catalogues. La langue de l'interface graphique est détectée automatiquement et peut être imposée avec l'option
+facultative `-language=<code>`.
 
 ## Table des matières
 
 - [Installer l'API Python](#install-the-python-api)
 - [Télécharger une distribution binaire précompilée](#download-a-precompiled-binary-distribution)
+- [Copier un exemple installé](#copy-an-installed-example)
 - [Compiler depuis les sources](#build-from-source)
 - [Exécuter dans un conteneur Docker](#run-in-a-docker-container)
 - [Exécuter avec Apptainer](#run-using-apptainer)
@@ -85,9 +86,13 @@ Utilisez Python 3.10-3.14 dans un environnement virtuel pour les installations d
 utilisez `brew install python@3.14` et sélectionnez `python3.14` plutôt qu'un `python3` sans numéro de version
 lors de la création de cet environnement.
 
-À venir dans la prochaine version : pygemc déclare une exigence de version Python `>=3.10,<3.15`. Son sous-projet
+À venir dans la prochaine version : pygemc prend en charge Python 3.10-3.15 (`>=3.10,<3.16`). Son sous-projet
 Meson gère les deux environnements Python pour GEMC et les systèmes CLAS12, sélectionne un interpréteur installé
-pris en charge et installe les dépendances pendant `meson install`. `pymeshlab` reste requis.
+pris en charge et installe les dépendances principales lors de `meson install`. La réparation des maillages et les
+aperçus fiables d'opérations booléennes nécessitent l'extra facultatif `mesh`
+(`python -m pip install "pygemc[mesh]"`). Utilisez un interpréteur Python compatible pour cet extra lorsque
+pymeshlab ne propose pas de distribution pour votre version ou plateforme ; sans cet extra, les aperçus
+d'opérations booléennes émettent un avertissement et utilisent la solution de repli VTK, moins fiable.
 
 Créez et activez l'environnement :
 
@@ -97,29 +102,30 @@ source ~/venv/pygemc/bin/activate
 python -m pip install pygemc
 ```
 
-Les modules Jupyter facultatifs utilisés pour l'export VTK de PyVista peuvent être installés avec :
+Les modules Jupyter facultatifs utilisés par l'export VTK de PyVista peuvent être installés avec :
 
 ```shell
 python -m pip install "pygemc[jupyter]"
 ```
 
-Les dépendances facultatives pour l'analyse de fichiers ROOT peuvent être installées avec :
+Les dépendances facultatives d'analyse de fichiers ROOT peuvent être installées avec :
 
 ```shell
 python -m pip install "pygemc[root]"
 ```
 
 L'installation depuis [PyPI](https://pypi.org/project/pygemc/) ne fournit pas l'exécutable `gemc`, mais permet de
-créer et de visualiser une géométrie ou d'analyser des résultats.
+créer et de visualiser des géométries ou d'analyser des résultats.
 
 <br/>
 
 ## Télécharger une distribution binaire précompilée
 
-Les archives binaires contiennent l'exécutable `gemc` et les exemples (mais pas `pygemc`). Les versions Linux sont
-disponibles pour `amd64` et `arm64` ; la version macOS est native pour Apple Silicon (`arm64`).
+Les archives binaires contiennent l'exécutable `gemc` et les exemples (mais pas `pygemc`). Les versions Linux
+sont disponibles pour `amd64` et `arm64` ; la version macOS est native pour Apple Silicon (`arm64`).
 
-Veillez à vérifier les [prérequis logiciels pour l'installation binaire](#software-prerequisites-for-binary-installation)
+Assurez-vous de consulter les
+[prérequis logiciels pour l'installation binaire](#software-prerequisites-for-binary-installation)
 avant de décompresser l'archive.
 
 Choisissez d'abord un répertoire d'installation :
@@ -130,8 +136,8 @@ mkdir -p "$gemc_home"
 cd "$gemc_home"
 ```
 
-Utilisez ensuite les commandes de l'onglet correspondant à votre distribution Linux et à l'architecture de
-votre processeur. Cela installera GEMC et les fichiers Geant4 data.
+Utilisez ensuite les commandes de l'onglet correspondant à votre distribution Linux et à l'architecture de votre
+processeur. Cela installera GEMC et les fichiers Geant4 data.
 
 {% capture tab1 %}
 
@@ -256,8 +262,9 @@ tar -xzf "$archive" -C "$gemc_home" --strip-components=1
 
 {% capture tab12 %}
 
-Le nom de l'archive macOS contient les versions de macOS et de Clang de la machine de compilation et varie donc.
-Déterminez-le à partir de la version `{{ page.binary_tag }}`, puis téléchargez et décompressez l'archive :
+Le nom de l'archive macOS contient les versions de macOS et de Clang de l'hôte de compilation ; son nom exact
+varie donc au fil du temps. Déterminez-le à partir de la version `{{ page.binary_tag }}`, puis téléchargez et
+décompressez l'archive :
 
 ```shell
 archive=$(curl -sL https://api.github.com/repos/gemc/src/releases/tags/{{ page.binary_tag }} \
@@ -312,14 +319,14 @@ tab12_content=tab12
 %}
 
 <br/>
-Après l'installation, chargez le fichier d'environnement GEMC dans le shell. Ajoutez cette ligne à `.bashrc` ou
-`.zshrc` pour que cet environnement soit disponible dans chaque shell :
+Après l'installation, chargez le fichier d'environnement de GEMC dans le shell courant. Ajoutez cette ligne à
+`.bashrc` ou `.zshrc` pour disposer de cet environnement dans chaque shell :
 
 ```shell
 source /path/to/gemc/gemc.env
 ```
 
-Exécutez quelques vérifications pour valider l'installation :
+Exécutez quelques vérifications pour confirmer l'installation :
 
 ```shell
 gemc -v
@@ -330,12 +337,29 @@ test_gdata_event_verbose
 
 <br/>
 
+## Copier un exemple installé
+
+L'utilitaire `gemc-example` est fourni avec les installations de GEMC depuis les sources et les distributions
+binaires. Il nécessite Python 3 ; les scripts de géométrie nécessitent également `pygemc` dans votre
+environnement Python actif.
+
+{% include notes/example-copy-note.md example="basic/b1" %}
+
+```shell
+gemc-example basic/b1
+cd b1
+./b1.py
+gemc b1.yaml -n=10
+```
+
+<br/>
+
 ## Compiler depuis les sources
 
 Vous aurez besoin de Geant4 pour compiler GEMC. Consultez les
-[prérequis logiciels et l'installation de Geant4 pour la compilation de
+[prérequis logiciels et installation de Geant4 pour la compilation de
 GEMC](#software-prerequisites-and-geant4-installation-for-the-gemc-build)
-dans l'annexe pour obtenir la liste complète des exigences.
+dans l'annexe pour obtenir la liste complète des prérequis.
 
 <br/>
 
@@ -383,48 +407,52 @@ tab2_content=tab2
 
 ### 2. Configurer la compilation et installer GEMC
 
-Le système de compilation [Meson](https://mesonbuild.com) est utilisé pour compiler et installer GEMC.
+Le système de construction [Meson](https://mesonbuild.com) est utilisé pour compiler et installer GEMC.
 
 La phase de **configuration** vérifiera les dépendances requises et récupérera les bibliothèques externes.
-Nous utilisons ici un répertoire `build`.
+Ici, nous utilisons un répertoire `build`.
 
 ```shell
 meson setup build --prefix=/path/to/install/gemc
 ```
 
-La phase d'**installation** compilera et installera GEMC. Nous utilisons ici `-q` pour une compilation silencieuse.
+La phase d'**installation** compilera et installera GEMC. Ici, nous utilisons `-q` pour une compilation
+silencieuse.
 
 ```shell
 meson install -C build -q
 ```
 
-Après l'installation, vous pouvez exécuter `meson test -C build` pour tester GEMC avec la configuration choisie.
+Après l'installation, vous pouvez exécuter `meson test -C build` pour tester la version de GEMC compilée avec
+cette configuration.
 
 <br/>
 
 ### Options de compilation
 
-- L'option de configuration `-Droot=enabled` ajoutera la prise en charge de ROOT (nécessite ROOT sur votre système).
+- L'option de configuration `-Droot=enabled` ajoutera la prise en charge de ROOT (nécessite que ROOT soit
+  installé sur votre système).
 - L'option de configuration `-Di_test=true` activera les interfaces graphiques dans les tests.
 - Utilisez `-v` lors de la compilation ou des tests pour obtenir une sortie détaillée.
-- Pour effacer le répertoire de compilation et repartir de zéro, utilisez `rm -rf build` puis relancez la configuration.
-- Utilisez `-jN` pour définir le nombre de threads pendant la compilation.
+- Pour supprimer le répertoire de compilation et recommencer, utilisez `rm -rf build` puis relancez la
+  configuration.
+- Utilisez `-jN` pour définir le nombre de threads lors de la compilation.
 
 <br/>
 
 ### Après l'installation
 
-Ajoutez ces lignes à votre fichier de configuration du shell (par ex. `~/.bashrc` ou `~/.zshrc`) :
+Ajoutez ces lignes à votre fichier de configuration du shell (par exemple `~/.bashrc` ou `~/.zshrc`) :
 
 ```shell
 export PATH=/path/to/install/gemc/bin:/path/to/install/gemc/python_env/bin:$PATH
 ```
 
-La deuxième entrée de PATH ajoute l'environnement virtuel Python fourni afin que `python3`
-désigne l'interpréteur de cet environnement — ce qui permet d'utiliser `import pygemc`
+La seconde entrée de PATH ajoute l'environnement virtuel Python fourni afin que `python3`
+pointe vers l'interpréteur de cet environnement, ce qui permet d'utiliser `import pygemc`
 dans vos scripts.
 
-Vérifiez le simulateur et les outils Python installés avec :
+Vérifiez le simulateur installé et les outils Python avec :
 
 ```shell
 gemc -v
@@ -438,14 +466,14 @@ gemc-analyzer --help
 ### Systèmes de détecteurs CLAS12 depuis les sources
 
 Les systèmes de détecteurs CLAS12
-([`clas12-systems`](https://github.com/gemc/clas12-systems)) 0.3 utilisent la même procédure de compilation Meson
-et ne nécessitent plus d'installation préalable de GEMC. Dans un environnement ne disposant que de Geant4 — par
-exemple une image Docker [`g4install`](https://github.com/gemc/g4install) — la compilation construit automatiquement
-GEMC à partir du sous-projet `gemc` et l'installe dans le même préfixe d'installation. La géométrie des détecteurs
-et les plugins peuvent ainsi être installés entièrement à partir de zéro. Seul Geant4 doit déjà être présent
-(il n'est jamais compilé) ; la recherche de GEMC privilégie, dans cet ordre, l'option explicite
-`-Duse-gemc-location=<dir>`, une installation existante de GEMC accessible via `PATH`/pkg-config, puis le
-sous-projet compilé depuis les sources.
+([`clas12-systems`](https://github.com/gemc/clas12-systems)) 0.3 se compilent avec la même procédure Meson et ne
+nécessitent plus de GEMC préinstallé. Dans un environnement ne disposant que de Geant4 — par exemple une image
+Docker [`g4install`](https://github.com/gemc/g4install) — la procédure compile automatiquement GEMC à partir du
+sous-projet `gemc` et l'installe dans le même préfixe, de sorte que la géométrie des détecteurs et les plugins
+peuvent être installés entièrement à partir de zéro. Seul Geant4 doit déjà être présent (il n'est jamais
+compilé) ; la recherche de GEMC privilégie, dans l'ordre, un emplacement explicite
+`-Duse-gemc-location=<dir>`, un GEMC déjà installé accessible via `PATH`/pkg-config, puis le sous-projet
+compilé depuis les sources.
 
 ```shell
 git clone --depth=1 --branch {{ page.latest_ctag }} https://github.com/gemc/clas12-systems
@@ -455,18 +483,18 @@ meson compile -C build
 meson install -C build
 ```
 
-À venir dans la prochaine version : lors d'une compilation avec une installation existante de GEMC, la procédure
-de compilation CLAS12 installe ou met également à jour `pygemc` et ses outils en ligne de commande sous
-`python_env`, selon la même organisation que l'installation autonome de GEMC.
+À venir dans la prochaine version : lors de la compilation avec un GEMC installé, la procédure CLAS12 installe
+ou met également à jour `pygemc` et ses outils en ligne de commande sous `python_env`, selon la même organisation
+que l'installation autonome de GEMC.
 
 
 <br/><br/>
 
 ## Exécuter dans un conteneur Docker
 
-Vous pouvez utiliser Docker pour exécuter GEMC. Les images disponibles sont listées ci-dessous.
-Les architectures `arm64` et `amd64` sont prises en charge (sauf pour les images Arch Linux, disponibles
-uniquement en `amd64` [^1]).
+Vous pouvez utiliser Docker pour exécuter GEMC. Les images disponibles sont répertoriées ci-dessous.
+`arm64` et `amd64` sont tous deux pris en charge (sauf pour les images Arch Linux, disponibles uniquement en
+`amd64` [^1]).
 
 {:.zebra}
 
@@ -476,16 +504,18 @@ uniquement en `amd64` [^1]).
 | {{ img.id }} {{ img.osversion }} | {{ img.gemcv }} | ```{{ img.tag }}``` | {{ img.arm64 }} | {{ img.amd64 }} |
 {% endfor %}
 
-Les adresses ci-dessus correspondent aux images [Docker Hub](https://hub.docker.com/r/gemc/gemc), publiées dans
-le cadre du programme [Docker-Sponsored Open Source](https://www.docker.com/community/open-source/application/),
-qui autorise les téléchargements anonymes illimités. Ces images sont des copies de référence de celles du
-[GitHub Container Registry](https://github.com/gemc/src/pkgs/container/src) : les deux registres hébergent un
-contenu et des tags identiques. Pour télécharger depuis GHCR, remplacez le préfixe `docker.io/gemc/gemc:` par
-`ghcr.io/gemc/src:` en conservant le même tag, par exemple `ghcr.io/gemc/src:dev-ubuntu-24.04`.
+Les adresses ci-dessus désignent les images [Docker Hub](https://hub.docker.com/r/gemc/gemc), publiées dans le
+cadre du programme [Docker-Sponsored Open Source](https://www.docker.com/community/open-source/application/),
+qui autorise un nombre illimité de téléchargements anonymes. Ces images sont des copies de référence issues du
+[GitHub Container Registry](https://github.com/gemc/src/pkgs/container/src) : les deux registres contiennent
+des contenus et des étiquettes identiques. Pour télécharger depuis GHCR, remplacez le préfixe
+`docker.io/gemc/gemc:` par `ghcr.io/gemc/src:` en conservant la même étiquette, par exemple
+`ghcr.io/gemc/src:dev-ubuntu-24.04`.
 
 Il est recommandé de monter un répertoire local pour enregistrer et conserver votre travail.
-À titre d'illustration, les commandes ci-dessous associent le chemin du conteneur `{{ page.docker_remote_mount }}`
-à `{{ page.docker_local_mount }}` et utilisent l'image `{{ site.data.docker.images[0].tag }}`.
+À titre d'illustration, les commandes ci-dessous associent le chemin du conteneur
+`{{ page.docker_remote_mount }}` à `{{ page.docker_local_mount }}` et utilisent l'image
+`{{ site.data.docker.images[0].tag }}`.
 
 [^1]: Sur un Mac Apple Silicon, ajoutez l'option `--platform linux/amd64` à la commande `docker run` pour utiliser les
 images `archlinux amd64`.
@@ -500,9 +530,9 @@ docker run -it --rm -v {{ page.docker_local_mount }}:{{ page.docker_remote_mount
 
 <br/>
 
-### Interface graphique dans le navigateur
+### Interface graphique via navigateur
 
-Définissez ces variables pour faciliter la session interactive. Choisissez votre propre mot de passe :
+Définissez ces variables pratiques pour la session interactive. Choisissez votre propre mot de passe :
 
 ```shell
 VPORTS=(-p 6080:6080 -p 5900:5900)
@@ -525,8 +555,8 @@ accéder à l'interface graphique.
 ## Exécuter avec Apptainer
 
 Les hôtes Linux peuvent utiliser `apptainer` (anciennement `singularity`) pour exécuter des conteneurs Docker.
-Vous pouvez l'utiliser avec les images Docker ci-dessus. Il fonctionne de manière similaire à Docker, mais le
-script de point d'entrée doit être chargé explicitement dans le shell.
+Vous pouvez l'utiliser avec les images Docker ci-dessus. Son fonctionnement est similaire à celui de Docker,
+mais le script de point d'entrée doit être chargé explicitement dans le shell courant.
 
 ```
 apptainer exec --cleanenv --bind {{ page.docker_local_mount }}:{{ page.docker_remote_mount}} docker://{{ site.data.docker.images[0].tag }} bash
@@ -542,18 +572,18 @@ gemc -v
 <br/>
 
 > [!WARNING]
-> L'interface graphique, en particulier les fenêtres OpenGL, peut ne pas fonctionner correctement dans Apptainer
-> lorsque vous vous connectez via un hôte distant.
+> L'interface graphique, en particulier les fenêtres OpenGL, peut ne pas fonctionner correctement dans
+> Apptainer lorsque vous vous connectez via un hôte distant.
 
 
 <br/>
 
 <blockquote class="doc-important" markdown="1">
-**Note**
+**Remarque**
 
-Apptainer utilise un répertoire de cache par défaut pour stocker les images. S'il est plein, placez le cache et
-les répertoires temporaires à un emplacement disposant d'un espace disque suffisant.
-Par exemple, définissez `sim_cache` sur un emplacement disposant d'assez d'espace :
+Apptainer utilise un répertoire de cache par défaut pour stocker les images. S'il devient plein, choisissez un
+emplacement disposant de suffisamment d'espace disque pour les répertoires de cache et les fichiers temporaires.
+Par exemple, définissez `sim_cache` pour désigner un emplacement disposant de suffisamment d'espace :
 
 ```shell
 	export sif_cache=/path/to/$USER/cache
@@ -581,8 +611,9 @@ et relancez apptainer.
 
 <br/>
 
-Les installations à partir d'archives binaires ne nécessitent que les paquets d'exécution requis par l'exécutable
-`gemc` et les outils utilisés pour télécharger et décompresser l'archive. ROOT est volontairement exclu de cette liste.
+Les installations par archive binaire ne nécessitent que les paquets d'exécution requis par l'exécutable `gemc`
+et les outils utilisés pour télécharger et décompresser l'archive. ROOT n'est volontairement pas inclus dans
+cette liste.
 
 <br/>
 
@@ -653,8 +684,8 @@ libx11 libxext libxmu libxt mesa qt6-base qt6-svg qt6-charts qt6-translations tb
 
 {% capture btab7 %}
 
-Le binaire est lié à Qt, SQLite, expat, zlib et TBB de Homebrew ; XQuartz fournit l'environnement d'exécution
-X11/OpenGL utilisé pour la visualisation.
+Le binaire est lié aux versions Homebrew de Qt, SQLite, expat, zlib et TBB ; XQuartz fournit l'environnement
+d'exécution X11/OpenGL utilisé par la visualisation.
 
 ```shell
 brew install qt sqlite expat zlib tbb
@@ -694,27 +725,29 @@ tab7_content=btab7
 
 <br/>
 
-- Outils de compilation et compilateurs :
+- Outils de construction et compilateurs :
 
-    - Compilateur C++ et bibliothèque standard prenant en charge C++20 pour GEMC 0.5 ou une version ultérieure —
-      GCC 11+, Clang 13+ ou Apple Clang 14+ ; chaque plateforme prise en charge fournit déjà un compilateur adapté
-    - [CMake](https://cmake.org) 3.16 ou une version ultérieure
-    - [Meson](https://mesonbuild.com) 1.10.1 ou une version ultérieure
+    - Compilateur C++ et bibliothèque standard prenant en charge C++20 pour GEMC 0.5 ou une version ultérieure
+      — GCC 11+, Clang 13+ ou Apple Clang 14+ ; chaque plateforme prise en charge fournit déjà un compilateur
+      répondant à ces exigences
+    - [CMake](https://cmake.org) 3.16 ou version ultérieure
+    - [Meson](https://mesonbuild.com) 1.10.1 ou version ultérieure
 
 <br/>
 
 - Paquets système (généralement installés avec le gestionnaire de paquets de votre système) :
 
-    - expat : 2.0.1 ou une version ultérieure
-    - zlib : 1.2.3 ou une version ultérieure
-    - [Qt6](https://www.qt.io) : 6.4.2 ou une version ultérieure (requis pour l'interface graphique) ; SVG fournit
-      les icônes de la barre d'outils et Charts active l'Analyzer de l'interface graphique, mais les deux modules
-      sont facultatifs
-    - [ROOT](https://root.cern) : 6.36.04 ou une version ultérieure (facultatif, requis pour la sortie ROOT)
+    - expat : 2.0.1 ou version supérieure
+    - zlib : 1.2.3 ou version supérieure
+    - [Qt6](https://www.qt.io) : 6.4.2 ou version supérieure (requis pour l'interface graphique) ; SVG fournit
+      les icônes de la barre d'outils et Charts permet d'utiliser Analyzer dans l'interface graphique, mais les
+      deux modules sont facultatifs
+    - [ROOT](https://root.cern) : 6.36.04 ou version supérieure (facultatif, requis pour la sortie ROOT)
 
 <br/>
 
-Commandes d'installation en une ligne pour les paquets et dépendances de base sur macOS et quelques distributions Linux populaires :
+Commandes d'installation en une ligne pour les paquets de base et les dépendances sur macOS et quelques
+distributions Linux populaires :
 
 <br/>
 
@@ -859,11 +892,12 @@ tab7_content=tab7
 
 <br/>
 
-- Bibliothèques externes, compilées depuis les sources avec la même norme C++ que GEMC (C++20 pour GEMC 0.5 ou une version ultérieure) :
+- Bibliothèques externes, compilées depuis les sources avec la même norme C++ que GEMC (C++20 pour GEMC 0.5 ou
+  une version ultérieure) :
 
-    - [CLHEP](https://proj-clhep.web.cern.ch/proj-clhep/) : 2.4.6.0 ou une version ultérieure
-    - [Xerces-C](https://xerces.apache.org/xerces-c/) : 3.2 ou une version ultérieure
-    - [Geant4](https://geant4.web.cern.ch) : 11.3.2 ou une version ultérieure
+    - [CLHEP](https://proj-clhep.web.cern.ch/proj-clhep/) : 2.4.6.0 ou version supérieure
+    - [Xerces-C](https://xerces.apache.org/xerces-c/) : 3.2 ou version supérieure
+    - [Geant4](https://geant4.web.cern.ch) : 11.3.2 ou version supérieure
 
 <br/>
 

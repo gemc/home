@@ -17,8 +17,10 @@ reflects from the inner surface of the mirror shell, and is collected by a small
 
 Copy the example to your current directory, create the geometry, and run one event:
 
+{% include notes/example-copy-note.md example="optical/parabolic_mirror" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/optical/parabolic_mirror .
+gemc-example optical/parabolic_mirror
 cd parabolic_mirror
 ./parabolic_mirror.py
 gemc parabolic_mirror.yaml -n=1

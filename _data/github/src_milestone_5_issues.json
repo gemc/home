@@ -5,8 +5,28 @@
     "assignees": [],
     "author_association": "COLLABORATOR",
     "body": "Saved YAML failed parsing at an unkeyed not-provided sentinel.\n\nEmit keyed YAML nulls and real boolean switch values. Preserve nested values and empty collections.\n\nValidation: Typed nulls/booleans, nested optional values, empty lists, preserved generator options and equivalent generated-bank replay. Regression failed against the original implementation and passed with the focused fix. Combined source build/install and all 44 affected regressions passed. The 32-example sweep retained its 19/32 baseline with no new failing examples.\n\nCloses gemc/src#193.\n\nVerification on 2026-11-15: all 44 selected affected regressions passed again on the combined nine-fix source. Each issue also has a separate failing-original/passing-fixed regression. These PR branches each contain only their own fix; shared-file conflicts may need resolving as other fixes merge. No clean full-project-suite claim: the broader source-example baseline remains 19/32, with no newly failing examples in the combined sweep.\n",
-    "closed_at": null,
-    "closed_by": null,
+    "closed_at": "2026-12-01T14:27:09Z",
+    "closed_by": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
+      "events_url": "https://api.github.com/users/maureeungaro/events{/privacy}",
+      "followers_url": "https://api.github.com/users/maureeungaro/followers",
+      "following_url": "https://api.github.com/users/maureeungaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/maureeungaro/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/maureeungaro",
+      "id": 7451841,
+      "login": "maureeungaro",
+      "node_id": "MDQ6VXNlcjc0NTE4NDE=",
+      "organizations_url": "https://api.github.com/users/maureeungaro/orgs",
+      "received_events_url": "https://api.github.com/users/maureeungaro/received_events",
+      "repos_url": "https://api.github.com/users/maureeungaro/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/maureeungaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/maureeungaro/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/maureeungaro",
+      "user_view_type": "public"
+    },
     "comments": 0,
     "comments_url": "https://api.github.com/repos/gemc/src/issues/200/comments",
     "created_at": "2026-11-15T23:18:54Z",
@@ -32,7 +52,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -62,10 +82,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "PR_kwDODkwbjc8AAAABPZdnsw",
@@ -74,7 +94,7 @@
     "pull_request": {
       "diff_url": "https://github.com/gemc/src/pull/200.diff",
       "html_url": "https://github.com/gemc/src/pull/200",
-      "merged_at": null,
+      "merged_at": "2026-12-01T14:27:09Z",
       "patch_url": "https://github.com/gemc/src/pull/200.patch",
       "url": "https://api.github.com/repos/gemc/src/pulls/200"
     },
@@ -91,12 +111,12 @@
       "url": "https://api.github.com/repos/gemc/src/issues/200/reactions"
     },
     "repository_url": "https://api.github.com/repos/gemc/src",
-    "state": "open",
+    "state": "closed",
     "state_reason": null,
     "timeline_url": "https://api.github.com/repos/gemc/src/issues/200/timeline",
     "title": "fix: preserve saved configuration types and replay",
     "type": null,
-    "updated_at": "2026-11-30T19:10:03Z",
+    "updated_at": "2026-12-01T14:27:09Z",
     "url": "https://api.github.com/repos/gemc/src/issues/200",
     "user": {
       "avatar_url": "https://avatars.githubusercontent.com/u/6391402?v=4",
@@ -215,7 +235,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -245,10 +265,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "PR_kwDODkwbjc8AAAABPZdmow",
@@ -419,7 +439,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -449,10 +469,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "PR_kwDODkwbjc8AAAABPZdlqQ",
@@ -623,7 +643,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -653,10 +673,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "PR_kwDODkwbjc8AAAABPZdklg",
@@ -806,7 +826,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -836,10 +856,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "PR_kwDODkwbjc8AAAABPZdjeg",
@@ -989,7 +1009,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -1019,10 +1039,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "PR_kwDODkwbjc8AAAABPZdimA",
@@ -1183,7 +1203,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -1213,10 +1233,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "PR_kwDODkwbjc8AAAABPZdhig",
@@ -1319,8 +1339,28 @@
     ],
     "author_association": "COLLABORATOR",
     "body": "# Automatically saved configurations contain invalid YAML and cannot be replayed\n\nAt commit `db22b3c1b0a4209401d92961cad78c1838f4c56f`, a successful simulation writes a configuration that GEMC cannot read back.\n\n## Reproduction\n\nUse separate working directories to preserve the saved input:\n\n```bash\nmkdir initial replay\n(cd initial && gemc -n=1 -nthreads=1 '-gparticle=[{name: geantino, p: 1*GeV}]')\n(cd replay && gemc ../initial/gemc.saved_configuration.yaml -n=1 -nthreads=1)\n```\n\nThe exact short reproduction above returns 104 with `end of map not found` at line 20. A second fresh-source reproduction using b1 also returns 104, with:\n\n```text\nError parsing ... gemc.saved_configuration.yaml ... yaml file.\nyaml-cpp: error at line 29, column 5: illegal map value\n```\n\nThe offending section is:\n\n```yaml\n# gmodifier not provided\nnot provided\nroot: G4Box 15*m 15*m 15*m G4_AIR\n```\n\nThe unkeyed scalar makes the surrounding document invalid. Exact line numbers depend on the configured options.\n\n## Cause and impact\n\n[GOption::saveOption](https://github.com/gemc/src/blob/db22b3c1b0a4209401d92961cad78c1838f4c56f/gemc/goptions/goption.cc#L163-L199) replaces null nodes with the literal string `not provided`. Absent sequence options can be serialized without their option key. Named optional scalars also change semantics: for example, null `seed` or `run_weights` becomes a real scalar rather than an unset option.\n\nExpected: reloading an automatically saved configuration preserves option values and unset states and reproduces the original run. Please serialize a complete YAML mapping with genuine nulls, and add a save/load round-trip check for scalar, switch, and sequence options.\n\nEnvironment: Linux x86_64, Geant4 11.4.3. No matching saved-configuration report was found.\n\n## Build and environment\n\n- Source commit: `db22b3c1b0a4209401d92961cad78c1838f4c56f`.\n- Container: `ghcr.io/gemc/src:dev-almalinux-10`, OCI index digest `sha256:61d5a0518f5bb3f90ef669d4def27567844530150dd72ee90e8ecaf9a085f503`.\n- OS: AlmaLinux 10.2, Linux x86_64.\n- GCC 14.3.1; Geant4 11.4.3; Meson 1.12.1; Python 3.12.15; ROOT 6.40.04.\n- Verification: reproduced on 2026-11-13 using a fresh source build of the commit above, with its own installed plugins selected explicitly. The build and installation succeeded.\n\nWithin the initialized container, the source build uses:\n\n```bash\nmeson setup build --prefix=\"$PWD/install\"\nmeson compile -C build\nmeson install -C build\nexport GEMC_PREFIX=\"$PWD/install\"\nexport PATH=\"$GEMC_PREFIX/bin:$PATH\"\nexport LD_LIBRARY_PATH=\"$GEMC_PREFIX/lib:${LD_LIBRARY_PATH:-}\"\nexport GEMC_PLUGIN_PATH=\"$GEMC_PREFIX/lib\"\n```\n\nThe Geant4 pkg-config files must be available to Meson. Run the reproduction in a fresh working directory after initializing these runtime paths. Example-based reproductions require the installed example database generated by the standard installation.\n",
-    "closed_at": null,
-    "closed_by": null,
+    "closed_at": "2026-12-01T14:27:11Z",
+    "closed_by": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
+      "events_url": "https://api.github.com/users/maureeungaro/events{/privacy}",
+      "followers_url": "https://api.github.com/users/maureeungaro/followers",
+      "following_url": "https://api.github.com/users/maureeungaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/maureeungaro/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/maureeungaro",
+      "id": 7451841,
+      "login": "maureeungaro",
+      "node_id": "MDQ6VXNlcjc0NTE4NDE=",
+      "organizations_url": "https://api.github.com/users/maureeungaro/orgs",
+      "received_events_url": "https://api.github.com/users/maureeungaro/received_events",
+      "repos_url": "https://api.github.com/users/maureeungaro/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/maureeungaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/maureeungaro/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/maureeungaro",
+      "user_view_type": "public"
+    },
     "comments": 0,
     "comments_url": "https://api.github.com/repos/gemc/src/issues/193/comments",
     "created_at": "2026-11-13T23:00:29Z",
@@ -1351,7 +1391,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -1381,10 +1421,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABfF6rNg",
@@ -1404,12 +1444,12 @@
       "url": "https://api.github.com/repos/gemc/src/issues/193/reactions"
     },
     "repository_url": "https://api.github.com/repos/gemc/src",
-    "state": "open",
-    "state_reason": null,
+    "state": "closed",
+    "state_reason": "completed",
     "status": {
-      "category": "started",
-      "id": 8,
-      "name": "In review"
+      "category": "completed",
+      "id": 5,
+      "name": "Done"
     },
     "sub_issues_summary": {
       "completed": 0,
@@ -1428,7 +1468,7 @@
       "node_id": "IT_kwDOAMwCa84AGjnT",
       "updated_at": "2024-07-26T10:30:03Z"
     },
-    "updated_at": "2026-11-30T19:07:41Z",
+    "updated_at": "2026-12-01T14:27:11Z",
     "url": "https://api.github.com/repos/gemc/src/issues/193",
     "user": {
       "avatar_url": "https://avatars.githubusercontent.com/u/6391402?v=4",
@@ -1532,7 +1572,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -1562,10 +1602,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABfF6qbQ",
@@ -1733,7 +1773,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -1763,10 +1803,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABfF6pUg",
@@ -1930,7 +1970,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -1960,10 +2000,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABfF6oJA",
@@ -2127,7 +2167,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -2157,10 +2197,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABfF6myA",
@@ -2304,7 +2344,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -2334,10 +2374,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABfF6liw",
@@ -2489,7 +2529,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -2519,10 +2559,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABfF6kSA",
@@ -2677,7 +2717,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -2707,10 +2747,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABfF6ixQ",
@@ -2876,7 +2916,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -2906,10 +2946,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABfFy5OA",
@@ -3064,7 +3104,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -3094,10 +3134,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABZKDdrQ",
@@ -3272,7 +3312,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -3302,10 +3342,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABV3qyaA",
@@ -3469,7 +3509,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -3499,10 +3539,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABIPL0xA",
@@ -3626,7 +3666,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -3656,10 +3696,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABKDLPJA",
@@ -3803,7 +3843,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -3833,10 +3873,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABE4kvNA",
@@ -3946,7 +3986,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -3976,10 +4016,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc8AAAABBC1Z-Q",
@@ -4114,7 +4154,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -4144,10 +4184,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc7Rgm1d",
@@ -4322,7 +4362,7 @@
     "locked": false,
     "milestone": {
       "closed_at": null,
-      "closed_issues": 17,
+      "closed_issues": 19,
       "created_at": "2026-08-18T18:12:54Z",
       "creator": {
         "avatar_url": "https://avatars.githubusercontent.com/u/7451841?v=4",
@@ -4352,10 +4392,10 @@
       "labels_url": "https://api.github.com/repos/gemc/src/milestones/5/labels",
       "node_id": "MI_kwDODkwbjc4BCOW7",
       "number": 5,
-      "open_issues": 7,
+      "open_issues": 5,
       "state": "open",
       "title": "GEMC Version 0.6",
-      "updated_at": "2026-11-30T19:54:06Z",
+      "updated_at": "2026-12-01T14:27:12Z",
       "url": "https://api.github.com/repos/gemc/src/milestones/5"
     },
     "node_id": "I_kwDODkwbjc6eW7K8",

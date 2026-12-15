@@ -6,12 +6,13 @@ lang: ja
 human_reviewed: false
 ---
 
-# 放物面鏡の例
+# 放物面ミラーの例
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-この例では、2つのGeant4 `G4Paraboloid` ソリッドから望遠鏡のような光学鏡を構築します。光学光子の平行
-ビームが光学真空ボリュームに入射し、鏡シェルの内面で反射して、公称焦点付近にある小さな
-%%gPhotonDetector%% パネルに集められます。
+この例では、2つの Geant4 `G4Paraboloid` ソリッドから望遠鏡のような光学ミラーを構築します。
+平行な光学光子束が光学真空ボリュームに入射し、
+ミラーシェルの内面で反射して、公称焦点付近にある小さな
+%%gPhotonDetector%% パネルで収集されます。
 
 <br/>
 
@@ -19,8 +20,10 @@ human_reviewed: false
 
 この例を現在のディレクトリにコピーし、ジオメトリを作成して、1イベントを実行します:
 
+{% include notes/example-copy-note.md example="optical/parabolic_mirror" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/optical/parabolic_mirror .
+gemc-example optical/parabolic_mirror
 cd parabolic_mirror
 ./parabolic_mirror.py
 gemc parabolic_mirror.yaml -n=1
@@ -30,13 +33,14 @@ gemc parabolic_mirror.yaml -n=1
 
 ## ジオメトリ
 
-この鏡は薄いブール演算シェルです。ジオメトリスクリプトは、2つの構築オペランドを定義します:
+ミラーはブーリアン演算で作成した薄いシェルです。ジオメトリスクリプトでは、形状の構築に使う
+2つのオペランドを定義します:
 
 * %%outer_dish%% - 外側の `G4Paraboloid`;
-* %%inner_dish%% - 空のキャビティを定義する、やや小さい `G4Paraboloid`。
+* %%inner_dish%% - 内部の空洞を定義する、わずかに小さい `G4Paraboloid`。
 
-どちらのオペランドも %%exist%% を %%0%% に設定して公開されます。これらは検出器ボリュームとして配置され
-ませんが、そのソリッドは最終的なブール演算で引き続き利用できます:
+どちらのオペランドも %%exist%% を %%0%% に設定して公開されます。これらは検出器ボリュームとしては
+配置されませんが、そのソリッドは最終的なブーリアン演算で引き続き利用できます:
 
 ```python
 mirror = GVolume("parabolic_dish")
@@ -49,8 +53,9 @@ mirror.mirror = "parabolic_reflector"
 mirror.publish(cfg)
 ```
 
-`G4Paraboloid` では、%%-dz%% での半径が %%+dz%% での半径よりも小さい必要があります。最終的なシェルは、
-開いた側が入射する光子に面するように、x軸まわりに180度回転されます。
+`G4Paraboloid` では、%%-dz%% における半径が %%+dz%% における半径よりも小さい必要があります。
+最終的なシェルは x 軸のまわりに180度回転され、
+開口部が入射光子の方向を向くようになっています。
 
 インタラクティブビューア:
 
@@ -72,9 +77,9 @@ caption="Parabolic mirror simulation with 1 generated optical-photon event."
 
 <br/>
 
-## 鏡面
+## ミラー表面
 
-鏡のコーティングは、最終的なブール演算シェルに取り付けられた `GMirror` スキンサーフェスです:
+ミラーのコーティングは、最終的なブーリアンシェルに設定された `GMirror` スキンサーフェスです:
 
 ```python
 reflector = GMirror("parabolic_reflector")
@@ -91,7 +96,8 @@ reflector.publish(cfg)
 mirror.mirror = "parabolic_reflector"
 ```
 
-鏡面のフィールドについては、[鏡のドキュメント](/home/documentation/optical/mirrors)を参照してください。
+ミラー表面のフィールドについては、[ミラーのドキュメント](/home/documentation/optical/mirrors)を
+参照してください。
 
 <br/>
 
@@ -109,7 +115,8 @@ detector.set_identifier("panel", 1)
 detector.publish(cfg)
 ```
 
-ステアリングカードは光学物理を有効にし、光学光子を鏡の開口部に向けて発射します:
+ステアリングカードでは光学物理を有効にし、光学光子を
+ミラーの開口部に向けて発射します:
 
 ```yaml
 phys_list: FTFP_BERT + G4OpticalPhysics
@@ -123,5 +130,5 @@ gparticle:
     delta_vy: 17*cm
 ```
 
-Geant4は、生成された光学光子の偏光がゼロであると警告し、ランダムな偏光を割り当てる場合があります。この
-警告は、この単純な光源では想定内のものです。
+Geant4 は、生成された光学光子の偏光がゼロであるという警告を出し、
+ランダムな偏光を割り当てる場合があります。この警告は、この単純な線源では想定されるものです。

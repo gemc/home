@@ -64,6 +64,9 @@ Run-level records are emitted once at the end of the run:
 Frame records (stream type) are written in a similar bracketed style showing the frame header
 followed by the integral payload values.
 
+**Upcoming with the next release:** the event header also reports the conditions `run` number alongside
+the event number, timestamp, and thread.
+
 <br/>
 
 ## When to use ASCII

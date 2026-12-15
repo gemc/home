@@ -31,8 +31,10 @@ You can run this example in your browser: [![{{ example.title }}]({{ example.bad
 Copy the example to your current directory.
 To create the geometry, run 1 event, and produce ROOT and CSV output files:
 
+{% include notes/example-copy-note.md example="optical/cherenkov" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/optical/cherenkov .
+gemc-example optical/cherenkov
 cd cherenkov
 ./cherenkov.py
 gemc cherenkov.yaml -n=1

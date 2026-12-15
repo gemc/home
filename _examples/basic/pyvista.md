@@ -19,8 +19,10 @@ for the full API reference.
 
 Copy the example to your current directory:
 
+{% include notes/example-copy-note.md example="basic/pyvista" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/pyvista .
+gemc-example basic/pyvista
 cd pyvista
 ./gemc_pyvista.py
 ```

@@ -11,9 +11,9 @@ human_reviewed: false
 
 <br/>
 
-Cet exemple illustre les opérations booléennes de GEMC sur les solides. Il construit trois solides placés
-à partir de volumes composants non placés : une plaque avec un trou obtenu par soustraction, une croix
-formée par une union et une lentille formée par l'intersection de deux sphères.
+Cet exemple illustre les opérations sur les solides booléens de GEMC. Il construit trois solides placés
+à partir de volumes composants non placés : une plaque avec un trou soustrait, une croix issue d'une union,
+et une lentille issue de l'intersection de deux sphères.
 
 <br/>
 
@@ -22,8 +22,10 @@ formée par une union et une lentille formée par l'intersection de deux sphère
 Copiez l'exemple dans votre répertoire courant.
 Pour créer la géométrie et exécuter 10 événements :
 
+{% include notes/example-copy-note.md example="basic/boolean_solids" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/boolean_solids .
+gemc-example basic/boolean_solids
 cd boolean_solids
 ./boolean_solids.py
 gemc boolean_solids.yaml -n=10
@@ -44,10 +46,10 @@ Le monde (une boîte nommée %%root%%) contient trois volumes booléens visibles
 | %%lens%% | intersection | %%sphere_one * sphere_two%% |
 
 Les volumes composants utilisent le matériau spécial %%Component%%. Ils définissent les opérandes de
-l'expression booléenne, mais ne sont pas placés comme volumes visibles du détecteur. Les volumes booléens
-résultants sont placés comme tout autre `GVolume`, avec leur matériau, leur couleur, leur position et leur rotation.
+l'expression booléenne mais ne sont pas placés comme volumes de détecteur visibles. Les volumes booléens
+résultants sont placés comme tout autre `GVolume`, avec leur propre matériau, couleur, position et rotation.
 
-Visionneuse interactive :
+Visualiseur interactif :
 
 {% assign boolean_solids_vtksz = "/assets/images/examples/boolean_solids/boolean_solids.vtksz" %}
 
@@ -64,7 +66,7 @@ Visionneuse interactive :
 
 ## Expressions booléennes
 
-Un solide booléen est sélectionné en attribuant une valeur à %%solidsOpr%% :
+Un solide booléen est sélectionné en affectant %%solidsOpr%% :
 
 ```python
 plate.solidsOpr = 'plate_box - plate_hole'
@@ -72,9 +74,9 @@ cross.solidsOpr = 'bar + bar_rotated'
 lens.solidsOpr = 'sphere_one * sphere_two'
 ```
 
-Le premier opérande est évalué à sa propre origine. Le second utilise sa propre position et sa propre
-rotation par rapport au premier. Par exemple, %%plate_hole%% est décalé de 30 mm avant d'être soustrait
-de %%plate_box%%, de sorte que le trou est décentré.
+Le premier opérande est évalué à sa propre origine. Le second opérande utilise sa propre position et sa
+propre rotation par rapport au premier opérande. Par exemple, %%plate_hole%% est décalé de 30 mm avant
+d'être soustrait de %%plate_box%%, de sorte que le trou est décentré.
 
 <br/>
 
@@ -92,7 +94,8 @@ gparticle:
     randomVertexModel: uniform
 ```
 
-Voir aussi la [documentation du générateur interne]( /home/documentation/generator/internal ) pour en savoir plus.
+Consultez également la [documentation du générateur interne]( /home/documentation/generator/internal ) pour
+plus d'informations.
 
 <br/>
 
@@ -107,14 +110,15 @@ stockée dans un fichier SQLite nommé `gemc.db`.
 ./boolean_solids.py
 ```
 
-Voir aussi [Construction de la géométrie]( /home/documentation/geometry/geometry_building ) pour en savoir plus.
+Consultez également la page [Construction de la géométrie]( /home/documentation/geometry/geometry_building )
+pour plus d'informations.
 
 <br/>
 
 ### Exécution de GEMC
 
-Le fichier `boolean_solids.yaml` permet d'exécuter la configuration. Ajoutez `-gui` pour l'exécuter
-en mode interactif :
+Le fichier `boolean_solids.yaml` peut être utilisé pour exécuter la configuration. Ajoutez `-gui` pour une
+exécution interactive :
 
 ```shell
 gemc boolean_solids.yaml -gui

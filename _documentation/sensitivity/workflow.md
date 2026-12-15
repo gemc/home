@@ -148,6 +148,11 @@ truth for hits rejected through the global `-applyThresholds` / `-applyInefficie
 non-intrinsic plugin. This removes the excess of low-energy true hits that calorimeters such as the CLAS12
 ECAL recorded below their intrinsic threshold.
 
+**Upcoming with the next release:** `-also_reject_true_info=false` now retains the pre-readout truth for
+*every* rejected hit, including those dropped by an intrinsic threshold or efficiency policy. Truth
+retention then follows the single option uniformly, treating intrinsic and configuration-controlled
+rejections the same; the default `-also_reject_true_info=true` still drops the truth row with the hit.
+
 <br/>
 
 ## Output — per event or end of run

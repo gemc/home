@@ -25,8 +25,10 @@ its own GEMC view of 100 events.
 
 Copy the example from your GEMC installation and generate its ASCII geometry:
 
+{% include notes/example-copy-note.md example="basic/generator_manipulations" %}
+
 ```shell
-cp -r "$GEMC_HOME/examples/basic/generator_manipulations" .
+gemc-example basic/generator_manipulations
 cd generator_manipulations
 python generator_manipulations.py -f ascii
 gemc uniform_z.yaml -gui

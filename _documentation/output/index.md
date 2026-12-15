@@ -76,6 +76,11 @@ Run-based outputs (such as `dosimeter`) accumulate across the full run and produ
 myrun.root
 ```
 
+**Upcoming with the next release:** when one job processes several conditions runs, all runs are retained
+in the shared output instead of overwriting earlier ones. Set
+[`runs_to_separate_files`](/home/documentation/api/options/runs_to_separate_files) to write each run to
+its own file, named with a `_run<run>` infix before the thread suffix (for example `myrun_run18305_t0.root`).
+
 The number of threads is controlled by `nthreads`. A value of `0` (the default) uses one thread
 per available core.
 

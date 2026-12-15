@@ -6,10 +6,10 @@ lang: ja
 human_reviewed: false
 ---
 
-# 一様磁場の例
+# 一定磁場の例
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-この磁場の例では、`gmultipoles` を使って縦方向に一様な磁場を表示します。イベントを実行することなく
+この磁場の例では、`gmultipoles` を使って縦方向の一様な磁場を表示します。イベントを実行することなく
 磁力線の可視化を確認するための、最小限のシーンです。
 
 {% assign example = site.data.examples | where: "title", "Constant Field" | first %}
@@ -18,10 +18,12 @@ human_reviewed: false
 
 ## クイックスタート
 
-例をカレントディレクトリにコピーし、ジオメトリデータベースを構築して、磁場表示を開きます:
+例を現在のディレクトリにコピーし、ジオメトリデータベースを構築して、磁場表示を開きます:
+
+{% include notes/example-copy-note.md example="fields/constant" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/fields/constant .
+gemc-example fields/constant
 cd constant
 ./constant.py
 gemc constant.yaml -gui
@@ -31,14 +33,14 @@ gemc constant.yaml -gui
 
 ## ジオメトリ
 
-ジオメトリは `constant.py` で定義されています。ワールドボリューム %%root%% には、1 つの透明な
-ボックス %%constant_field_box%% が含まれ、その %%mfield%% プロパティは %%constant%% に設定されています。
+ジオメトリは `constant.py` で定義されています。ワールドボリューム %%root%% には、1 つの透明なボックス
+%%constant_field_box%% が含まれており、その %%mfield%% プロパティは %%constant%% に設定されています。
 
 <br/>
 
 ## 磁場の定義
 
-YAML ファイルは、`gmultipoles` を通じて縦方向の一様磁場を定義します:
+YAML ファイルでは、`gmultipoles` を通じて縦方向の一様な磁場を定義します:
 
 ```yaml
 gmultipoles:
@@ -49,7 +51,7 @@ gmultipoles:
     longitudinal: true
 ```
 
-表示オプションでは、30 本の磁力線と補助的なジオメトリのエッジを要求します:
+表示オプションでは、30 本の磁力線と補助的なジオメトリのエッジを要求しています:
 
 ```yaml
 show_field_lines: 30
@@ -69,8 +71,8 @@ caption="Constant field display: a transparent box with uniform field lines."
 
 ## 使い方
 
-`constant.yaml` では `n: 0` が設定されているため、この表示シーンに `/run/beamOn` は不要です。
-設定された磁場をある点で確認するには、`-fieldAt` を追加します:
+ファイル `constant.yaml` では `n: 0` が設定されているため、この表示シーンでは `/run/beamOn` は不要です。
+設定された磁場を特定の点で確認するには、`-fieldAt` を追加します:
 
 ```shell
 gemc constant.yaml -fieldAt="0*cm 0*cm 0*cm"

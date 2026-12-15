@@ -6,20 +6,24 @@ lang: zh
 human_reviewed: false
 ---
 
-# 抛物面镜示例
+# 抛物面反射镜示例
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-本示例使用两个 Geant4 `G4Paraboloid` 实体构建一个类似望远镜的光学反射镜。一束平行的光学光子进入一个光学真空
-体，从镜壳的内表面反射，并由位于标称焦点附近的一小块 %%gPhotonDetector%% 面板收集。
+本示例使用两个 Geant4 `G4Paraboloid` 实体构建了一个类似望远镜的光学反射镜。
+一束平行的光学光子进入光学真空区域，
+经反射镜壳体的内表面反射后，由标称焦点附近的一个小型
+%%gPhotonDetector%% 面板收集。
 
 <br/>
 
 ## 快速开始
 
-将示例复制到当前目录，创建几何结构，并运行一个事件：
+将示例复制到当前目录，创建几何结构，并运行一个事例：
+
+{% include notes/example-copy-note.md example="optical/parabolic_mirror" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/optical/parabolic_mirror .
+gemc-example optical/parabolic_mirror
 cd parabolic_mirror
 ./parabolic_mirror.py
 gemc parabolic_mirror.yaml -n=1
@@ -29,12 +33,14 @@ gemc parabolic_mirror.yaml -n=1
 
 ## 几何结构
 
-反射镜是一个薄的布尔壳体。几何脚本定义了两个构造操作数：
+反射镜是一个通过布尔运算构成的薄壳。几何脚本定义了两个用于构造壳体的
+操作数：
 
-* %%outer_dish%% —— 外侧的 `G4Paraboloid`；
-* %%inner_dish%% —— 一个略小的 `G4Paraboloid`，用于定义空腔。
+* %%outer_dish%% - 外侧的 `G4Paraboloid`；
+* %%inner_dish%% - 一个略小的 `G4Paraboloid`，用于定义空腔。
 
-两个操作数发布时都将 %%exist%% 设为 %%0%%。它们不会作为探测器体被放置，但其实体仍可用于最终的布尔运算：
+这两个操作数在发布时都将 %%exist%% 设为 %%0%%。它们不会作为探测器体放置，
+但其实体仍可用于最终的布尔运算：
 
 ```python
 mirror = GVolume("parabolic_dish")
@@ -47,8 +53,9 @@ mirror.mirror = "parabolic_reflector"
 mirror.publish(cfg)
 ```
 
-`G4Paraboloid` 要求 %%-dz%% 处的半径小于 %%+dz%% 处的半径。最终的壳体绕 x 轴旋转 180 度，使开口面朝向入射的
-光子。
+`G4Paraboloid` 要求 %%-dz%% 处的半径小于
+%%+dz%% 处的半径。最终的壳体绕 x 轴旋转 180 度，使其开口一侧朝向
+入射光子。
 
 交互式查看器：
 
@@ -72,7 +79,7 @@ caption="Parabolic mirror simulation with 1 generated optical-photon event."
 
 ## 反射镜表面
 
-反射镜镀层是一个附着在最终布尔壳体上的 `GMirror` 表皮表面（skin surface）：
+反射镜镀层通过附着于最终布尔壳体的 `GMirror` 表皮表面（skin surface）定义：
 
 ```python
 reflector = GMirror("parabolic_reflector")
@@ -89,7 +96,8 @@ reflector.publish(cfg)
 mirror.mirror = "parabolic_reflector"
 ```
 
-有关反射镜表面字段，请参阅[反射镜文档](/home/documentation/optical/mirrors)。
+有关反射镜表面的字段，
+请参阅[反射镜文档](/home/documentation/optical/mirrors)。
 
 <br/>
 
@@ -107,7 +115,8 @@ detector.set_identifier("panel", 1)
 detector.publish(cfg)
 ```
 
-该控制卡启用光学物理，并将光学光子射入反射镜孔径：
+运行控制卡启用光学物理过程，并将光学光子发射到
+反射镜的入光口内：
 
 ```yaml
 phys_list: FTFP_BERT + G4OpticalPhysics
@@ -121,4 +130,5 @@ gparticle:
     delta_vy: 17*cm
 ```
 
-Geant4 可能会警告生成的光学光子偏振为零，并为其分配随机偏振。对于这个简单的光源，该警告是预期之中的。
+Geant4 可能会警告生成的光学光子的偏振矢量为零，并为其指定
+随机偏振。对于这个简单的光源，出现该警告是预期行为。

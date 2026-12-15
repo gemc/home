@@ -6,11 +6,11 @@ lang: ja
 human_reviewed: false
 ---
 
-# ソレノイド ASCII フィールドマップの例
+# ソレノイド ASCII 磁場マップの例
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-このフィールドの例では、`asciimap` フィールドプラグインを通じて読み込まれる円筒形の ASCII フィールドマップを
-表示します。マップファイルは意図的に小さくしてあるため、例の確認や変更が簡単に行えます。
+この磁場の例では、`asciimap` 磁場プラグインで読み込んだ円筒座標系の ASCII 磁場マップを表示します。
+マップファイルは意図的に小さくしてあるため、例の内容を確認したり変更したりするのが容易です。
 
 {% assign example = site.data.examples | where: "title", "Solenoid ASCII Field Map" | first %}
 
@@ -18,10 +18,12 @@ human_reviewed: false
 
 ## クイックスタート
 
-この例を現在のディレクトリにコピーし、ジオメトリデータベースを構築して、フィールド表示を開きます。
+例をカレントディレクトリにコピーし、ジオメトリデータベースをビルドして、磁場表示を開きます。
+
+{% include notes/example-copy-note.md example="fields/solenoid" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/fields/solenoid .
+gemc-example fields/solenoid
 cd solenoid
 ./solenoid.py
 gemc solenoid.yaml -gui
@@ -31,14 +33,14 @@ gemc solenoid.yaml -gui
 
 ## ジオメトリ
 
-ジオメトリは `solenoid.py` で定義されています。ワールドボリューム %%root%% には透明なチューブ
-%%solenoid_field_tube%% が 1 つ含まれており、その %%mfield%% プロパティは %%solenoid%% に設定されています。
+ジオメトリは `solenoid.py` で定義されています。ワールドボリューム %%root%% には、1 つの透明なチューブ
+%%solenoid_field_tube%% が含まれており、その %%mfield%% プロパティは %%solenoid%% に設定されています。
 
 <br/>
 
-## フィールドの定義
+## 磁場の定義
 
-YAML ファイルは `solenoid_map.txt` を円筒 z 型の ASCII マップとして読み込みます。
+この YAML ファイルは、`solenoid_map.txt` を cylindrical-z 形式の ASCII マップとして読み込みます。
 
 ```yaml
 gfields:
@@ -53,11 +55,11 @@ gfields:
 ```
 
 マップの最初の 2 列は %%transverse%% と %%longitudinal%% です。次の 2 列は、テスラ単位で表した
-フィールドの横方向成分と縦方向成分です。
+磁場の横方向成分と縦方向成分です。
 
 <br/>
 
-## フィールド表示
+## 磁場表示
 
 {% include figure.html
 src="/assets/images/examples/solenoid/gemc_view.png"
@@ -68,8 +70,8 @@ caption="Solenoid ASCII-map display: a transparent tube with field lines from a 
 
 ## 使い方
 
-ファイル `solenoid.yaml` では `n: 0` が設定されているため、この表示シーンでは `/run/beamOn` は不要です。
-設定したフィールドをある点で確認するには、`-fieldAt` を追加します。
+ファイル `solenoid.yaml` では `n: 0` が設定されているため、この表示シーンには `/run/beamOn` は不要です。
+設定した磁場をある点で確認するには、`-fieldAt` を追加します。
 
 ```shell
 gemc solenoid.yaml -fieldAt="1*m 0*m 0*m"

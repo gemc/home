@@ -6,11 +6,11 @@ lang: it
 human_reviewed: false
 ---
 
-# Esempio di Campo Costante
+# Esempio di campo costante
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-Questo esempio di campo mostra un campo magnetico longitudinale uniforme utilizzando `gmultipoles`. È una
-scena minimale per verificare la visualizzazione delle linee di campo senza eseguire eventi.
+Questo esempio di campo mostra un campo magnetico longitudinale uniforme usando `gmultipoles`. È una
+scena minimale per verificare la visualizzazione delle linee di campo senza simulare eventi.
 
 {% assign example = site.data.examples | where: "title", "Constant Field" | first %}
 
@@ -20,8 +20,10 @@ scena minimale per verificare la visualizzazione delle linee di campo senza eseg
 
 Copia l'esempio nella directory corrente, costruisci il database della geometria e apri la visualizzazione del campo:
 
+{% include notes/example-copy-note.md example="fields/constant" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/fields/constant .
+gemc-example fields/constant
 cd constant
 ./constant.py
 gemc constant.yaml -gui
@@ -31,12 +33,12 @@ gemc constant.yaml -gui
 
 ## Geometria
 
-La geometria è definita in `constant.py`. Il volume world %%root%% contiene una scatola trasparente,
-%%constant_field_box%%, con la sua proprietà %%mfield%% impostata su %%constant%%.
+La geometria è definita in `constant.py`. Il volume mondo %%root%% contiene una scatola trasparente,
+%%constant_field_box%%, con la proprietà %%mfield%% impostata su %%constant%%.
 
 <br/>
 
-## Definizione del Campo
+## Definizione del campo
 
 Il file YAML definisce un campo uniforme longitudinale tramite `gmultipoles`:
 
@@ -49,7 +51,7 @@ gmultipoles:
     longitudinal: true
 ```
 
-Le opzioni di visualizzazione richiedono 30 linee di campo e i bordi geometrici ausiliari:
+Le opzioni di visualizzazione richiedono 30 linee di campo e gli spigoli ausiliari della geometria:
 
 ```yaml
 show_field_lines: 30
@@ -58,11 +60,11 @@ show_auxiliary_edges: true
 
 <br/>
 
-## Visualizzazione del Campo
+## Visualizzazione del campo
 
 {% include figure.html
 src="/assets/images/examples/constant/gemc_view.png"
-caption="Visualizzazione del campo costante: una scatola trasparente con linee di campo uniformi."
+caption="Constant field display: a transparent box with uniform field lines."
 %}
 
 <br/>

@@ -6,28 +6,31 @@ lang: zh
 human_reviewed: false
 ---
 
-# 镜面示例
+# 反射镜示例
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-本示例展示 GEMC 的光学表面（"镜面"）。三个完全相同的 1 GeV 电子穿过一段低折射率气体辐射体，
-每个电子都瞄准一块反射板的中心。切伦科夫光子沿每个电子保持在一个狭窄的前向锥内，并落在该电子对应的
-反射板上。每块板演示一种不同的镜面定义：
+本示例展示 GEMC 的光学表面（“反射镜”）。三个完全相同的 1 GeV 电子穿过一个低折射率气体辐射体，
+每个电子都瞄准一块反射板的中心。切伦科夫光子保持在各电子前进方向周围的狭窄锥形区域内，
+并落到该电子对应的反射板上。每块反射板演示一种不同的反射镜定义：
 
-* %%polished_metal%% —— 带有显式反射率表的 `dielectric_metal` / `polished` / `unified` 皮肤表面
-  （skin surface）：典型的金属镀膜镜面；
-* %%rough_metal%% —— 同样的皮肤表面，但采用 `ground` 抛光方式：反射进入一个镜面反射瓣
+* %%polished_metal%% - `dielectric_metal` / `polished` / `unified` 表皮表面（skin surface），带有
+  显式的反射率表：典型的金属镀膜反射镜；
+* %%rough_metal%% - 相同的表皮表面，但采用 `ground` 磨砂表面处理：反射光分布在镜面反射瓣内
   （%%specularlobe%% = 1），其模糊程度由 %%sigmaAlpha%% 设定；
-* %%semi_transparent%% —— 一面半镀银镜面，定义为辐射体与其反射板之间的**边界表面**
-  （border surface）：60% 的光子被反射，30% 的光子透过反射板（%%transmittance%%），10% 被吸收。
+* %%semi_transparent%% - 一面半镀银反射镜，定义为辐射体与其反射板之间的**边界表面**：
+  60% 的光子被反射，30% 的光子透过
+  反射板（%%transmittance%%），10% 被吸收。
 
-每块板将其光子反射回它自己上游的光子探测器面板（使用 %%gPhotonDetector%% 数字化，并以其镜面的
-颜色绘制），因此各面板看到的条件完全相同，仅反射方式不同。第四块面板在光子穿越半透明板后面一段大间隙
-后统计透射的光子。典型的相对光子计数（以平板面板为 1）：
+每块反射板都将其光子反射回各自上游的光子探测器面板（使用
+%%gPhotonDetector%% 数字化处理，并以对应反射镜的颜色绘制），因此各面板所处的条件相同，
+只有反射方式不同。第四块面板统计透射光子的数量，
+这些光子在到达面板前会穿过半透明板后方的一段大间隙。典型的相对光子计数
+（平面面板 = 1）：
 
 | 面板 | 表面 | 相对计数 |
 |---|---|---|
-| 平板（金色） | polished，R = 0.90 | 1.00 |
-| 粗糙（番茄红） | 镜面反射瓣，sigmaAlpha = 0.03 | 约 0.99（图像模糊，略有泄漏） |
+| 平面（金色） | 抛光，R = 0.90 | 1.00 |
+| 粗糙（番茄红） | 镜面反射瓣，sigmaAlpha = 0.03 | 约 0.99（图像模糊，少量光子漏出） |
 | 半透明（蓝色） | 反射，R = 0.60 | 约 0.69（= 0.60 / 0.90） |
 | 后方（蓝色） | 透射，T = 0.30 | 约 0.37（= 0.30 / 0.90） |
 
@@ -36,10 +39,12 @@ human_reviewed: false
 ## 快速开始
 
 将示例复制到当前目录。
-要创建几何体、运行 10 个事例并生成 CSV 输出文件，请运行：
+要创建几何结构、运行 10 个事件并生成 CSV 输出文件，请执行：
+
+{% include notes/example-copy-note.md example="optical/mirrors" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/optical/mirrors .
+gemc-example optical/mirrors
 cd mirrors
 ./mirrors.py
 gemc mirrors.yaml -n=10
@@ -47,17 +52,20 @@ gemc mirrors.yaml -n=10
 
 <br/>
 
-## 几何
+## 几何结构
 
-几何体在 `mirrors.py` 中定义。世界体 %%root%% 包含一个 1 m^3 的气体辐射体
+几何结构在 `mirrors.py` 中定义。世界体 %%root%% 包含一个体积为 1 m^3 的气体辐射体
 （%%radiatorGas%%，一种折射率约为 1.001 的演示用气体）。辐射体内部包含：
 
-* 位于辐射体中部的三块薄板：两块承载皮肤镜面的铝板，以及半透明板 —— 由辐射体气体制成，以便透射的
-  光子可以不受干扰地继续前进 —— 由 %%semi_transparent%% 边界表面作用于其上；
-* 三块上游光子探测器面板，每块与一块反射板对齐，并以其镜面的颜色绘制，收集该板反射的光子；
-* 半透明板后面一段长长的透射间隙，填充光学真空（折射率为 1），使电子在间隙中不辐射切伦科夫光，
-  从而可以看到透射的光子穿越该间隙；
-* 位于间隙末端的第四块面板，收集透射的光子。
+* 辐射体中部的三块薄板：两块设置了表皮反射镜的铝板，以及
+  %%semi_transparent%% 边界表面所对应的半透明板；该半透明板由辐射体气体制成，
+  使透射光子能够不受干扰地继续传播；
+* 三块上游光子探测器面板，每块都与一块反射板对齐，并以对应反射镜的
+  颜色绘制，用于收集该反射板反射的光子；
+* 半透明板后方的一段长透射间隙，填充光学真空
+  （折射率为 1），使电子在间隙内不产生切伦科夫辐射，
+  并使透射光子穿过间隙的过程清晰可见；
+* 间隙末端的第四块面板，用于收集透射光子。
 
 交互式查看器：
 
@@ -79,9 +87,9 @@ caption="Mirrors simulation with 1 generated event."
 
 <br/>
 
-## 镜面定义
+## 反射镜定义
 
-每面镜面都是一个随几何体一同发布的 `GMirror`：
+每面反射镜都是一个与几何结构一同发布的 `GMirror`：
 
 ```python
 polished = GMirror("polished_metal")
@@ -94,25 +102,26 @@ polished.reflectivity = "0.90 0.90 0.89 0.88 0.87"
 polished.publish(cfg)
 ```
 
-各体积通过名称引用它们：
+几何体通过名称引用这些反射镜：
 
 ```python
 plate.mirror = "polished_metal"
 ```
 
-完整的字段参考请参阅[镜面文档](/home/documentation/optical/mirrors)。
+完整的字段参考
+请参阅[反射镜文档](/home/documentation/optical/mirrors)。
 
 <br/>
 
 ## 物理
 
-steering card 启用光学物理：
+控制卡启用光学物理：
 
 ```yaml
 phys_list: FTFP_BERT + G4OpticalPhysics
 ```
 
-运行该示例会打印 GEMC 创建的表面：
+运行该示例会打印出 GEMC 创建的表面：
 
 ```text
 G4World: created optical surface <mirrors/polished_metal> type <dielectric_metal>,
@@ -121,24 +130,25 @@ G4World: created 3 optical surfaces, attached to 2 skin and 1 border logical sur
 ```
 
 
-## 使用 GEMC Analyzer 绘图
+## 使用 GEMC 分析器绘图
 
-请先用 10 个事例运行 GEMC。默认的 YAML 文件会写出 analyzer 的 CSV 数据流。
+请先运行 GEMC，模拟 10 个事件。默认的 YAML 文件会将分析器的数据流写入 CSV 文件。
 
 ```shell
 gemc mirrors.yaml -n=10
 ```
 
-### 各面板的 y 对 x
+### 各面板的 y 对 x 分布
 
-下面的图将光学光子的击中位置按 %%panel%% 拆分。后方的透射面板单独作为一幅图展示，不与半透明反射
-面板的图合并。每幅图上显示的计数是从真信息数据流（true-information stream）中选出的行数。
+下图按 %%panel%% 分别显示光学光子的击中位置。后方透射面板
+单独绘图，不与半透明反射面板的图合并。每张图上
+显示的计数是从真值信息流中选出的行数。
 
 | | |
 |:---:|:---:|
-| ![flat panel y vs x][mirrors-flat-panel-yvsx] | ![rough panel y vs x][mirrors-rough-panel-yvsx] |
-| 平板反射面板<br>计数 = 2,445 | 粗糙反射面板<br>计数 = 2,269 |
-| ![semi panel y vs x][mirrors-semi-panel-yvsx] | ![back panel y vs x][mirrors-back-panel-yvsx] |
+| ![平面面板 y 对 x 分布][mirrors-flat-panel-yvsx] | ![粗糙面板 y 对 x 分布][mirrors-rough-panel-yvsx] |
+| 平面反射面板<br>计数 = 2,445 | 粗糙反射面板<br>计数 = 2,269 |
+| ![半透明面板 y 对 x 分布][mirrors-semi-panel-yvsx] | ![后方面板 y 对 x 分布][mirrors-back-panel-yvsx] |
 | 半透明反射面板<br>计数 = 1,681 | 后方透射面板<br>计数 = 918 |
 
 [mirrors-flat-panel-yvsx]: /home/assets/images/examples/mirrors/flat_panel_y_vs_x.png

@@ -64,6 +64,9 @@ event,timestamp,thread,detector,<identifier>,<identifier>,...,<variable>,<variab
 The exact variable columns depend on the detector's digitization plugin. The first row of each file
 is written when the first event with data arrives; the column set is fixed at that point.
 
+**Upcoming with the next release:** event rows also carry a `run` column identifying the conditions run
+that produced the hit, so combined output from several runs in one job stays distinguishable.
+
 <br/>
 
 ## Reading with pandas

@@ -11,24 +11,26 @@ human_reviewed: false
 
 <br/>
 
-この例では、48枚の台形パドルをリング状に一周配置した円筒形のシンチレータバレル検出器を構築します。
-`distribute_on_circle` API を使って、円周上に等角度間隔でボリュームを複製する方法を示します。
-また、隣り合う面がほぼ隙間なく接するように、
-パドルの寸法を決める方法を説明します。
+この例では、完全なリング状に配置された 48 枚の台形パドルで構成される円筒形のシンチレータバレル検出器を構築します。
+円周上に等しい角度間隔でボリュームを複製する `distribute_on_circle` API の使用方法と、
+隣接する面がほぼ隙間なく接するように
+パドルの寸法を決める方法を示します。
 
 
 {% assign example = site.data.examples | where: "title", "Scintillator Barrel" | first %}
-この例はブラウザ上で実行できます: [![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
+この例はブラウザで実行できます: [![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
 
 <br/>
 
 ## クイックスタート
 
-この例を現在のディレクトリにコピーします。
-ジオメトリを作成して3イベントを実行するには、次のようにします。
+この例をカレントディレクトリにコピーします。
+ジオメトリを作成し、3 イベントを実行するには、次のコマンドを使用します:
+
+{% include notes/example-copy-note.md example="basic/scintillator_barrel" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/basic/scintillator_barrel .
+gemc-example basic/scintillator_barrel
 cd scintillator_barrel
 ./scintillator_barrel.py
 gemc scintillator_barrel.yaml
@@ -39,20 +41,20 @@ gemc scintillator_barrel.yaml
 ## ジオメトリ
 
 ジオメトリは `scintillator_barrel.py` で定義されています。ワールド（%%root%% という名前のボックス）には、
-リング状に配置された48個の同一の %%paddle%% ボリュームが含まれています。
+リング状に配置された 48 個の同一の %%paddle%% ボリュームが含まれます:
 
-- 各 %%paddle%% は `G4Trap` の一般台形ソリッド（材質は %%G4_PLASTIC_SC_VINYLTOLUENE%%）で、
-  幅の広い面が半径方向外側を、幅の狭い面がビーム軸側を向いています。
-- 隣接する外側の面が隙間なく接するように、弦の公式を使ってパドルの寸法を決めます。
+- 各 %%paddle%% は `G4Trap` 一般台形（%%G4_PLASTIC_SC_VINYLTOLUENE%%）であり、
+  広い面を半径方向外側に、狭い面をビーム軸側に向けています。
+- 隣接する外側の面が隙間なく接するように、弦の長さの公式を用いてパドルの寸法を決めます:
   - 外側の半幅: `pX  = (radius + pY) × sin(π/n)`
   - 内側の半幅: `pLTX = (radius − pY) × sin(π/n)`
-- `distribute_on_circle(n=48, radius=400 mm, align=True, axis='z')` は、各コピーを z 軸まわりに
-  7.5° の等間隔で配置し、回転させます。
+- `distribute_on_circle(n=48, radius=400 mm, align=True, axis='z')` は、各コピーを
+  z 軸まわりに 7.5° の等間隔で配置・回転させます。
 
-`distribute_on_circle` の完全な API リファレンスと寸法の計算に用いる幾何学的関係については、
+`distribute_on_circle` の完全な API リファレンスと寸法計算に用いる幾何学的関係については、
 [構造ヘルパー](/home/documentation/geometry/structure)のドキュメントを参照してください。
 
-インタラクティブビューア（48枚すべてのパドルで構成されるバレル）:
+インタラクティブビューア（48 枚のパドルで構成されるバレル全体）:
 
 <iframe
   src="{{ site.baseurl }}/assets/vtkjs-viewer.html?fileURL={{ site.baseurl }}/assets/images/examples/scintillator_barrel/scintillator_barrel.vtksz"
@@ -67,7 +69,7 @@ gemc scintillator_barrel.yaml
 
 ## 物理リスト
 
-デフォルトでは `QBBC` が使用され、YAML ファイルで `phys_list: QBBC` として選択されます。
+デフォルトでは `QBBC` が使用され、YAML ファイルの `phys_list: QBBC` で指定されています。
 
 {% include notes/physics-list-note.md %}
 
@@ -75,7 +77,7 @@ gemc scintillator_barrel.yaml
 
 ## ジェネレータ
 
-粒子の運動学的条件は YAML ファイルで定義されます。
+粒子の運動学的パラメータは YAML ファイルで定義されます:
 
 ```yaml
 gparticle:
@@ -92,7 +94,7 @@ gparticle:
 
 ## デジタイゼーション
 
-各 %%paddle%% には、一意のパドル識別子とともに %%flux%% デジタイゼーションが割り当てられます。
+各 %%paddle%% には、一意のパドル識別子とともに %%flux%% デジタイゼーションが割り当てられます:
 
 ```python
 paddle.digitization = "flux"
@@ -100,15 +102,16 @@ paddle.digitization = "flux"
 v.set_identifier("paddle", i)
 ```
 
-詳細については、[フラックスのドキュメント]( /home/documentation/sensitivity/flux )を参照してください。
+詳細については、[Flux のドキュメント]( /home/documentation/sensitivity/flux )を参照してください。
 
 <br/>
 
 ## `distribute_on_circle` API
 
-`GVolume` の `distribute_on_circle` メソッドは、指定した半径 `radius` の円周上に
-テンプレートボリュームを `n` 個複製します。`align=True` の場合、各コピーはさらに、選択した軸のまわりに
-その角度位置 φᵢ だけ回転し、各パドルのローカル座標系が半径方向に揃います。
+`GVolume` の `distribute_on_circle` メソッドは、指定した `radius` を半径とする円周上に、
+テンプレートボリュームを `n` 個複製します。`align=True` を指定すると、各コピーはさらに、
+選択した軸まわりにその角度位置 φᵢ だけ回転し、各パドルの局所座標系が
+半径方向に揃うようにします:
 
 ```python
 for i, v in enumerate(paddle.distribute_on_circle(n, radius, align=True, axis='z')):
@@ -116,8 +119,8 @@ for i, v in enumerate(paddle.distribute_on_circle(n, radius, align=True, axis='z
     v.publish(cfg)
 ```
 
-このメソッドは、角度ステップごとに1つずつ、独立した `GVolume` コピーのリストを返します。各コピーは
-`<name>_i` という名前で、`(radius·cos φᵢ, radius·sin φᵢ, 0)` に配置されます。
+このメソッドは、角度ステップごとに 1 つずつ、独立した `GVolume` コピーのリストを返します。各コピーには
+`<name>_i` という名前が付けられ、`(radius·cos φᵢ, radius·sin φᵢ, 0)` に配置されます。
 完全な API リファレンスは[構造ヘルパー](/home/documentation/geometry/structure)のドキュメントにあります。
 
 <br/>
@@ -126,8 +129,8 @@ for i, v in enumerate(paddle.distribute_on_circle(n, radius, align=True, axis='z
 
 ### 検出器の構築
 
-検出器を構築するには Python スクリプト `scintillator_barrel.py` を使用します。デフォルトでは、
-構成は `gemc.db` という名前の SQLite ファイルに保存されます。コマンドラインオプションで
+Python スクリプト `scintillator_barrel.py` を使って検出器を構築します。デフォルトでは、
+構成は `gemc.db` という名前の SQLite ファイルに保存されます。コマンドラインオプションで、
 データベースの種類、バリエーション、ラン番号を指定できます。
 
 詳細については、[ジオメトリの構築]( /home/documentation/geometry/geometry_building )も参照してください。
@@ -136,22 +139,22 @@ for i, v in enumerate(paddle.distribute_on_circle(n, radius, align=True, axis='z
 
 ### GEMC の実行
 
-`scintillator_barrel.yaml` ファイルを使ってシミュレーションを実行します。インタラクティブに実行するには、
-`-gui` を追加します。
+`scintillator_barrel.yaml` ファイルでシミュレーションを実行します。インタラクティブに実行するには、
+`-gui` を追加します:
 
 ```shell
 gemc scintillator_barrel.yaml -gui
 ```
 
 必要に応じて `scintillator_barrel.yaml` を変更してください。特に、イベント数の変更、
-スレッド数の増加、出力形式の選択などを行えます。
+スレッドの追加、出力形式の選択などを行えます。
 
 <br/>
 
 ## イベントの実行
 
-以下のビューは、θ = 90° で半径方向外側に3個の陽子を発射した1イベント後のバレルを、
-ビーム軸方向から見たものです。各陽子はシンチレータパドルを1枚ずつ通過します。
+以下のビューは、θ = 90° で半径方向外側に 3 個の陽子を発射した 1 イベント後のバレルを、
+端面から見たものです。各陽子は 1 枚のシンチレータパドルを通過します。
 
 {% include figure.html
 src="/assets/images/examples/scintillator_barrel/gemc_view.png"
@@ -163,7 +166,7 @@ travel radially outward, each depositing energy in one paddle."
 
 ## 出力
 
-%%gstreamer%% オプションで出力ファイル名と形式を選択します。
+%%gstreamer%% オプションで、出力ファイル名と形式を選択します:
 
 ```yaml
 gstreamer:
@@ -177,13 +180,14 @@ gstreamer:
 
 ## GEMC Analyzer によるプロット
 
-まず1,000イベントで GEMC を実行します。デフォルトの YAML ファイルはアナライザ用の CSV ストリームを書き出します。
+まず、GEMC で 1,000 イベントを実行します。デフォルトの YAML ファイルの設定では、
+アナライザ用の CSV ストリームが書き出されます。
 
 ```shell
 gemc scintillator_barrel.yaml -n=1000
 ```
 
-ヒットごとの総エネルギー付与量をプロットします。
+ヒットごとの総エネルギー付与量をプロットします:
 
 ```shell
 gemc-analyzer barrel_t0_digitized.csv totEdep --kind csv
@@ -193,7 +197,7 @@ gemc-analyzer barrel_t0_digitized.csv totEdep --kind csv
 
 [scintillator_barrel-analyzer_totEdep]: /home/assets/images/examples/scintillator_barrel/analyzer_totEdep.png
 
-粒子トラックの真のエネルギーをプロットします。
+粒子トラックの真のエネルギーをプロットします:
 
 ```shell
 gemc-analyzer barrel_t0_true_info.csv E --kind csv --data true_info

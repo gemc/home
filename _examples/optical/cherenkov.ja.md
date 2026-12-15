@@ -14,13 +14,13 @@ human_reviewed: false
 [highy-img]: /home/assets/images/examples/cherenkov/high_index_radiator_y_vs_x.png
 
 
-# Cherenkov の例 
+# チェレンコフ放射の例 
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
-この例では、GEMC 検出器で Cherenkov 放射を有効にする方法を示します。
-3 つのラジエーター名は、中立的なデモ用のラベルです。これらの光学定数は非物理的な場合があり、
+この例では、GEMC 検出器でチェレンコフ放射を有効にする方法を示します。
+3 つのラジエーター名は、特定の実在材料を指さないデモ用のラベルです。これらの光学定数は非物理的な場合があり、
 実在する材料の定義として解釈すべきではありません。
 
 {% assign example = site.data.examples | where: "title", "Cherenkov" | first %}
@@ -32,10 +32,12 @@ human_reviewed: false
 ## クイックスタート
 
 この例を現在のディレクトリにコピーします。
-ジオメトリを作成し、1 イベントを実行し、ROOT および CSV の出力ファイルを生成するには:
+ジオメトリを作成し、1 イベントを実行して ROOT および CSV の出力ファイルを生成するには、次のようにします:
+
+{% include notes/example-copy-note.md example="optical/cherenkov" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/optical/cherenkov .
+gemc-example optical/cherenkov
 cd cherenkov
 ./cherenkov.py
 gemc cherenkov.yaml -n=1
@@ -45,10 +47,10 @@ gemc cherenkov.yaml -n=1
 
 ## ジオメトリ
 
-以下に示すジオメトリは `cherenkov.py` で定義されています。これは 3 つのバリエーションで生成されます:
-%%default%%、%%mediumIndexRadiator%%、%%highIndexRadiator%% です。
+下図に示すジオメトリは `cherenkov.py` で定義されています。次の 3 つのバリエーションで生成されます:
+%%default%%、%%mediumIndexRadiator%%、%%highIndexRadiator%%。
 
-ワールド（%%root%% という名前のボックス）には %%radiator%% ボックスが含まれます。ラジエーターの材料は選択したバリエーションによって異なります:
+ワールド（%%root%% という名前のボックス）には %%radiator%% ボックスが含まれます。ラジエーターの材料は、選択したバリエーションによって異なります:
 
 {:.zebra .compact-table}
 
@@ -59,7 +61,7 @@ gemc cherenkov.yaml -n=1
 | %%highIndexRadiator%% | %%highIndexRadiator%% | 緑 | 1.0500-1.0530 |
 
 
-- 4 つのボックス（%%detector_left%%、%%detector_right%%、%%detector_top%%、%%detector_bottom%%）で構成される %%gPhotonDetector%% 検出器。これにより、ビーム用に中心部へ小さな穴が残されます。
+- 4 つのボックス（%%detector_left%%、%%detector_right%%、%%detector_top%%、%%detector_bottom%%）で構成される %%gPhotonDetector%% 検出器。中央にはビームを通すための小さな穴が残されています。
 
 インタラクティブビューア:
 
@@ -82,7 +84,7 @@ caption="Cherenkov geometry with 1 generated electron. The highIndexRadiator vol
 
 ## 物理リスト
 
-YAML ファイルではデフォルトで `FTFP_BERT + G4OpticalPhysics` が使用されます。光学光子を生成するには、光学物理コンポーネントが必要です。
+YAML ファイルでは、デフォルトで `FTFP_BERT + G4OpticalPhysics` が使用されます。光学光子を生成するには、光学物理コンポーネントが必要です。
 
 {% include notes/physics-list-note.md %}
 
@@ -90,7 +92,7 @@ YAML ファイルではデフォルトで `FTFP_BERT + G4OpticalPhysics` が使�
 
 ## ジェネレーター
 
-粒子の運動学は YAML ファイルで定義されています:
+粒子の運動学的条件は YAML ファイルで定義されます:
 
 ```yaml
 gparticle:
@@ -99,7 +101,7 @@ gparticle:
     vz: -50*cm
 ```
 
-詳細については、[内部ジェネレーターのドキュメント]( /home/documentation/generator/internal ) も参照してください。
+詳細については [内部ジェネレーターのドキュメント]( /home/documentation/generator/internal ) も参照してください。
 
 
 <br/>
@@ -107,8 +109,8 @@ gparticle:
 
 ## デジタイゼーション
 
-検出器ボリュームの感度は、`cherenkov.py` 内の %%gPhotonDetector%% デジタイゼーション（GEMC に組み込まれている
-利用可能なルーチンの 1 つ）で指定されます。
+検出器ボリュームの感度設定には、%%gPhotonDetector%% デジタイゼーション（GEMC に用意されている組み込みルーチンの 1 つ）を使用し、
+`cherenkov.py` 内で指定します。
 
 %%identifier%% は、異なる検出器ボックスを区別するために使用されます:
 
@@ -117,44 +119,42 @@ backplate.digitization = "gPhotonDetector"
 backplate.set_identifier("detector", panel_id)
 ```
 
-詳細については、[Flux のドキュメント]( /home/documentation/sensitivity/gPhotonDetector ) を参照してください。
+詳細については [Flux のドキュメント]( /home/documentation/sensitivity/gPhotonDetector ) を参照してください。
 
 
 <br/>
 
 ## 使い方
 
-### 検出器の構築
+### 検出器のビルド
 
-Python スクリプト `cherenkov.py` を使用して検出器を構築します。デフォルトでは、セットアップは
-`gemc.db` という名前の SQLite ファイルに保存されます。コマンドラインオプションで、データベースの種類、
-バリエーション、ラン番号を定義できます。
+Python スクリプト `cherenkov.py` を使って検出器をビルドします。デフォルトでは、セットアップは
+`gemc.db` という名前の SQLite ファイルに保存されます。コマンドラインオプションで、データベースの種類、バリエーション、ラン番号を指定できます。
 
-詳細については、[ジオメトリの構築]( /home/documentation/geometry/geometry_building ) も参照してください。
+詳細については [ジオメトリのビルド]( /home/documentation/geometry/geometry_building ) も参照してください。
 
 <br/>
 
 ### GEMC の実行
 
-ファイル `cherenkov.yaml` を使用してセットアップを実行できます。インタラクティブに実行するには `-gui` を追加します:
+セットアップの実行には `cherenkov.yaml` ファイルを使用できます。インタラクティブに実行するには `-gui` を追加します:
 
 ```shell
 gemc cherenkov.yaml -gui
 ```
 
-YAML は `g4view.cloudPoints: 60000` を設定しており、クラウドスタイルのボリュームが、レンダリングされた
-ジオメトリのスクリーンショットに対して十分に密になるようにしています。
+YAML では `g4view.cloudPoints: 60000` を設定し、ジオメトリのスクリーンショットでクラウド表示のボリュームを十分な点密度で描画できるようにしています。
 
-必要に応じて `cherenkov.yaml` を変更してください。特に、粒子の追加、スレッド数の制御、出力の変更などに使用します。
-%%gPhotonDetector%% デジタイゼーションは、エネルギーをまったく付与しない場合でも光学光子を記録するため、
+必要に応じて `cherenkov.yaml` を変更して、粒子の追加、スレッド数の制御、出力の変更などを行ってください。
+%%gPhotonDetector%% デジタイゼーションは、エネルギー付与がゼロの場合でも光学光子を記録するため、
 この例では %%recordZeroEdep%% は必要ありません。
 
 <br/>
 
 ### バリエーション
 
-YAML ファイル内では、バリエーションは %%mediumIndexRadiator%% に設定されています。材料を変更するには、これを
-%%default%% または %%highIndexRadiator%% に置き換えることができます。例えば:
+YAML ファイル内では、バリエーションは %%mediumIndexRadiator%% に設定されています。これを %%default%% または %%highIndexRadiator%%
+に置き換えると、材料を変更できます。例:
 
 ```yaml
 gsystem:
@@ -162,16 +162,16 @@ gsystem:
     variation: highIndexRadiator
 ```
 
-以下に示すように、ラジエーター材料が異なると、光子の収量や角度も異なります。
+ラジエーターの材料が異なると、下図に示すように光子の生成数と放出角も異なります。
 これらの光学定数はデモ用の値であり、非物理的な場合があります。
-バリエーションごとに個別の出力ファイルが必要な場合は、%%gstreamer%% のファイル名にバリエーション名を使用してください。
+バリエーションごとに個別の出力ファイルを作成したい場合は、%%gstreamer%% のファイル名にバリエーション名を使用してください。
 
 
 <br/>
 
 |:---:|:---:|:---:|
-| ![low index radiator](/home/assets/images/examples/cherenkov/low_index_radiator.png) | ![medium index radiator](/home/assets/images/examples/cherenkov/medium_index_radiator.png) | ![high index radiator](/home/assets/images/examples/cherenkov/high_index_radiator.png) |
-| ![low index radiator y vs x](/home/assets/images/examples/cherenkov/low_index_radiator_y_vs_x.png) | ![medium index radiator y vs x](/home/assets/images/examples/cherenkov/medium_index_radiator_y_vs_x.png) | ![high index radiator y vs x](/home/assets/images/examples/cherenkov/high_index_radiator_y_vs_x.png) |
+| ![低屈折率ラジエーター](/home/assets/images/examples/cherenkov/low_index_radiator.png) | ![中屈折率ラジエーター](/home/assets/images/examples/cherenkov/medium_index_radiator.png) | ![高屈折率ラジエーター](/home/assets/images/examples/cherenkov/high_index_radiator.png) |
+| ![低屈折率ラジエーターの y 対 x](/home/assets/images/examples/cherenkov/low_index_radiator_y_vs_x.png) | ![中屈折率ラジエーターの y 対 x](/home/assets/images/examples/cherenkov/medium_index_radiator_y_vs_x.png) | ![高屈折率ラジエーターの y 対 x](/home/assets/images/examples/cherenkov/high_index_radiator_y_vs_x.png) |
 
 <p class="image-caption">
   左: <span class="gstring">lowIndexRadiator</span>、中央: <span class="gstring">mediumIndexRadiator</span>、右: <span class="gstring">highIndexRadiator</span>。
@@ -190,7 +190,7 @@ caption="Cherenkov simulation: electron beam entering the radiator volume."
 
 ## 出力
 
-%%gstreamer%% オプションは、出力ファイル名とフォーマットを選択します:
+%%gstreamer%% オプションで出力ファイル名と形式を選択します:
 
 
 ```yaml
@@ -199,16 +199,16 @@ gstreamer:
     filename: cherenkov
 ```
 
-%%gPhotonDetector%% はイベントごとのデジタイゼーションであるため、GEMC はスレッドごとに 1 つの出力ファイルを生成します。
-ROOT ファイルの場合は、`hadd` を使用してファイルをマージできます。
+%%gPhotonDetector%% はイベント単位で処理を行うデジタイゼーションであるため、GEMC はスレッドごとに 1 つの出力ファイルを生成します。
+ROOT ファイルの場合、`hadd` を使ってファイルをマージできます。
 
-詳細については、[出力のドキュメント]( /home/documentation/output ) も参照してください。
+詳細については [出力のドキュメント]( /home/documentation/output ) も参照してください。
 
 <br/>
 
 ## GEMC Analyzer によるプロット
 
-まず GEMC を 1 イベントで実行します。デフォルトの YAML ファイルは、アナライザー用の CSV ストリームを書き出します。
+まず GEMC を 1 イベントで実行します。デフォルトの YAML ファイルでは、解析ツール用の CSV ストリームが出力されます。
 
 ```shell
 gemc cherenkov.yaml -n=1
@@ -220,16 +220,16 @@ gemc cherenkov.yaml -n=1
 gemc-analyzer cherenkov_t0_digitized.csv totEdep --kind csv
 ```
 
-![cherenkov total energy deposited per hit][cherenkov-analyzer_totEdep]{:width="70%"}
+![チェレンコフ放射のヒットごとの総エネルギー付与][cherenkov-analyzer_totEdep]{:width="70%"}
 
 [cherenkov-analyzer_totEdep]: /home/assets/images/examples/cherenkov/analyzer_totEdep.png
 
-y 対 x のヒット位置をプロットします:
+ヒット位置の y 対 x をプロットします:
 
 ```shell
 gemc-analyzer cherenkov_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins 80
 ```
 
-![cherenkov y vs x hit positions][cherenkov-analyzer_yvsx]{:width="70%"}
+![チェレンコフ放射のヒット位置の y 対 x][cherenkov-analyzer_yvsx]{:width="70%"}
 
 [cherenkov-analyzer_yvsx]: /home/assets/images/examples/cherenkov/analyzer_yvsx.png

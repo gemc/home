@@ -15,17 +15,19 @@ human_reviewed: false
 
 {% assign example = site.data.examples | where: "title", "Simple Flux" | first %}
 
-この例はブラウザ上で実行できます: [![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
+この例はブラウザ上で実行できます：[![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
 
 <br/>
 
 ## クイックスタート
 
-この例をカレントディレクトリにコピーします。
-ジオメトリを作成し、10 イベントを実行し、ROOT および CSV の出力ファイルを生成するには、以下を実行します:
+この例を現在のディレクトリにコピーします。
+ジオメトリを作成し、10 イベントを実行して、ROOT および CSV の出力ファイルを生成するには、次のコマンドを実行します：
+
+{% include notes/example-copy-note.md example="basic/simple_flux" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/basic/simple_flux .
+gemc-example basic/simple_flux
 cd simple_flux
 ./simple_flux.py
 gemc simple_flux.yaml -n=10
@@ -35,15 +37,15 @@ gemc simple_flux.yaml -n=10
 
 ## ジオメトリ
 
-以下に示すジオメトリは `simple_flux.py` で定義されています。
+以下に示すジオメトリは、`simple_flux.py` で定義されています。
 
-ワールド（%%root%% という名前のボックス）には、次のものが含まれます:
+ワールド（%%root%% という名前のボックス）には、以下が含まれます：
 
-- %%target%%: 円柱形の液体水素ターゲット（%%G4_lH2%%）
-- %%FluxPlane%%: 空気（%%G4_AIR%%）でできたボックスで、%%flux%% デジタイゼーションが割り当てられています
+- %%target%%：円筒形の液体水素ターゲット（%%G4_lH2%%）
+- %%FluxPlane%%：空気（%%G4_AIR%%）でできたボックスで、%%flux%% デジタイゼーションが割り当てられています
 
 
-インタラクティブビューア:
+インタラクティブビューア：
 
 <iframe
   src="{{ site.baseurl }}/assets/vtkjs-viewer.html?fileURL={{ site.baseurl }}/assets/images/examples/simple_flux/simple_flux.vtksz"
@@ -57,9 +59,9 @@ gemc simple_flux.yaml -n=10
 
 <br/>
 
-## 物理リスト
+## フィジックスリスト
 
-デフォルトでは `QBBC` が使用され、YAML ファイル内で `phys_list: QBBC` により選択されます。
+デフォルトでは `QBBC` が使用され、YAML ファイル内の `phys_list: QBBC` で選択されています。
 
 {% include notes/physics-list-note.md %}
 
@@ -68,7 +70,7 @@ gemc simple_flux.yaml -n=10
 
 ## ジェネレータ
 
-粒子の運動学的条件は YAML ファイルで定義されます:
+粒子の運動学的条件は YAML ファイルで定義されています：
 
 ```yaml
 gparticle:
@@ -80,24 +82,24 @@ gparticle:
     multiplicity: 10
 ```
 
-詳細は [内部ジェネレータのドキュメント]( /home/documentation/generator/internal ) も参照してください。
+詳細については、[内部ジェネレータのドキュメント]( /home/documentation/generator/internal ) も参照してください。
 
 <br/>
 
 
 ## デジタイゼーション
 
-%%FluxPlane%% の感応設定には、%%flux%% デジタイゼーション（GEMC に組み込まれたルーチンの一つ）を使用します。
-`simple_flux.py` で指定され、識別子は %%flux_plane = 1%% です。
+%%FluxPlane%% の検出応答には、%%flux%% デジタイゼーション（GEMC に組み込まれているルーチンの 1 つ）が
+`simple_flux.py` 内で指定されており、識別子は %%flux_plane = 1%% です。
 
 ```python
 gvolume.digitization = "flux"
 gvolume.set_identifier("flux_plane", 1)
 ```
 
-この場合、%%identifier%% には %%flux_plane%% という 1 つの名前が含まれます。
+この場合、%%identifier%% には %%flux_plane%% という名前が 1 つ含まれます。
 
-詳細は [Flux のドキュメント]( /home/documentation/sensitivity/flux ) を参照してください。
+詳細については、[フラックスのドキュメント]( /home/documentation/sensitivity/flux ) を参照してください。
 
 
 デジタイズされた変数に加えて、真値情報も出力ストリームに保存されます。
@@ -109,25 +111,25 @@ gvolume.set_identifier("flux_plane", 1)
 
 ## 使い方
 
-### 検出器のビルド
+### 検出器の構築
 
-検出器をビルドするには Python スクリプト `simple_flux.py` を使用します。デフォルトでは、セットアップは SQLite ファイル
-`gemc.db` に保存されます。コマンドラインオプションで、データベースの種類、バリエーション、ラン番号を指定できます。
+検出器を構築するには、Python スクリプト `simple_flux.py` を使用します。デフォルトでは、構成は
+`gemc.db` という名前の SQLite ファイルに保存されます。コマンドラインオプションで、データベースの種類、バリエーション、ラン番号を指定できます。
 
-詳細は [ジオメトリのビルド]( /home/documentation/geometry/geometry_building ) も参照してください。
+詳細については、[ジオメトリの構築]( /home/documentation/geometry/geometry_building ) も参照してください。
 
 
 <br/>
 
 ### GEMC の実行
 
-`simple_flux.yaml` ファイルを使ってセットアップを実行できます。インタラクティブに実行するには `-gui` を追加します:
+`simple_flux.yaml` ファイルを使用して、この構成でシミュレーションを実行できます。対話的に実行するには `-gui` を追加します：
 
 ```shell
 gemc simple_flux.yaml -gui
 ```
 
-必要に応じて `simple_flux.yaml` を変更してください。特に、粒子の追加、スレッド数の制御、出力の変更などを行えます。
+粒子の追加、スレッド数の制御、出力の変更など、必要に応じて `simple_flux.yaml` を変更します。
 
 <br/>
 
@@ -142,7 +144,7 @@ caption="Simple flux simulation: proton tracks traversing the flux detector volu
 
 ## 出力
 
-%%gstreamer%% オプションで、出力ファイル名とフォーマットを選択します:
+%%gstreamer%% オプションで、出力ファイル名と形式を選択します：
 
 ```yaml
 gstreamer:
@@ -150,34 +152,34 @@ gstreamer:
     filename: simple_flux
 ```
 
-%%flux%% はイベントごとのデジタイゼーションであるため、GEMC はスレッドごとに 1 つの出力ファイルを生成します。
-ROOT ファイルの場合は、`hadd` を使ってファイルをマージできます。
+%%flux%% はイベント単位のデジタイゼーションであるため、GEMC はスレッドごとに 1 つの出力ファイルを生成します。
+ROOT ファイルの場合は、`hadd` を使用してファイルをマージできます。
 
 
-詳細は [出力のドキュメント]( /home/documentation/output ) も参照してください。
+詳細については、[出力のドキュメント]( /home/documentation/output ) も参照してください。
 
 
 <br/>
 
-## GEMC Analyzer によるプロット
+## GEMC アナライザーによるプロット
 
-まず 10,000 イベントで GEMC を実行します。デフォルトの YAML ファイルはアナライザ用の CSV ストリームを書き出します。
+まず GEMC で 10,000 イベントを実行します。デフォルトの YAML ファイルでは、アナライザー用の CSV ストリームが出力されます。
 
 ```shell
 gemc simple_flux.yaml -n=10000
 ```
 
-ヒットごとに付与された総エネルギーをプロットします:
+ヒットごとの総エネルギー付与量をプロットします：
 
 ```shell
 gemc-analyzer simple_flux_t0_digitized.csv totEdep --kind csv
 ```
 
-![simple_flux のヒットごとに付与された総エネルギー][simple_flux-analyzer_totEdep]{:width="70%"}
+![simple_flux のヒットごとの総エネルギー付与量][simple_flux-analyzer_totEdep]{:width="70%"}
 
 [simple_flux-analyzer_totEdep]: /home/assets/images/examples/simple_flux/analyzer_totEdep.png
 
-粒子トラックのエネルギーの真値をプロットします:
+粒子トラックのエネルギーの真値をプロットします：
 
 ```shell
 gemc-analyzer simple_flux_t0_true_info.csv E --kind csv --data true_info

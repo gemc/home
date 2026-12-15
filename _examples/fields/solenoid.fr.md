@@ -18,11 +18,12 @@ Le fichier de carte est volontairement petit, de sorte que l'exemple est facile 
 
 ## Démarrage rapide
 
-Copiez l'exemple dans votre répertoire courant, construisez la base de données de géométrie, puis ouvrez
-l'affichage du champ :
+Copiez l'exemple dans votre répertoire courant, construisez la base de données de géométrie, puis ouvrez l'affichage du champ :
+
+{% include notes/example-copy-note.md example="fields/solenoid" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/fields/solenoid .
+gemc-example fields/solenoid
 cd solenoid
 ./solenoid.py
 gemc solenoid.yaml -gui
@@ -39,7 +40,7 @@ La géométrie est définie dans `solenoid.py`. Le volume monde %%root%% contien
 
 ## Définition du champ
 
-Le fichier YAML charge `solenoid_map.txt` comme carte ASCII cylindrique en z :
+Le fichier YAML charge `solenoid_map.txt` en tant que carte ASCII cylindrique-z :
 
 ```yaml
 gfields:
@@ -53,8 +54,8 @@ gfields:
     coordinate2: "longitudinal, 7, -3*m, 3*m"
 ```
 
-Les deux premières colonnes de la carte sont %%transverse%% et %%longitudinal%%. Les deux colonnes suivantes sont
-les composantes transverse et longitudinale du champ, en tesla.
+Les deux premières colonnes de la carte sont %%transverse%% et %%longitudinal%%. Les deux colonnes suivantes sont les
+composantes transversale et longitudinale du champ en teslas.
 
 <br/>
 
@@ -69,8 +70,8 @@ caption="Solenoid ASCII-map display: a transparent tube with field lines from a 
 
 ## Utilisation
 
-Le fichier `solenoid.yaml` définit `n: 0`, de sorte qu'aucun `/run/beamOn` n'est nécessaire pour cette scène
-d'affichage. Ajoutez `-fieldAt` pour inspecter le champ configuré en un point donné :
+Le fichier `solenoid.yaml` définit `n: 0`, donc aucun `/run/beamOn` n'est nécessaire pour cette scène d'affichage. Ajoutez
+`-fieldAt` pour inspecter le champ configuré en un point :
 
 ```shell
 gemc solenoid.yaml -fieldAt="1*m 0*m 0*m"

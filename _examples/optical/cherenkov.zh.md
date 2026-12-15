@@ -14,13 +14,14 @@ human_reviewed: false
 [highy-img]: /home/assets/images/examples/cherenkov/high_index_radiator_y_vs_x.png
 
 
-# Cherenkov 示例
+# 切伦科夫辐射示例 
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
-本示例展示如何在 GEMC 探测器中激活切伦科夫辐射。
-三个辐射体名称只是中性的演示标签。它们的光学常数可能并不符合物理实际，不应被当作真实材料的定义来理解。
+本示例演示如何在 GEMC 探测器中启用切伦科夫辐射。
+这三个辐射体名称只是用于演示的中性标签。它们的光学常数可能不符合物理实际，
+不应被视为真实材料的定义。
 
 {% assign example = site.data.examples | where: "title", "Cherenkov" | first %}
 
@@ -28,13 +29,15 @@ human_reviewed: false
 
 <br/>
 
-## 快速开始
+## 快速上手
 
 将示例复制到当前目录。
-要创建几何结构、运行 1 个事件并生成 ROOT 和 CSV 输出文件：
+创建几何结构、运行 1 个事件并生成 ROOT 和 CSV 输出文件：
+
+{% include notes/example-copy-note.md example="optical/cherenkov" %}
 
 ```shell
-cp -r $GEMC_HOME/examples/optical/cherenkov .
+gemc-example optical/cherenkov
 cd cherenkov
 ./cherenkov.py
 gemc cherenkov.yaml -n=1
@@ -44,21 +47,21 @@ gemc cherenkov.yaml -n=1
 
 ## 几何结构
 
-几何结构（如下所示）定义在 `cherenkov.py` 中。它共产生三种变体：
+如下所示的几何结构在 `cherenkov.py` 中定义，有三种变体：
 %%default%%、%%mediumIndexRadiator%% 和 %%highIndexRadiator%%。
 
-世界（一个名为 %%root%% 的立方体）包含一个 %%radiator%% 立方体。辐射体材料取决于所选的变体：
+世界体（一个名为 %%root%% 的长方体）中包含一个 %%radiator%% 长方体。辐射体材料取决于所选变体：
 
 {:.zebra .compact-table}
 
-| variation | material | color | refractive-index range |
+| 变体 | 材料 | 颜色 | 折射率范围 |
 |-----------|----------|-------|------------------------|
 | %%default%% | %%lowIndexRadiator%% | 红色 | 1.0010-1.0013 |
 | %%mediumIndexRadiator%% | %%mediumIndexRadiator%% | 蓝色 | 1.0110-1.0150 |
 | %%highIndexRadiator%% | %%highIndexRadiator%% | 绿色 | 1.0500-1.0530 |
 
 
-- 一个 %%gPhotonDetector%% 探测器，由四个立方体组成（%%detector_left%%、%%detector_right%%、%%detector_top%% 和 %%detector_bottom%%）。这样在中心留出一个小孔供束流通过。
+- 一个 %%gPhotonDetector%% 探测器，由四个长方体（%%detector_left%%、%%detector_right%%、%%detector_top%% 和 %%detector_bottom%%）组成。它们在中心留出一个小孔供束流通过。
 
 交互式查看器：
 
@@ -81,15 +84,15 @@ caption="Cherenkov geometry with 1 generated electron. The highIndexRadiator vol
 
 ## 物理过程列表
 
-YAML 文件默认使用 `FTFP_BERT + G4OpticalPhysics`。其中的光学物理组件是产生光学光子所必需的。
+YAML 文件中默认使用 `FTFP_BERT + G4OpticalPhysics`。产生光学光子需要光学物理组件。
 
 {% include notes/physics-list-note.md %}
 
 <br/>
 
-## 发生器
+## 粒子发生器
 
-粒子运动学在 YAML 文件中定义：
+粒子的运动学参数在 YAML 文件中定义：
 
 ```yaml
 gparticle:
@@ -98,7 +101,7 @@ gparticle:
     vz: -50*cm
 ```
 
-更多信息另请参阅[内部发生器文档]( /home/documentation/generator/internal )。
+更多信息另见[内部发生器文档]( /home/documentation/generator/internal )。
 
 
 <br/>
@@ -106,49 +109,51 @@ gparticle:
 
 ## 数字化
 
-探测器体的灵敏度在 `cherenkov.py` 中通过 %%gPhotonDetector%% 数字化（GEMC 预置例程之一）来指定。
+探测器体积的敏感性通过 %%gPhotonDetector%% 数字化例程（GEMC 预置例程之一）
+在 `cherenkov.py` 中指定。
 
-%%identifier%% 用于区分不同的探测器立方体：
+%%identifier%% 用于区分不同的探测器长方体：
 
 ```python
 backplate.digitization = "gPhotonDetector"
 backplate.set_identifier("detector", panel_id)
 ```
 
-更多信息请参阅 [Flux 文档]( /home/documentation/sensitivity/gPhotonDetector )。
+更多信息请参阅[通量文档]( /home/documentation/sensitivity/gPhotonDetector )。
 
 
 <br/>
 
-## 使用方法
+## 用法
 
 ### 构建探测器
 
-使用 Python 脚本 `cherenkov.py` 构建探测器。默认情况下，设置会存储在一个名为 `gemc.db` 的 SQLite 文件中。命令行选项可以指定数据库类型、变体和运行编号。
+使用 Python 脚本 `cherenkov.py` 构建探测器。默认情况下，探测器配置存储在一个名为
+`gemc.db` 的 SQLite 文件中。命令行选项可用于指定数据库类型、变体和运行编号。
 
-更多信息另请参阅[构建几何结构]( /home/documentation/geometry/geometry_building )。
+更多信息另见[构建几何结构]( /home/documentation/geometry/geometry_building )。
 
 <br/>
 
 ### 运行 GEMC
 
-可以使用 `cherenkov.yaml` 文件来运行该设置。添加 `-gui` 可进行交互式运行：
+可使用文件 `cherenkov.yaml` 来运行该配置。添加 `-gui` 以交互方式运行：
 
 ```shell
 gemc cherenkov.yaml -gui
 ```
 
-该 YAML 设置了 `g4view.cloudPoints: 60000`，使云状风格的体足够稠密，以便渲染几何结构的屏幕截图。
+该 YAML 文件设置了 `g4view.cloudPoints: 60000`，使几何截图中以点云样式渲染的体积具有足够的点密度。
 
-可根据需要修改 `cherenkov.yaml`，特别是用于添加粒子、控制线程数或更改输出。
-%%gPhotonDetector%% 数字化即使在光学光子未沉积能量时也会记录它们，因此本示例不需要 %%recordZeroEdep%%。
+根据需要修改 `cherenkov.yaml`，尤其是添加粒子、控制线程数或更改输出。
+%%gPhotonDetector%% 数字化例程会记录光学光子，即使其能量沉积为零，因此本示例不需要设置 %%recordZeroEdep%%。
 
 <br/>
 
 ### 变体
 
-在 YAML 文件中，变体被设置为 %%mediumIndexRadiator%%。你可以将其替换为 %%default%% 或 %%highIndexRadiator%%
-来更改材料。例如：
+在 YAML 文件中，变体设置为 %%mediumIndexRadiator%%。你可以将其替换为 %%default%% 或 %%highIndexRadiator%%
+以更改材料。例如：
 
 ```yaml
 gsystem:
@@ -156,16 +161,16 @@ gsystem:
     variation: highIndexRadiator
 ```
 
-不同的辐射体材料会产生不同的光子产额和角度，如下所示。
-它们的光学常数均为演示数值，可能并不符合物理实际。
-当你希望为每个变体生成单独的输出文件时，可在 %%gstreamer%% 文件名中使用变体名称。
+不同的辐射体材料会产生不同的光子产额和发射角，如下所示。
+它们的光学常数均为演示值，可能不符合物理实际。
+如果希望为每个变体生成单独的输出文件，可在 %%gstreamer%% 文件名中使用变体名称。
 
 
 <br/>
 
 |:---:|:---:|:---:|
-| ![low index radiator](/home/assets/images/examples/cherenkov/low_index_radiator.png) | ![medium index radiator](/home/assets/images/examples/cherenkov/medium_index_radiator.png) | ![high index radiator](/home/assets/images/examples/cherenkov/high_index_radiator.png) |
-| ![low index radiator y vs x](/home/assets/images/examples/cherenkov/low_index_radiator_y_vs_x.png) | ![medium index radiator y vs x](/home/assets/images/examples/cherenkov/medium_index_radiator_y_vs_x.png) | ![high index radiator y vs x](/home/assets/images/examples/cherenkov/high_index_radiator_y_vs_x.png) |
+| ![低折射率辐射体](/home/assets/images/examples/cherenkov/low_index_radiator.png) | ![中折射率辐射体](/home/assets/images/examples/cherenkov/medium_index_radiator.png) | ![高折射率辐射体](/home/assets/images/examples/cherenkov/high_index_radiator.png) |
+| ![低折射率辐射体的 y 对 x 分布](/home/assets/images/examples/cherenkov/low_index_radiator_y_vs_x.png) | ![中折射率辐射体的 y 对 x 分布](/home/assets/images/examples/cherenkov/medium_index_radiator_y_vs_x.png) | ![高折射率辐射体的 y 对 x 分布](/home/assets/images/examples/cherenkov/high_index_radiator_y_vs_x.png) |
 
 <p class="image-caption">
   左：<span class="gstring">lowIndexRadiator</span>，中：<span class="gstring">mediumIndexRadiator</span>，右：<span class="gstring">highIndexRadiator</span>。
@@ -193,28 +198,28 @@ gstreamer:
     filename: cherenkov
 ```
 
-由于 %%gPhotonDetector%% 是逐事件的数字化，GEMC 会为每个线程生成一个输出文件。
+由于 %%gPhotonDetector%% 按事件进行数字化处理，GEMC 将为每个线程生成一个输出文件。
 对于 ROOT 文件，你可以使用 `hadd` 来合并这些文件。
 
-更多信息另请参阅[输出文档]( /home/documentation/output )。
+更多信息另见[输出文档]( /home/documentation/output )。
 
 <br/>
 
-## 使用 GEMC Analyzer 绘图
+## 使用 GEMC 分析器绘图
 
-请先运行 GEMC 1 个事件。默认的 YAML 文件会写入 analyzer 的 CSV 数据流。
+先运行 GEMC，模拟 1 个事件。默认的 YAML 文件会写出供分析器使用的 CSV 数据流。
 
 ```shell
 gemc cherenkov.yaml -n=1
 ```
 
-绘制每次击中所沉积的总能量：
+绘制每次击中的总能量沉积分布：
 
 ```shell
 gemc-analyzer cherenkov_t0_digitized.csv totEdep --kind csv
 ```
 
-![cherenkov total energy deposited per hit][cherenkov-analyzer_totEdep]{:width="70%"}
+![切伦科夫示例中每次击中的总能量沉积][cherenkov-analyzer_totEdep]{:width="70%"}
 
 [cherenkov-analyzer_totEdep]: /home/assets/images/examples/cherenkov/analyzer_totEdep.png
 
@@ -224,6 +229,6 @@ gemc-analyzer cherenkov_t0_digitized.csv totEdep --kind csv
 gemc-analyzer cherenkov_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins 80
 ```
 
-![cherenkov y vs x hit positions][cherenkov-analyzer_yvsx]{:width="70%"}
+![切伦科夫示例中击中位置的 y 对 x 分布][cherenkov-analyzer_yvsx]{:width="70%"}
 
 [cherenkov-analyzer_yvsx]: /home/assets/images/examples/cherenkov/analyzer_yvsx.png

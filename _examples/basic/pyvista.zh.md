@@ -11,8 +11,8 @@ human_reviewed: false
 
 <br/>
 
-GEMC 使用 [PyVista](https://docs.pyvista.org/) 在 Python 中直接可视化探测器几何。
-几何可以交互式查看、导出为 `.vtksz` 文件以用于网页展示，或渲染为截图。
+GEMC 使用 [PyVista](https://docs.pyvista.org/) 直接通过 Python 可视化探测器几何。
+几何体可以交互式查看、导出为 `.vtksz` 文件用于网页端显示，或渲染为截图。
 完整的 API 参考请参见 [PyVista API 文档](/home/documentation/api/pyvista_api)。
 
 <br/>
@@ -21,13 +21,15 @@ GEMC 使用 [PyVista](https://docs.pyvista.org/) 在 Python 中直接可视化�
 
 将示例复制到当前目录：
 
+{% include notes/example-copy-note.md example="basic/pyvista" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/basic/pyvista .
+gemc-example basic/pyvista
 cd pyvista
 ./gemc_pyvista.py
 ```
 
-交互式预览几何（会打开一个 PyVista 窗口）：
+交互式预览几何体（将打开一个 PyVista 窗口）：
 
 ```shell
 ./gemc_pyvista.py -pv
@@ -38,7 +40,7 @@ cd pyvista
 ## 几何
 
 该示例在 `pyvista_basic_shapes.py` 中定义了四个几何体：一个透明的容器盒、
-一个实心圆柱体、一个球体，以及容器内一个经过旋转的小盒子。
+一个实心圆柱体、一个球体，以及容器内部一个经过旋转的小盒子。
 
 交互式查看器：
 
@@ -71,4 +73,4 @@ cd pyvista
 gemc pyvista.yaml -n=10
 ```
 
-添加 `-gui` 可交互式运行。
+添加 `-gui` 以交互式运行。

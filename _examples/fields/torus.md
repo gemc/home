@@ -17,8 +17,10 @@ plugin. It uses a transparent torus-shaped volume to make the field region easy 
 
 Copy the example to your current directory, build the geometry database, and open the field display:
 
+{% include notes/example-copy-note.md example="fields/torus" %}
+
 ```shell
-cp -r $GEMC_HOME/examples/fields/torus .
+gemc-example fields/torus
 cd torus
 ./torus.py
 gemc torus.yaml -gui

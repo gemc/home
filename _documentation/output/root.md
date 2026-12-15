@@ -52,6 +52,9 @@ Each file contains the following trees:
 The `<detector>` prefix matches the name used in the Python geometry definition (e.g. `dc`,
 `ctof`, `ft_cal`). Trees for detectors that produced no hits are not created.
 
+**Upcoming with the next release:** the `event_header` tree and every `<detector>_true_info` and
+`<detector>_digitized` tree also carry a `runNumber` branch identifying the conditions run.
+
 <br/>
 
 ## Reading with ROOT
