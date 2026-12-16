@@ -35,8 +35,6 @@ Vous pouvez exécuter cet exemple dans votre navigateur : [![{{ example.title }}
 Copiez l'exemple dans votre répertoire courant.
 Pour créer la géométrie, simuler 1 événement et produire des fichiers de sortie ROOT et CSV :
 
-{% include notes/example-copy-note.md example="optical/cherenkov" %}
-
 ```shell
 gemc-example optical/cherenkov
 cd cherenkov

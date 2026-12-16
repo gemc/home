@@ -6,8 +6,10 @@ title: "Torus ASCII Field Map"
 # Torus ASCII Field Map Example
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-This field example displays a phi-segmented ASCII field map loaded through the `asciimap` field
-plugin. It uses a transparent torus-shaped volume to make the field region easy to recognize.
+How does the field vary across a torus?
+
+Use the `asciimap` plugin to view a field map divided into angular sectors.
+The default setup displays field lines without generating particles.
 
 {% assign example = site.data.examples | where: "title", "Torus ASCII Field Map" | first %}
 
@@ -16,8 +18,6 @@ plugin. It uses a transparent torus-shaped volume to make the field region easy 
 ## Quickstart
 
 Copy the example to your current directory, build the geometry database, and open the field display:
-
-{% include notes/example-copy-note.md example="fields/torus" %}
 
 ```shell
 gemc-example fields/torus
@@ -76,3 +76,8 @@ The file `torus.yaml` sets `n: 0`, so no `/run/beamOn` is needed for this displa
 ```shell
 gemc torus.yaml -fieldAt="250*cm 0*cm 350*cm"
 ```
+
+## Things to try
+
+- Keep z at 350 cm and compare the field at radii of 200 and 250 cm along the positive x-axis.
+- Repeat the comparison at a different z within the map. Which component changes most?

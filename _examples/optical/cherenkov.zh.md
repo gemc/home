@@ -34,8 +34,6 @@ human_reviewed: false
 将示例复制到当前目录。
 创建几何结构、运行 1 个事件并生成 ROOT 和 CSV 输出文件：
 
-{% include notes/example-copy-note.md example="optical/cherenkov" %}
-
 ```shell
 gemc-example optical/cherenkov
 cd cherenkov

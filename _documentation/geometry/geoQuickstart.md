@@ -5,90 +5,52 @@ order: 5
 description: solid type builder and volume constructor
 ---
 
-A system geometry is a collection of volume definitions. 
-The volumes can be native Geant4 objects or imported from CAD or GDML files.
+# Build a geometry in Python
 
-Before continuing, make sure you have read the [systems](../documentation/system) documentation and are working
-within a system directory. 
+Start with a shape that represents one part of your experiment. For example, you can use a box for
+a detector, give it a material and place it behind a target.
 
+To get a geometry script, [create one from a template](/home/documentation/quickstart/#create-a-system).
+You can also [import a CAD mesh](/home/documentation/geometry/cad_imports) or use GDML geometry.
 
-# Quickstart: build native Geant4 Volumes
+## Create a box
 
-To build native Geant4 volumes, a set of functions and templates to build the Geant4 volumes[^1] can be used.
-
-The following command displays the code needed to build a volume, for example a %%G4Box%% of 30 x 40 x 50 cm:
+Generate a Python function for a box with half-lengths of 30, 40 and 50 cm.
+The full dimensions are 60 × 80 × 100 cm. Choose a world large enough to contain the box.
 
 ```shell
-gemc-system-template -gv G4Box -gvp '30 40 50 cm'
+gemc-system-template -gv G4Box -gvp '30 40 50 cm' -silent
 ```
+
+Here is the function with a descriptive name for the volume.
 
 ```python
-from gvolume import GVolume
+from pygemc import GVolume
 
-gvolume = GVolume('my_volume')
-gvolume.make_box(30, 40, 50, 'cm')
-gvolume.material = 'G4_AIR'
-# gvolume.mother     = 'root'
-# gvolume.position   = '0*cm, 0*cm, 0*cm'
-# gvolume.set_rotation(0, 0, 0)
-# gvolume.color      = '778899'
-# gvolume.style      = 1
-# gvolume.visible    = 1
-# gvolume.digitization = 'none'
-# gvolume.set_identifier('id', 1)
-gvolume.publish(cfg)
+def build_test(configuration):
+    gvolume = GVolume("air_box")
+    gvolume.make_box(30, 40, 50, "cm")
+    gvolume.material = "G4_AIR"
+    gvolume.publish(configuration)
 ```
 
-You can paste it in `geometry.py` and modify it as needed with your desired parameters.
+Add the function to `geometry.py` and call `build_test(configuration)` from your geometry builder.
+Check that the box fits and does not overlap other parts. By default, GEMC places it at the center
+of the world volume, %%root%%.
 
-Use the `-silent`  option to omit the printout of the lines commented out with `#`.
+Omit `-silent` to see optional settings for placement, rotation, color and detector response.
+To choose another shape, run `gemc-system-template -sl` or
+[browse the available solids](/home/documentation/geometry/solidTypes).
 
-Let's go over each line. The lines commented out with `#` set the default values as shown below.
-
-
-2. volume constructor. The argument is the name of the volume
-3. [solid type builder](solidTypes) . The arguments are its dimensions
-4. volume's material name
-5. the name of the volume that contains this volume
-6. volume's description
-7. volume's position. The default unit is %%mm%%, but an optional fourth argument with the unit can be added
-8. volume's rotation. The default unit is %%deg%%, but an optional fourth argument with the unit can be added
-9. volume's magnetic field
-10. volume's color. This is a six-digit hexadecimal number. For example, %%ff0000%% is red,
-    %%0x00ff00%% is green, %%0x0000ff%% is blue, %%0xffffff%% is white, and %%0x000000%% is black. An optional integer (0-5)
-    7th argument can be added to set the transparency, where 0 is opaque and 5 is transparent
-11. volume's style
-12. volume's visibility
-13. volume's sensitivity: this is the name of the digitization plugin associated with the volume
-14. volume's identifier: unique set of pairs (string, id) that identifies the volume
-
-The type builders can be listed with `gemc-system-template -sl` and can be found [here](solidTypes).
-
-<br/>
-
-In the following recording, a system %%forward%% is created and a %%G4Box%% is added to the %%build_target%% routine in `geometry.py`
-using the template script:
+The recording shows how to add a box to the %%build_target%% function in a system named %%forward%%.
 
 <script async id="asciicast-sgKptHkpOxagaaQPkBsE7jkwB" src="https://asciinema.org/a/sgKptHkpOxagaaQPkBsE7jkwB.js" data-autoplay="true" data-loop="true"></script>
 
+See the [volume properties](/home/documentation/geometry/geometry_building) to change a part’s material,
+position or rotation.
 
-For more information on how to build native Geant4 volumes, see the [native geometry documentation](native_geometry).
+## Import a CAD model
 
-<br/>
-
----
-
-<br/>
-
-# How to build import CAD volumes
-
-
-
-
-<br/>
-<br/>
-<br/>
----
-<br/>
-
-[^1]: a Geant4 volume is usually 3 objects: a. a solid, that defines the dimensions.  b. a logical volume, that includes materials and fields. c. a physical volume, that places the volume within its mother volume.
+If you have a STEP assembly, convert it to STL or PLY meshes first. The
+[CAD guide](/home/documentation/geometry/cad_imports) explains how to prepare each mesh and place it
+in your geometry.

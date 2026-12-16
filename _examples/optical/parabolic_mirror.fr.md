@@ -20,8 +20,6 @@ par un petit panneau %%gPhotonDetector%% situé près du foyer nominal.
 
 Copiez l'exemple dans votre répertoire courant, créez la géométrie et exécutez un événement :
 
-{% include notes/example-copy-note.md example="optical/parabolic_mirror" %}
-
 ```shell
 gemc-example optical/parabolic_mirror
 cd parabolic_mirror

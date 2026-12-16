@@ -5,16 +5,16 @@ order: 10
 description: Complete reference for the GVolume class — properties, rotations, and placement conventions
 ---
 
-`GVolume` is the Python class that defines a Geant4 physical volume in GEMC. Every volume in a detector
-system is an instance of `GVolume`, published to the active database factory via `gvolume.publish(cfg)`.
+Each part of your setup has a shape, a material and a position. In Python, describe each part with
+`GVolume` and save it with `gvolume.publish(cfg)`. For example, you can start with an aluminum box.
 
 ```python
-from gvolume import GVolume
+from pygemc import GVolume
 
 gvolume = GVolume("my_box")
 gvolume.make_box(30, 20, 10)           # 30 × 20 × 10 mm half-lengths
 gvolume.material = "G4_Al"
-gvolume.mother   = "world"
+gvolume.mother   = "root"
 gvolume.publish(cfg)
 ```
 

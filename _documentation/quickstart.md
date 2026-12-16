@@ -6,11 +6,16 @@ permalink: /documentation/quickstart/
 
 # Quickstart
 
-This quickstart walks through a minimal but complete GEMC simulation:
+How many protons pass through a detector behind a methane gas target? You will build the setup,
+run 100 events and check the tracks in the viewer. Then you can plot the energy the particles deposit.
 
-1. Generate a geometry system with a target and a %%flux%% detector using `gemc-system-template`.
-2. Build the geometry database with Python.
-3. Shoot protons at the target and count the tracks crossing the detector.
+For this walkthrough, [install GEMC and its Python tools](/home/installation/) and activate the Python
+environment. To skip installation, [try a notebook](/home/#try-gemc-in-your-browser).
+
+1. [Create the target and detector](#create-a-system) from a template.
+2. [Build the geometry](#build-the-geometry) with Python.
+3. [Run the beam](#run-gemc) and look for red hits.
+4. [Plot the deposited energy](#plot-total-energy-deposited).
 
 <br/>
 
@@ -57,19 +62,8 @@ cd counter
 ./counter.py
 ```
 
-The script creates `gemc.db` in the current directory and reports what it stored:
-
-<pre>
-  ❖ Database file gemc.db does not exist
-  ❖ Created new SQLite database: gemc.db
-
-  ❖  GConfiguration for experiment &lt;examples&gt;,  system &lt;counter&gt; :
-	▪︎ Factory: sqlite         
-	▪︎ SQLite File: gemc.db
-	▪︎ (Variation, Run): (default, 1)
-	▪︎ Number of volumes: 2
-	▪︎ Number of materials: 2
-</pre>
+Look for `gemc.db` in the current directory. The summary should list two volumes (the target and the
+detector) and one custom material (methane).
 
 <br/>
 
@@ -98,8 +92,8 @@ Use the `counter.yaml` steering card to run the simulation. Add `-gui` for the i
 gemc counter.yaml -gui
 ```
 
-Click **Run** in the Geant4 GUI to start the simulation. With `n: 100` events and a proton beam
-aimed along the z-axis, all 100 tracks should cross the flux detector. Hits are highlighted in red.
+Click **Run** to send 100 protons toward the target. Look for red hits in the detector behind it.
+The number of hits can differ from the number of events because secondary particles can reach the detector too.
 
 {% include figure.html
 src="assets/images/documentation/quickstart_flux.png"
@@ -239,9 +233,16 @@ The JSON format keeps all hits for each event in a single file per thread (`coun
 
 <br/>
 
+## Things to try
+
+- Run the beam with 100 events and then with 10,000. Save the first plot before rerunning.
+  Which features of the energy distribution become clearer?
+- Move the detector sideways in `geometry.py`, rebuild the geometry and run the original beam.
+  At what point does the beam miss the detector?
+
 # More details
 
-The following sections explain the main files in more detail.
+Here is how the template files work together.
 
 <br/>
 

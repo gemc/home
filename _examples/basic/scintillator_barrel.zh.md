@@ -26,8 +26,6 @@ human_reviewed: false
 将示例复制到当前目录。
 创建几何结构并运行 3 个事件：
 
-{% include notes/example-copy-note.md example="basic/scintillator_barrel" %}
-
 ```shell
 gemc-example basic/scintillator_barrel
 cd scintillator_barrel

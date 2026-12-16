@@ -8,6 +8,8 @@ title: "PyVista Geometry Visualization"
 
 <br/>
 
+Do the components of your detector fit together as you intended?
+
 GEMC uses [PyVista](https://docs.pyvista.org/) to visualize detector geometry directly from Python.
 Geometry can be viewed interactively, exported as a `.vtksz` file for web-based display, or rendered
 as a screenshot. See the [PyVista API documentation](/home/documentation/api/pyvista_api)
@@ -18,8 +20,6 @@ for the full API reference.
 ## Quickstart
 
 Copy the example to your current directory:
-
-{% include notes/example-copy-note.md example="basic/pyvista" %}
 
 ```shell
 gemc-example basic/pyvista
@@ -72,3 +72,8 @@ gemc pyvista.yaml -n=10
 ```
 
 Add `-gui` to run interactively.
+
+## Things to try
+
+- Rotate the preview and check the position of each shape from two directions.
+- Change the opacity of an outer volume. Can you see the parts inside?

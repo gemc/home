@@ -8,7 +8,9 @@ title: "CLAS12 DC"
 
 <br/>
 
-This example shows the CLAS12 drift chamber geometry from `clas12-systems`.
+How do the drift chambers cover the path of a particle leaving the target?
+
+Explore the CLAS12 drift chamber geometry from `clas12-systems`.
 
 {% assign example = site.data.examples | where: "title", "DC" | first %}
 
@@ -175,3 +177,8 @@ gemc-analyzer dc_t0_digitized.csv TDC_TDC --kind csv
 ![dc digitized TDC time][dc-analyzer_tdc]{:width="70%"}
 
 [dc-analyzer_tdc]: /home/assets/images/examples/dc/analyzer_tdc.png
+
+## Things to try
+
+- Follow one sector from the first region to the third and identify its six superlayers.
+- Change the initial polar angle and compare which regions the tracks cross.

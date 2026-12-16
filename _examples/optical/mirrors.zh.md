@@ -41,8 +41,6 @@ human_reviewed: false
 将示例复制到当前目录。
 要创建几何结构、运行 10 个事件并生成 CSV 输出文件，请执行：
 
-{% include notes/example-copy-note.md example="optical/mirrors" %}
-
 ```shell
 gemc-example optical/mirrors
 cd mirrors

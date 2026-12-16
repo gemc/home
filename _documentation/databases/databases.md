@@ -6,10 +6,13 @@ toc: true
 
 # GEMC Databases
 
-The detectors parameters are stored in databases. This includes:
+Save your setup once and reuse it with different beams. You can also keep several versions of a detector
+and compare them without rebuilding the GEMC executable.
 
-- Native Geant4 volumes
-- Cad imports definitions
+The database stores the following parts of your setup.
+
+- Geant4 volumes
+- Imported CAD geometry
 - Materials, including optical properties
 - Optical surfaces
 - Sensitivity parameters

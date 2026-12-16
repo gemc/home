@@ -26,8 +26,6 @@ Puoi eseguire questo esempio nel tuo browser: [![{{ example.title }}]({{ example
 Copia l'esempio nella directory corrente.
 Per creare la geometria ed eseguire 10 eventi:
 
-{% include notes/example-copy-note.md example="basic/material" %}
-
 ```shell
 gemc-example basic/material
 cd material

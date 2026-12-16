@@ -6,9 +6,11 @@ description: Convert engineering CAD to meshes, optimize and validate them, and 
 
 # Import CAD geometry
 
-GEMC builds CAD volumes as Geant4 tessellated solids from STL or PLY meshes. A mesh supplies the surface;
-a placement record supplies its material, mother volume, position, rotation, and optional sensitivity.
-A STEP assembly must first be tessellated into meshes. GEMC does not import STEP directly.
+Start with an STL or PLY mesh for each part. If you have a STEP assembly,
+[convert it to meshes first](#convert-step-to-stl). GEMC cannot read STEP files directly.
+
+The mesh describes the surface. You supply the material, parent volume, position and rotation, and choose
+whether to record interactions in the part. GEMC builds a tessellated Geant4 solid from the mesh.
 
 **Upcoming with the next release:** `pygemc.build_cad` publishes GXML, YAML, JSON, or calculated
 placement records through an existing geometry configuration. The examples below identify where this

@@ -8,10 +8,11 @@ permalink: /documentation/output/
 
 # Output
 
-GEMC writes simulation data through **gstreamer** plugins. Each plugin serializes the event,
-run, and frame data produced during a simulation run into a specific file format.
+Choose a format that works with the tools you use to analyze data. For example, choose CSV to inspect
+values in a spreadsheet or ROOT to work with trees. You can save both in the same run.
 
-One or more outputs are configured with the `gstreamer` YAML key:
+List the formats and file names under %%gstreamer%% in your YAML file. Each output plugin writes the
+event, run or frame data in its own format.
 
 ```yaml
 gstreamer:

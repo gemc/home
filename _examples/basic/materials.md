@@ -8,9 +8,10 @@ title: "Materials"
 
 <br/>
 
-This example demonstrates the four ways to define a material in GEMC: using a Geant4 built-in material,
-composing a material from elements by atom count, composing a material from existing materials by
-fractional mass, and adding optical properties for scintillation or Cherenkov radiation.
+How can you describe water, a mixture or a material that emits light?
+
+Start with a Geant4 material or define your own by atom count or mass fraction. You can then add optical
+properties to simulate scintillation or Cherenkov light.
 
 <br/>
 
@@ -21,8 +22,6 @@ You can run this example in your browser: [![{{ example.title }}]({{ example.bad
 
 Copy the example to your current directory.
 To create the geometry and run 10 events:
-
-{% include notes/example-copy-note.md example="basic/material" %}
 
 ```shell
 gemc-example basic/material
@@ -238,3 +237,9 @@ gstreamer:
 ```
 
 See also the [Output Documentation]( /home/documentation/output ) for more information.
+
+## Things to try
+
+- Compare the built-in water definition with the one made from hydrogen and oxygen. Check their densities.
+- Change the mass fractions of a mixture, keeping their sum equal to one. Which components now contribute most
+  of the mass?

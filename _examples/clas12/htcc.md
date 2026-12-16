@@ -8,7 +8,9 @@ title: "CLAS12 HTCC"
 
 <br/>
 
-This example shows the CLAS12 High-Threshold Cherenkov Counter (HTCC) geometry from `clas12-systems`. It
+How do the curved mirrors guide light toward the photomultiplier tubes?
+
+Explore the CLAS12 High-Threshold Cherenkov Counter (HTCC) geometry from `clas12-systems`. It
 combines native GEMC mirror optics with CAD meshes loaded through the `gcad` feature. Both systems are stored
 in one SQLite database.
 
@@ -179,3 +181,8 @@ gemc-analyzer htcc_t0_true_info.csv --kind csv --data true_info --plot yvsx --bi
 ![htcc y vs x hit positions][htcc-analyzer_yvsx]{:width="70%"}
 
 [htcc-analyzer_yvsx]: /home/assets/images/examples/htcc/analyzer_yvsx.png
+
+## Things to try
+
+- Locate a mirror segment and its neighboring photomultiplier tubes.
+- Inspect the detector along the beam axis. Where do the imported beamline cones fit?

@@ -8,11 +8,13 @@ title: "CAD example"
 
 <br/>
 
-This example imports three STL organ meshes with the GEMC CAD factory and models a medical
-brachytherapy treatment: an **Iridium-192** high-dose-rate (HDR) source is placed *inside the liver*
-and emits photons isotropically. Each organ is a %%flux%% sensitive detector, so the deposited energy
-is recorded per organ; `plot_dose.py` converts it to absorbed dose and to the equivalent Ir-192
-irradiation time.
+How much radiation reaches the heart and lungs from a source inside a model of the liver?
+
+Import three anatomical models as STL meshes and simulate photons emitted by an iridium-192 source
+inside the liver. The %%flux%% detectors record deposited energy in each organ. The script
+`plot_dose.py` converts it to absorbed dose and estimates the irradiation time for the simulated photons.
+
+This simplified model illustrates brachytherapy for teaching and research. It is not a clinical treatment plan.
 
 <br/>
 
@@ -20,8 +22,6 @@ irradiation time.
 
 Copy the example to your current directory. To upload the CAD definitions, run 200 events producing
 CSV output, and plot the dose in each organ:
-
-{% include notes/example-copy-note.md example="basic/cad" %}
 
 ```shell
 gemc-example basic/cad
@@ -278,3 +278,9 @@ gemc-analyzer organs_t0_digitized.csv totEdep --kind csv
 ![cad total energy deposited per hit][cad-analyzer_totEdep]{:width="70%"}
 
 [cad-analyzer_totEdep]: /home/assets/images/examples/cad/analyzer_totEdep.png
+
+## Things to try
+
+- Compare the organ doses in the plot. Which organ contains the source?
+- Run the plotting script again with a different activity. Which changes, the dose for the simulated photons
+  or the time they represent?

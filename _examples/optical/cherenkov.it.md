@@ -34,8 +34,6 @@ Puoi eseguire questo esempio nel tuo browser: [![{{ example.title }}]({{ example
 Copia l'esempio nella directory corrente.
 Per creare la geometria, eseguire 1 evento e produrre i file di output ROOT e CSV:
 
-{% include notes/example-copy-note.md example="optical/cherenkov" %}
-
 ```shell
 gemc-example optical/cherenkov
 cd cherenkov

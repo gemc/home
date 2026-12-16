@@ -24,8 +24,6 @@ human_reviewed: false
 将示例复制到当前目录。
 要创建几何体、运行 10 个事件并生成 ROOT 和 CSV 输出文件：
 
-{% include notes/example-copy-note.md example="basic/simple_flux" %}
-
 ```shell
 gemc-example basic/simple_flux
 cd simple_flux

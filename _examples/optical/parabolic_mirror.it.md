@@ -20,8 +20,6 @@ pannello %%gPhotonDetector%% in prossimità del fuoco nominale.
 
 Copia l'esempio nella tua directory corrente, crea la geometria ed esegui un evento:
 
-{% include notes/example-copy-note.md example="optical/parabolic_mirror" %}
-
 ```shell
 gemc-example optical/parabolic_mirror
 cd parabolic_mirror

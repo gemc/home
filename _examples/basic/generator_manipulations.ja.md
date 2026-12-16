@@ -28,8 +28,6 @@ human_reviewed: false
 
 GEMC のインストール先からサンプルをコピーし、ASCII 形式のジオメトリを生成します。
 
-{% include notes/example-copy-note.md example="basic/generator_manipulations" %}
-
 ```shell
 gemc-example basic/generator_manipulations
 cd generator_manipulations

@@ -8,7 +8,9 @@ title: "CLAS12 LTCC"
 
 <br/>
 
-This example shows the CLAS12 Low-Threshold Cherenkov Counter (LTCC) geometry from `clas12-systems`. It
+How do mirrors and light collectors fit together in one sector?
+
+Explore the CLAS12 Low-Threshold Cherenkov Counter (LTCC) geometry from `clas12-systems`. It
 combines native GEMC mirror optics with CAD meshes loaded through the `gcad` feature. Both systems are stored
 in one SQLite database.
 
@@ -179,3 +181,8 @@ gemc-analyzer ltcc_t0_true_info.csv --kind csv --data true_info --plot yvsx --bi
 ![ltcc y vs x hit positions][ltcc-analyzer_yvsx]{:width="70%"}
 
 [ltcc-analyzer_yvsx]: /home/assets/images/examples/ltcc/analyzer_yvsx.png
+
+## Things to try
+
+- Trace the path from a mirror to a Winston cone in one sector.
+- Compare the arrangement with the [high-threshold counter](/home/examples/clas12/htcc).

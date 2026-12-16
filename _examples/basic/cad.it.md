@@ -24,8 +24,6 @@ equivalente dell'Ir-192.
 Copia l'esempio nella directory corrente. Per caricare le definizioni CAD, eseguire 200 eventi producendo
 output CSV e rappresentare graficamente la dose in ciascun organo:
 
-{% include notes/example-copy-note.md example="basic/cad" %}
-
 ```shell
 gemc-example basic/cad
 cd cad

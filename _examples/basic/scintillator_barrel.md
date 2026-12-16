@@ -8,10 +8,10 @@ title: "Scintillator Barrel"
 
 <br/>
 
-This example builds a cylindrical scintillator barrel detector made of 48 trapezoidal paddles
-arranged in a complete ring. It demonstrates the `distribute_on_circle` API to replicate a
-volume at equal angular intervals around a circle and shows how to size the paddles so that
-adjacent faces are nearly contiguous.
+How do you arrange scintillator paddles around a cylinder without leaving large gaps?
+
+Use `distribute_on_circle` to place 48 trapezoidal paddles at equal angles. Calculate their widths so
+neighboring faces nearly touch.
 
 
 {% assign example = site.data.examples | where: "title", "Scintillator Barrel" | first %}
@@ -23,8 +23,6 @@ You can run this example in your browser: [![{{ example.title }}]({{ example.bad
 
 Copy the example to your current directory.
 To create the geometry and run 3 events:
-
-{% include notes/example-copy-note.md example="basic/scintillator_barrel" %}
 
 ```shell
 gemc-example basic/scintillator_barrel
@@ -201,3 +199,8 @@ gemc-analyzer barrel_t0_true_info.csv E --kind csv --data true_info
 ![scintillator_barrel true particle track energy][scintillator_barrel-analyzer_true_energy]{:width="70%"}
 
 [scintillator_barrel-analyzer_true_energy]: /home/assets/images/examples/scintillator_barrel/analyzer_true_energy.png
+
+## Things to try
+
+- Change the number of paddles and recalculate their widths. Inspect the ring along its axis.
+- Keep the number of paddles fixed and increase the radius. How wide does each paddle need to be?

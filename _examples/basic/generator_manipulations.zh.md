@@ -28,8 +28,6 @@ human_reviewed: false
 
 从 GEMC 安装目录中复制该示例并生成其 ASCII 几何：
 
-{% include notes/example-copy-note.md example="basic/generator_manipulations" %}
-
 ```shell
 gemc-example basic/generator_manipulations
 cd generator_manipulations

@@ -8,8 +8,9 @@ permalink: /documentation/sensitivity/dosimeter/
 
 # Dosimeter
 
-The `dosimeter` digitization accumulates deposited energy and dose for a sensitive volume. It is
-intended for detector regions where the run-integrated response matters more than individual tracks.
+How much energy does a volume absorb during a run? Set %%digitization%% to %%dosimeter%% to record
+both the total deposited energy and the absorbed dose. Give each volume a distinct identifier so you
+can find its result in the output.
 
 ```python
 gvolume.digitization = "dosimeter"

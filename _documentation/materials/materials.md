@@ -7,9 +7,9 @@ description: Create materials
 
 # Materials
 
-GEMC supports four ways to assign a material to a volume: referencing a Geant4 built-in,
-referencing a GEMC prebuilt special material, composing by atom count, or composing by
-fractional mass. Optical properties can be attached to any custom material.
+Choose a material for each part of your setup. You can use a built-in Geant4 or GEMC material, or
+describe your own by atom count or mass fraction. For studies of light, you can also specify optical
+properties for your custom material.
 
 All custom materials are created with the `GMaterial` class.
 

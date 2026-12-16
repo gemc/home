@@ -22,8 +22,6 @@ dall'unione di due barre e una lente ottenuta dall'intersezione di due sfere.
 Copia l'esempio nella tua directory corrente.
 Per creare la geometria ed eseguire 10 eventi:
 
-{% include notes/example-copy-note.md example="basic/boolean_solids" %}
-
 ```shell
 gemc-example basic/boolean_solids
 cd boolean_solids

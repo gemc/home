@@ -13,7 +13,8 @@
   gallery: false
 
 - title: "geant4 basic/b1"
-  header: "Reproduces the Geant4 basic B1 example"
+  task: "Measure absorbed dose in a water phantom"
+  header: "Where do gamma rays deposit energy as they travel through water?"
   category: "basic"
   link: "/home/examples/basic/b1"
   display: false
@@ -30,7 +31,8 @@
   to_plot: dose
 
 - title: "geant4 basic/b2"
-  header: "Reproduces the Geant4 basic B2 example"
+  task: "Track particles through five chambers"
+  header: "Which of the five chambers record particles after a proton beam hits a lead target?"
   category: "basic"
   link: "/home/examples/basic/b2"
   display: true
@@ -47,7 +49,8 @@
   to_plot: totEdep, E, delta_theta
 
 - title: "CAD"
-  header: "Imports STL organ meshes with the CAD factory and records dose per organ"
+  task: "Compare radiation doses in three organs"
+  header: "How much radiation reaches the heart and lungs from a source inside a model of the liver?"
   category: "basic"
   link: "/home/examples/basic/cad"
   display: true
@@ -62,7 +65,8 @@
   to_plot: totEdep
 
 - title: "Generator Manipulations"
-  header: "11 verified vertex and angular cases with Analyzer plots"
+  task: "Vary the beam position and direction"
+  header: "How do you spread particles over a target or vary their directions?"
   category: "basic"
   link: "/home/examples/basic/generator_manipulations"
   display: false
@@ -92,7 +96,8 @@
     - phi_wraparound.yaml
 
 - title: "Boolean Solids"
-  header: "Builds subtraction, union, and intersection solids from reusable component volumes"
+  task: "Build complex shapes from simple solids"
+  header: "How can you cut a hole in a plate or form a lens from two spheres?"
   category: "basic"
   link: "/home/examples/basic/boolean_solids"
   display: true
@@ -105,7 +110,8 @@
   snevents: 10
 
 - title: "Materials"
-  header: "Demonstrates Geant4 built-in materials, custom compositions, and optical properties"
+  task: "Choose materials for a detector"
+  header: "How can you describe water, a mixture or a material that emits light?"
   category: "basic"
   link: "/home/examples/basic/materials"
   display: true
@@ -119,7 +125,8 @@
   vtksz: "/home/assets/images/examples/materials/material.vtksz"
 
 - title: "Scintillator Barrel"
-  header: "48 trapezoidal scintillator paddles tiling a cylindrical barrel using distribute_on_circle"
+  task: "Design a cylindrical particle detector"
+  header: "How do you arrange scintillator paddles around a cylinder without leaving large gaps?"
   category: "basic"
   link: "/home/examples/basic/scintillator_barrel"
   display: true
@@ -136,7 +143,8 @@
   to_plot: totEdep, E
 
 - title: "PyVista"
-  header: "Demonstrates the PyVista geometry visualization API: shapes, styles, colors, and rotations"
+  task: "Inspect your detector in 3D"
+  header: "Do the components of your detector fit together as you intended?"
   category: "basic"
   link: "/home/examples/basic/pyvista"
   display: false
@@ -145,7 +153,8 @@
   vtksz: "/home/assets/images/examples/pyvista/pyvista.vtksz"
 
 - title: "Simple Flux"
-  header: "Record track information using the flux digitization"
+  task: "Count particles crossing a surface"
+  header: "Which particles cross a plane behind a liquid hydrogen target?"
   category: "basic"
   link: "/home/examples/basic/simple_flux"
   display: false
@@ -162,14 +171,16 @@
   to_plot: totEdep, E
 
 - title: "Constant Field"
-  header: "Uniform longitudinal field displayed with field lines"
+  task: "View a uniform magnetic field"
+  header: "What does a uniform field along the beam axis look like?"
   category: "fields"
   link: "/home/examples/fields/constant"
   display: false
   skip_asset_generation: true
 
 - title: "Dipole Field"
-  header: "Ideal dipole field displayed with field lines"
+  task: "Inspect a dipole field"
+  header: "Which way does the magnetic field point inside a dipole?"
   category: "fields"
   link: "/home/examples/fields/dipole"
   display: false
@@ -177,7 +188,8 @@
 
 - title: "Solenoid ASCII Field Map"
   gallery_title: "Solenoid Field"
-  header: "Cylindrical ASCII field map loaded with the asciimap plugin"
+  task: "Explore a solenoid field map"
+  header: "How does the magnetic field vary along a solenoid?"
   category: "fields"
   link: "/home/examples/fields/solenoid"
   display: false
@@ -185,7 +197,8 @@
 
 - title: "Torus ASCII Field Map"
   gallery_title: "Torus Field"
-  header: "Phi-segmented ASCII field map loaded with the asciimap plugin"
+  task: "Explore a torus field map"
+  header: "How does the field vary across a torus?"
   category: "fields"
   link: "/home/examples/fields/torus"
   display: false
@@ -195,7 +208,8 @@
 
 
 - title: "Cherenkov"
-  header: "Showcases the activation of the Cherenkov radiation in a GEMC detector"
+  task: "Compare Cherenkov light in three materials"
+  header: "How does the refractive index affect the amount and direction of Cherenkov light?"
   category: "optical"
   link: "/home/examples/optical/cherenkov"
   display: true
@@ -222,7 +236,8 @@
       name: highIndexRadiator
 
 - title: "Mirrors"
-  header: "Showcases polished, rough, and semi-transparent optical mirrors under identical conditions"
+  task: "Compare how different surfaces reflect light"
+  header: "How does the pattern of reflected light change when you roughen a mirror?"
   category: "optical"
   link: "/home/examples/optical/mirrors"
   display: true
@@ -249,7 +264,8 @@
       name: back transmitted panel
 
 - title: "Parabolic Mirror"
-  header: "Focus optical photons with a thin G4Paraboloid mirror shell"
+  task: "Focus light with a parabolic mirror"
+  header: "Where does a parallel beam of light converge after reflection from a parabolic mirror?"
   category: "optical"
   link: "/home/examples/optical/parabolic_mirror"
   display: true
@@ -265,7 +281,8 @@
 
 - title: "DC"
   gallery_title: "CLAS12/DC"
-  header: "CLAS12 drift chamber geometry built from the clas12-systems geometry source"
+  task: "Trace tracks through CLAS12 drift chambers"
+  header: "How do the drift chambers cover the path of a particle leaving the target?"
   category: "clas12"
   link: "/home/examples/clas12/dc"
   display: false
@@ -287,7 +304,8 @@
 
 - title: "EC"
   gallery_title: "CLAS12/EC"
-  header: "CLAS12 electromagnetic calorimeter geometry built from the clas12-systems geometry source"
+  task: "Explore the CLAS12 electromagnetic calorimeter"
+  header: "How are lead absorbers and scintillator strips arranged in each sector?"
   category: "clas12"
   link: "/home/examples/clas12/ec"
   display: false
@@ -309,7 +327,8 @@
 
 - title: "PCAL"
   gallery_title: "CLAS12/PCAL"
-  header: "CLAS12 preshower calorimeter geometry built from the clas12-systems geometry source"
+  task: "Inspect the CLAS12 preshower layers"
+  header: "How do the three strip directions help locate energy deposits?"
   category: "clas12"
   link: "/home/examples/clas12/pcal"
   display: false
@@ -330,7 +349,8 @@
 
 - title: "FTOF"
   gallery_title: "CLAS12/FTOF"
-  header: "CLAS12 forward time-of-flight geometry built from the clas12-systems geometry source"
+  task: "Explore the CLAS12 time-of-flight panels"
+  header: "How do scintillator paddles cover the forward part of the detector?"
   category: "clas12"
   link: "/home/examples/clas12/ftof"
   display: false
@@ -352,7 +372,8 @@
 
 - title: "LTCC"
   gallery_title: "CLAS12/LTCC"
-  header: "CLAS12 low-threshold Cherenkov counter combining native mirror optics with CAD Winston cones"
+  task: "Explore the CLAS12 low-threshold optics"
+  header: "How do mirrors and light collectors fit together in one sector?"
   category: "clas12"
   link: "/home/examples/clas12/ltcc"
   display: false
@@ -370,7 +391,8 @@
 
 - title: "HTCC"
   gallery_title: "CLAS12/HTCC"
-  header: "CLAS12 high-threshold Cherenkov counter combining native mirror optics with CAD beamline cones"
+  task: "Follow the CLAS12 high-threshold optics"
+  header: "How do the curved mirrors guide light toward the photomultiplier tubes?"
   category: "clas12"
   link: "/home/examples/clas12/htcc"
   display: false
@@ -388,7 +410,8 @@
 
 - title: "FT"
   gallery_title: "CLAS12/FT"
-  header: "CLAS12 forward tagger: PbWO4 calorimeter, scintillator hodoscope, and Micromegas tracker"
+  task: "Inspect the CLAS12 Forward Tagger"
+  header: "Which detectors can a particle encounter close to the beam direction?"
   category: "clas12"
   link: "/home/examples/clas12/ft"
   display: false

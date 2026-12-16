@@ -187,8 +187,6 @@ mirror made from two `G4Paraboloid` solids. The final mirror volume is a boolean
 %%outer_dish - inner_dish%%, and carries the `GMirror` skin surface so photons reflect from the
 inner cavity toward the focus detector.
 
-{% include notes/example-copy-note.md example="optical/mirrors" %}
-
 ```shell
 gemc-example optical/mirrors
 cd mirrors

@@ -6,6 +6,8 @@ title: "Generator manipulations"
 # Generator manipulations
 <hr style="height:4px;border:0;background:#4a90e2;">
 
+How do you spread particles over a target or vary their directions?
+
 Use GEMC 0.5 or later for these examples.
 See the [installation guide]({{ site.baseurl }}/installation/) for the executable and Python environment.
 
@@ -24,8 +26,6 @@ its own GEMC view of 100 events.
 ## Quickstart
 
 Copy the example from your GEMC installation and generate its ASCII geometry:
-
-{% include notes/example-copy-note.md example="basic/generator_manipulations" %}
 
 ```shell
 gemc-example basic/generator_manipulations
@@ -184,3 +184,8 @@ python3 scripts/generate_example_assets.py generator_manipulations
 
 The website's [asset guide]({{ site.baseurl }}/assets/assets.md) documents the required local environments.
 See also the [internal generator guide]({{ site.baseurl }}/documentation/generator/internal).
+
+## Things to try
+
+- Compare the uniform and Gaussian distributions of starting positions along the beam axis.
+- Keep the starting point fixed and vary the emission angle. Compare the resulting tracks.

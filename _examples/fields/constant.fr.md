@@ -21,8 +21,6 @@ d'une scène minimale permettant de vérifier la visualisation des lignes de cha
 Copiez l'exemple dans votre répertoire courant, construisez la base de données de géométrie et ouvrez
 l'affichage du champ :
 
-{% include notes/example-copy-note.md example="fields/constant" %}
-
 ```shell
 gemc-example fields/constant
 cd constant

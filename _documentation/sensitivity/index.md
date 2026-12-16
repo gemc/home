@@ -8,9 +8,12 @@ permalink: /documentation/sensitivity/
 
 # Sensitivity
 
-In GEMC, a volume becomes sensitive when its `digitization` field is set. The value is the name
-of the digitization routine that will receive Geant4 steps from that volume and turn them into
-digitized output.
+What would you like your detector to measure? Use %%flux%% to follow individual tracks, %%particle_counter%%
+to count particles by type, %%dosimeter%% to measure absorbed dose or %%gPhotonDetector%% to record optical
+photons. [Compare the built-in detectors](#built-in-digitizations).
+
+Set the volume’s %%digitization%% field to your choice. For example, these lines record tracks crossing
+a detector and identify its sector and layer in the output.
 
 ```python
 gvolume.digitization = "flux"
@@ -20,27 +23,6 @@ gvolume.set_identifier("layer", 2)
 
 The identifier fields define the detector element address written to output. Use enough identifiers
 to distinguish the sensitive elements you want to analyze, such as sector, layer, paddle, or channel.
-
-<br/>
-
-## Digitization hooks
-
-A digitization routine is a set of overridable **hooks** that GEMC calls across the hit lifecycle: it is
-configured once, primed when the run number changes, called for every Geant4 step, and harvested at the end
-of each event — where `digitizeHit` builds the measured bank, the optional `apply_thresholds` /
-`apply_efficiency` hooks reject hits, and `collectTrueInformation` writes the Monte-Carlo truth. Run-mode
-routines add a final `normalize`.
-
-{% include figure.html
-src="assets/images/documentation/digitization_hooks.svg"
-alt="GEMC digitization plugin hooks grouped by lifecycle phase"
-caption="The digitization hooks, grouped by lifecycle phase. The amber apply_thresholds / apply_efficiency
-hooks reject a digitized hit and are off by default."
-%}
-
-See the [Digitization Workflow](/home/documentation/sensitivity/workflow) for when each hook runs and how
-the data flows, and [Custom digitization plugins](/home/documentation/sensitivity/gplugins) for
-implementing them in a `.gplugin`.
 
 <br/>
 
@@ -81,3 +63,22 @@ recorded.
 Write a [custom plugin](/home/documentation/sensitivity/gplugins) when you need a detector-specific
 electronics model such as time-to-distance conversion, charge sharing, TDC jitter, or calibration
 corrections loaded from a database.
+
+## Digitization hooks
+
+A digitization routine is a set of overridable **hooks** that GEMC calls across the hit lifecycle: it is
+configured once, primed when the run number changes, called for every Geant4 step, and harvested at the end
+of each event — where `digitizeHit` builds the measured bank, the optional `apply_thresholds` /
+`apply_efficiency` hooks reject hits, and `collectTrueInformation` writes the Monte-Carlo truth. Run-mode
+routines add a final `normalize`.
+
+{% include figure.html
+src="assets/images/documentation/digitization_hooks.svg"
+alt="GEMC digitization plugin hooks grouped by lifecycle phase"
+caption="The digitization hooks, grouped by lifecycle phase. The amber apply_thresholds / apply_efficiency
+hooks reject a digitized hit and are off by default."
+%}
+
+See the [Digitization Workflow](/home/documentation/sensitivity/workflow) for when each hook runs and how
+the data flows, and [Custom digitization plugins](/home/documentation/sensitivity/gplugins) for
+implementing them in a `.gplugin`.

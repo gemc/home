@@ -28,8 +28,6 @@ Chaque cas comprend également sa propre vue GEMC de 100 événements.
 
 Copiez l'exemple depuis votre installation GEMC et générez sa géométrie ASCII :
 
-{% include notes/example-copy-note.md example="basic/generator_manipulations" %}
-
 ```shell
 gemc-example basic/generator_manipulations
 cd generator_manipulations

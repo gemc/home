@@ -6,8 +6,10 @@ title: "Dipole Field"
 # Dipole Field Example
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-This field example displays an ideal transverse dipole field from `gmultipoles`. It is useful for
-checking the field association on a single volume and the visual field-line startup options.
+Which way does the magnetic field point inside a dipole?
+
+Inspect an ideal transverse field defined with `gmultipoles`.
+The default setup displays field lines without generating particles.
 
 {% assign example = site.data.examples | where: "title", "Dipole Field" | first %}
 
@@ -16,8 +18,6 @@ checking the field association on a single volume and the visual field-line star
 ## Quickstart
 
 Copy the example to your current directory, build the geometry database, and open the field display:
-
-{% include notes/example-copy-note.md example="fields/dipole" %}
 
 ```shell
 gemc-example fields/dipole
@@ -74,3 +74,9 @@ The file `dipole.yaml` sets `n: 0`, so no `/run/beamOn` is needed for this displ
 ```shell
 gemc dipole.yaml -fieldAt="0*cm 0*cm 0*cm"
 ```
+
+## Things to try
+
+- Use `-fieldAt` at the center of the box. Which component is largest?
+- Compare the direction with the longitudinal field in the [constant field
+  example](/home/examples/fields/constant).

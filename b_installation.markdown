@@ -24,46 +24,38 @@ docker_local_mount: ~/mywork
 docker_remote_mount: /mywork
 ---
 
-### License
+<!-- Upcoming with the next release -->
 
-See the [license conditions](/home/license/).
+## Getting started with GEMC
+
+If you are new to GEMC, [try a notebook in your browser](/home/#try-gemc-in-your-browser).
+You can change the setup and run a simulation without installing anything.
+
+For local work, `gemc` runs the simulation and `pygemc` helps you design the geometry and analyze the results.
+Most examples use both. If you download a binary distribution, install the Python package separately.
+
+| Purpose                         | Where to start                                                            |
+|---------------------------------|---------------------------------------------------------------------------|
+| Run a simulation on my computer | [Download GEMC](#download-a-precompiled-binary-distribution)              |
+| Deisgn geometry or analyze data | [Install pygemc](#install-the-python-api)                                 |
+| Run a notebook locally          | [JupyterLab](#run-the-tutorials-in-jupyterlab)                            |
+| Use a container                 | [Docker](#run-in-a-docker-container) or [Apptainer](#run-using-apptainer) |
+| Work on GEMC itself             | [Build from source](#build-from-source)                                   |
+
+
+Once you have both components, [run your first simulation](/home/documentation/quickstart/).
 
 <br/>
-
-### Release Notes
-
-- `gemc` [{{ page.latest_tag }}][gemc-release] {{ page.latest_release_date }}{: .meta }
-- `pygemc` [{{ page.latest_pytag }}][pygemc-release] {{ page.latest_prelease_date }}{: .meta }
-- `clas12-systems` [{{ page.latest_ctag }}][clas12-release] {{ page.latest_crelease_date }}{: .meta }
-- [`dev`]({{ page.release_notes }}/tag/{{ page.development_tag }}) {{ page.development_release_date }}{: .meta }
-
-[gemc-release]: {{ page.release_notes }}/tag/{{ page.latest_tag }}
-[pygemc-release]: {{ page.prelease_notes }}/tag/{{ page.latest_pytag }}
-[clas12-release]: {{ page.crelease_notes }}/tag/{{ page.latest_ctag }}
-
-<br/>
-
-[Streaming readout](/home/documentation/sro/plugins/) requires GEMC 0.5's SRO interfaces and experiment
-plugins rebuilt against the same GEMC installation. FT-Cal's JLAB encoder
-belongs to `clas12-systems`; installing `pygemc` alone does not supply the native SRO implementation.
-
-The [vertex and angular examples](/home/examples/basic/generator_manipulations)
-include 11 steering cards and prepared Analyzer plots. Use GEMC 0.5 or later; the GUI plots require
-Qt Charts. Their batch simulations and CSV checks also work without Qt Charts.
-
-Upcoming with the next release: Qt Linguist tools compile GUI language catalogs during the build; Qt
-translation data localizes standard dialogs. The package commands below include both. Homebrew Qt supplies
-these tools and catalogs. GUI language is detected automatically, with an optional `-language=<code>` override.
 
 ## Table of Contents
 
 - [Install the Python API](#install-the-python-api)
 - [Download a precompiled binary distribution](#download-a-precompiled-binary-distribution)
-- [Copy an installed example](#copy-an-installed-example)
 - [Build from source](#build-from-source)
+- [Run the tutorials in JupyterLab](#run-the-tutorials-in-jupyterlab)
 - [Run in a Docker container](#run-in-a-docker-container)
 - [Run using Apptainer](#run-using-apptainer)
-
+- [Release notes](#release-notes) and [license](#license)
 - *Appendix*:
   - [Software Prerequisites for binary installation](#software-prerequisites-for-binary-installation)
   - [Software Prerequisites and Geant4 Installation for the GEMC
@@ -80,13 +72,6 @@ these tools and catalogs. GUI language is detected automatically, with an option
 Use Python 3.10-3.14 in a virtual environment for direct `pip` installs. On macOS, use
 `brew install python@3.14` and select `python3.14` instead of an unversioned `python3` when creating it.
 
-Upcoming with the next release: pygemc supports Python 3.10-3.15 (`>=3.10,<3.16`). Its Meson subproject manages
-both Python environments for GEMC and CLAS12 systems, selects a supported installed interpreter,
-and installs the core dependencies during `meson install`. Mesh repair and robust boolean previews
-require the optional `mesh` extra (`python -m pip install "pygemc[mesh]"`). Use a compatible Python
-interpreter for this extra when pymeshlab has no distribution for your version/platform; without it,
-boolean previews warn and use the less reliable VTK fallback.
-
 Create and activate the environment:
 
 ```shell
@@ -95,7 +80,10 @@ source ~/venv/pygemc/bin/activate
 python -m pip install pygemc
 ```
 
-The optional Jupyter modules used by PyVista VTK export can be installed with:
+### Install PyVista
+
+The Python package includes `pyvista` for inspecting geometry. For VTK export in Jupyter, add the
+optional notebook tools to the same environment.
 
 ```shell
 python -m pip install "pygemc[jupyter]"
@@ -107,8 +95,14 @@ The optional ROOT-file analysis dependencies can be installed with:
 python -m pip install "pygemc[root]"
 ```
 
-[PyPI](https://pypi.org/project/pygemc/) does not install the `gemc` executable but can be used to 
-create and visualize geometry or analyze results. 
+### Python versions and mesh tools
+
+Upcoming with the next release: pygemc supports Python 3.10-3.15 (`>=3.10,<3.16`). Its Meson subproject manages
+both Python environments for GEMC and CLAS12 systems, selects a supported installed interpreter,
+and installs the core dependencies during `meson install`. Mesh repair and robust boolean previews
+require the optional `mesh` extra (`python -m pip install "pygemc[mesh]"`). Use a compatible Python
+interpreter for this extra when pymeshlab has no distribution for your version/platform; without it,
+boolean previews warn and use the less reliable VTK fallback.
 
 <br/>
 
@@ -328,21 +322,7 @@ test_gdata_event_verbose
 
 <br/>
 
-## Copy an installed example
 
-The `gemc-example` helper ships with GEMC source installs and binary distributions. It requires Python 3;
-the geometry scripts also require `pygemc` in your active Python environment.
-
-{% include notes/example-copy-note.md example="basic/b1" %}
-
-```shell
-gemc-example basic/b1
-cd b1
-./b1.py
-gemc b1.yaml -n=10
-```
-
-<br/>
 
 ## Build from source
 
@@ -475,6 +455,24 @@ layout.
 
 <br/><br/>
 
+## Run the tutorials in JupyterLab
+
+<!-- Upcoming with the next release -->
+
+To run the [GEMC tutorials](/home/#try-gemc-in-your-browser) locally or on a cluster, choose Docker or
+Apptainer. Both use the same prebuilt image.
+
+```shell
+# Docker
+docker run --rm -p 8888:8888 ghcr.io/gemc/binder-tutorials:latest
+
+# Apptainer
+apptainer pull gemc-binder-tutorials.sif docker://ghcr.io/gemc/binder-tutorials:latest
+apptainer exec gemc-binder-tutorials.sif jupyter lab --ip=0.0.0.0 --no-browser
+```
+
+<br/>
+
 ## Run in a Docker container
 
 You can use Docker to run GEMC. The available images are listed below.
@@ -583,9 +581,47 @@ and run apptainer again.
 </blockquote>
 
 
+<br/><br/>
+
+### Release Notes
+
+- `gemc` [{{ page.latest_tag }}][gemc-release] {{ page.latest_release_date }}{: .meta }
+- `pygemc` [{{ page.latest_pytag }}][pygemc-release] {{ page.latest_prelease_date }}{: .meta }
+- `clas12-systems` [{{ page.latest_ctag }}][clas12-release] {{ page.latest_crelease_date }}{: .meta }
+- [`dev`]({{ page.release_notes }}/tag/{{ page.development_tag }}) {{ page.development_release_date }}{: .meta }
+
+
 <br/><br/><br/>
 
 # Appendix
+
+### License
+
+See the [license conditions](/home/license/).
+
+<br/>
+
+
+[gemc-release]: {{ page.release_notes }}/tag/{{ page.latest_tag }}
+[pygemc-release]: {{ page.prelease_notes }}/tag/{{ page.latest_pytag }}
+[clas12-release]: {{ page.crelease_notes }}/tag/{{ page.latest_ctag }}
+
+<br/>
+
+### Requirements for specific features
+
+[Streaming readout](/home/documentation/sro/plugins/) requires GEMC 0.5's SRO interfaces and experiment
+plugins rebuilt against the same GEMC installation. FT-Cal's JLAB encoder
+belongs to `clas12-systems`; installing `pygemc` alone does not supply the native SRO implementation.
+
+The [vertex and angular examples](/home/examples/basic/generator_manipulations)
+include 11 steering cards and prepared Analyzer plots. Use GEMC 0.5 or later; the GUI plots require
+Qt Charts. Their batch simulations and CSV checks also work without Qt Charts.
+
+Upcoming with the next release: Qt Linguist tools compile GUI language catalogs during the build; Qt
+translation data localizes standard dialogs. The package commands below include both. Homebrew Qt supplies
+these tools and catalogs. GUI language is detected automatically, with an optional `-language=<code>` override.
+
 
 <br/>
 

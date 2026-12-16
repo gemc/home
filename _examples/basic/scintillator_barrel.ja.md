@@ -27,8 +27,6 @@ human_reviewed: false
 この例をカレントディレクトリにコピーします。
 ジオメトリを作成し、3 イベントを実行するには、次のコマンドを使用します:
 
-{% include notes/example-copy-note.md example="basic/scintillator_barrel" %}
-
 ```shell
 gemc-example basic/scintillator_barrel
 cd scintillator_barrel

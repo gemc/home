@@ -25,7 +25,7 @@
 
 - title: "Options"
   category: "API"
-  link: "/home/documentation/api/options"
+  link: "/home/documentation/api/options.html"
 
 - title: "Options Reference"
   category: "API"
@@ -207,6 +207,10 @@
   description: "Doxygen and related documentation."
   category: "Support"
   link: "https://gemc.github.io/src/"
+
+- title: "Continuous Integration"
+  category: "Support"
+  link: "/home/documentation/support/ci/"
 
 - title: "Thread Scaling"
   category: "Support"

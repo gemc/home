@@ -21,8 +21,6 @@ l'association du champ à un volume unique et les options d'affichage des lignes
 Copiez l'exemple dans votre répertoire courant, construisez la base de données de géométrie et ouvrez
 l'affichage du champ :
 
-{% include notes/example-copy-note.md example="fields/dipole" %}
-
 ```shell
 gemc-example fields/dipole
 cd dipole

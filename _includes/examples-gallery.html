@@ -2,7 +2,7 @@
 Renders the examples as a gallery of cards, grouped by category.
 Cards with a `vtksz` field embed the interactive VTK.js viewer (as on the home
 page); the others fall back to their static `gemc_view.png` thumbnail.
-The card heading is the link to the example documentation and uses `title`.
+The card heading is the link to the example documentation and uses the task when available.
 {% endcomment %}
 {% assign items = include.data | group_by: "category" %}
 {% assign exclude_title = include.exclude_title %}
@@ -20,7 +20,9 @@ The card heading is the link to the example documentation and uses `title`.
 					{% endif %}
 					{% assign slug = example.link | split: "/" | last %}
 					<article class="gallery-card">
-						<h3 class="gallery-card-title"><a href="{{ example.link }}">{{ example.title | escape }}</a></h3>
+						<h3 class="gallery-card-title">
+							<a href="{{ example.link }}">{{ example.task | default: example.title | escape }}</a>
+						</h3>
 						{% if example.vtksz %}
 							<iframe src="/home/assets/vtkjs-viewer.html?fileURL={{ example.vtksz }}"
 								title="Interactive VTK.js view of {{ example.title | escape }}"

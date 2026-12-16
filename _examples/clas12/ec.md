@@ -8,7 +8,9 @@ title: "CLAS12 EC"
 
 <br/>
 
-This example shows the CLAS12 electromagnetic calorimeter (EC) geometry from `clas12-systems`.
+How are lead absorbers and scintillator strips arranged in each sector?
+
+Explore the CLAS12 electromagnetic calorimeter (EC) geometry from `clas12-systems`.
 
 {% assign example = site.data.examples | where: "title", "EC" | first %}
 
@@ -171,3 +173,8 @@ gemc-analyzer ec_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins
 ![ec y vs x hit positions][ec-analyzer_yvsx]{:width="70%"}
 
 [ec-analyzer_yvsx]: /home/assets/images/examples/ec/analyzer_yvsx.png
+
+## Things to try
+
+- Look at a sector edge-on and identify the alternating absorber and scintillator layers.
+- Compare two neighboring sectors. How do the strips line up at their edges?

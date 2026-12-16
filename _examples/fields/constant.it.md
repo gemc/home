@@ -20,8 +20,6 @@ scena minimale per verificare la visualizzazione delle linee di campo senza simu
 
 Copia l'esempio nella directory corrente, costruisci il database della geometria e apri la visualizzazione del campo:
 
-{% include notes/example-copy-note.md example="fields/constant" %}
-
 ```shell
 gemc-example fields/constant
 cd constant

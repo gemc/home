@@ -20,8 +20,6 @@ human_reviewed: false
 
 この例を現在のディレクトリにコピーし、ジオメトリを作成して、1イベントを実行します:
 
-{% include notes/example-copy-note.md example="optical/parabolic_mirror" %}
-
 ```shell
 gemc-example optical/parabolic_mirror
 cd parabolic_mirror

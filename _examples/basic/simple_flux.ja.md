@@ -24,8 +24,6 @@ human_reviewed: false
 この例を現在のディレクトリにコピーします。
 ジオメトリを作成し、10 イベントを実行して、ROOT および CSV の出力ファイルを生成するには、次のコマンドを実行します：
 
-{% include notes/example-copy-note.md example="basic/simple_flux" %}
-
 ```shell
 gemc-example basic/simple_flux
 cd simple_flux

@@ -40,8 +40,6 @@ human_reviewed: false
 この例を現在のディレクトリにコピーします。
 ジオメトリを作成し、10 イベントを実行して CSV 出力ファイルを生成するには、次を実行します。
 
-{% include notes/example-copy-note.md example="optical/mirrors" %}
-
 ```shell
 gemc-example optical/mirrors
 cd mirrors

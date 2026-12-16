@@ -22,8 +22,6 @@ human_reviewed: false
 将示例复制到当前目录。
 创建几何并运行 10 个事件：
 
-{% include notes/example-copy-note.md example="basic/boolean_solids" %}
-
 ```shell
 gemc-example basic/boolean_solids
 cd boolean_solids

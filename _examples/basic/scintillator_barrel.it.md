@@ -27,8 +27,6 @@ Puoi eseguire questo esempio nel browser: [![{{ example.title }}]({{ example.bad
 Copia l'esempio nella directory corrente.
 Per creare la geometria e simulare 3 eventi:
 
-{% include notes/example-copy-note.md example="basic/scintillator_barrel" %}
-
 ```shell
 gemc-example basic/scintillator_barrel
 cd scintillator_barrel

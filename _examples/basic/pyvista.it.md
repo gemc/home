@@ -22,8 +22,6 @@ per una descrizione completa dell'API.
 
 Copia l'esempio nella tua directory corrente:
 
-{% include notes/example-copy-note.md example="basic/pyvista" %}
-
 ```shell
 gemc-example basic/pyvista
 cd pyvista

@@ -24,8 +24,6 @@ absorbée et en durée d'irradiation équivalente par une source d'Ir-192.
 Copiez l'exemple dans votre répertoire courant. Pour charger les définitions CAD, simuler 200 événements
 avec une sortie CSV et tracer la dose dans chaque organe :
 
-{% include notes/example-copy-note.md example="basic/cad" %}
-
 ```shell
 gemc-example basic/cad
 cd cad

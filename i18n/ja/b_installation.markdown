@@ -335,8 +335,6 @@ test_gdata_event_verbose
 `gemc-example` ヘルパーは、ソースからインストールした GEMC とバイナリ配布物に同梱されています。Python 3 が必要です。
 ジオメトリスクリプトの実行には、現在有効な Python 環境に `pygemc` がインストールされていることも必要です。
 
-{% include notes/example-copy-note.md example="basic/b1" %}
-
 ```shell
 gemc-example basic/b1
 cd b1

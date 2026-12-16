@@ -7,49 +7,81 @@ human_reviewed: false
 
 {% include gemc-logo.svg %}
 
-<small>Ce site documente **GEMC** dans ses versions 3 et ultérieures.
-Pour les **simulations CLAS12**, utilisez le [dépôt GEMC2 clas12Tags](https://github.com/gemc/clas12Tags).</small>
-
 <br/>
 
-## Simulations Geant4 pilotées par des bases de données avec une API Python
+## Rendre les simulations Geant4 plus accessibles
 
-<!-- Upcoming with the next release: revised introduction. -->
 
-**GEMC** est une application [Geant4](https://geant4.web.cern.ch) pilotée par des bases de données, dédiée aux
-simulations de détecteurs et de transport des rayonnements. Son API Python vous permet de définir des
-configurations de détecteurs complexes sans écrire de code Geant4.
+**GEMC** simplifie l’utilisation de la boîte à outils [Geant4](https://geant4.web.cern.ch) pour étudier les
+interactions des particules et des rayonnements avec la matière. Son architecture
+est conçue pour gérer de manière intuitive des dispositifs expérimentaux complexes.
 
-Les descriptions des détecteurs restent séparées de l'exécutable : vous les créez en Python, les stockez dans
-des bases de données ASCII ou SQLite, et GEMC les charge à l'exécution pour effectuer la simulation Geant4.
+Les utilisateurs décrivent leur géométrie en Python, spécifient les particules à générer
+et sélectionnent les grandeurs à enregistrer pour l’analyse.  
+La simulation elle-même est ensuite exécutée par du code C++ compilé utilisant la boîte à outils Geant4.
 
-<br/>
-
-## Points forts
-
-- Définition des détecteurs principalement en Python
-- Prévisualisation de la géométrie et export VTK avec [`pyvista`](https://pyvista.org)
-- Bases de données ASCII et SQLite
-- Importation de géométries à partir de fichiers GDML et CAD
-- Visualisation interactive Geant4/Qt et génération d'images hors écran
-- Détecteurs sensibles intégrés : %%flux%%, %%dosimeter%%, %%particle_counter%% et %%gPhotonDetector%%
-- Données de simulation en sortie aux formats ASCII, CSV, JSON et [ROOT](https://root.cern)
-- Génération d'événements depuis l'interface graphique, la ligne de commande et des fichiers YAML et LUND
-- Prise en charge des champs magnétiques, notamment des champs multipolaires et des cartes au format ASCII
-- Un module Python `analyzer` pour lire et représenter graphiquement les résultats des simulations (CSV, ROOT)
-- Variations de géométrie et configurations dépendant du numéro de run
-
-L'objectif est d'aider les utilisateurs à prototyper des systèmes de détecteurs sans écrire d'application
-Geant4 personnalisée, tandis que des plugins C++ permettent de personnaliser la réponse des détecteurs, les
-champs magnétiques, les générateurs d'événements et les formats de sortie.
+[Essayez un exemple dans votre navigateur](#try-gemc-in-your-browser) ·
+[Premiers pas](/home/documentation/quickstart/) · [Explorez les exemples](/home/examples/)
 
 
 <br/>
 
-## Essayer GEMC
+## Principe de fonctionnement
 
-Aucune installation nécessaire. Cliquez sur un badge pour lancer une session **JupyterLab** dans votre
-navigateur :
+Les 10 lignes de code suivantes permettent de mesurer la dose absorbée par un cube d’air de 5 cm de côté.
+
+```python
+detector = GVolume("AirDosimeter")
+detector.mother = "root"
+detector.description = "Dosimeter #22"
+detector.make_box(2.5, 2.5, 2.5, "cm")  # Half the length of each side
+detector.material = "G4_AIR"
+detector.color = "FAFAD2"
+detector.set_position(0, 0, 10, "mm")
+
+detector.digitization = "dosimeter"
+detector.set_identifier("dosimeter", 22)
+detector.publish(cfg)
+```
+
+
+À partir de ces définitions, GEMC prend en charge les tâches suivantes :
+
+
+| Ce que fait GEMC                      | Fonctionnement dans Geant4                                                                              |
+|---------------------------------------|---------------------------------------------------------------------------------------------------------|
+| Construit et positionne le cube       | `DetectorConstruction::Construct()` crée le matériau, le solide, le volume logique et le volume physique. |
+| Définit un détecteur sensible         | `GSensitiveDetector` hérite de `G4VSensitiveDetector`.                                                  |
+| Associe le détecteur au cube          | `ConstructSDandField()` l’affecte au volume logique.                                                    |
+| Enregistre les dépôts d’énergie       | `ProcessHits()` met à jour un objet `GHit` dérivé de `G4VHit`.                                          |
+| Calcule la dose                       | Les actions `Event` et `Run` combinent les contributions de tous les fils d’exécution.                  |
+| Enregistre les résultats              | Le module de sortie sélectionné écrit l’identifiant du détecteur, l’énergie déposée et la dose.         |
+{: .zebra}
+
+
+[Voir l’exemple de base B1](/home/examples/basic/b1) ·
+[Explorer les données de sortie du dosimètre](/home/documentation/sensitivity/dosimeter/)
+
+<br/>
+
+
+## Domaines d’application
+
+- **Rayonnements et médecine.** Exemple : [Mesurer le rayonnement absorbé par un organe](/home/examples/basic/cad)
+- **Espace et blindage.**
+- **Détecteurs de particules.** Exemple : [Un détecteur de flux simple](/home/examples/basic/simple_flux) ?
+- **Optique.** Exemple : [Lumière Tcherenkov](/home/examples/optical/cherenkov) ?
+- **Champs magnétiques.** Exemple : [Un dipôle simple](/home/examples/fields/dipole)
+- **Enseignement.**
+
+Voir aussi les [exemples](/home/examples)
+
+<br/>
+
+## Essayez GEMC dans votre navigateur
+
+**Aucune installation requise.** Sélectionnez un badge pour ouvrir un notebook Jupyter. Lancez la simulation,
+modifiez la géométrie ou le faisceau et observez l’évolution des résultats.
 
 {% assign visible_examples = site.data.examples | where: "display", true %}
 
@@ -62,40 +94,30 @@ navigateur :
           <img src="{{ example.badge }}" alt="{{ example.title }}">
         </a>
       </td>
-      <td>{{ example.header }}</td>
+      <td>{{ example.task | default: example.header }}</td>
     </tr>
     {% endfor %}
   </tbody>
 </table>
 
+
 <br/>
 
-### Image de conteneur
+## Explorez les simulations en 3D
 
-Pour une session JupyterLab locale ou sur un système HPC, utilisez l'image multi-architecture préconstruite :
-
-```shell
-# Docker
-docker run --rm -p 8888:8888 ghcr.io/gemc/binder-tutorials:latest
-
-# Apptainer
-apptainer pull gemc-binder-tutorials.sif docker://ghcr.io/gemc/binder-tutorials:latest
-apptainer exec gemc-binder-tutorials.sif jupyter lab --ip=0.0.0.0 --no-browser
-```
-
-<br/><br/>
-
-## Galerie 3D interactive
-
-Faites pivoter la caméra avec la molette de la souris ou utilisez les touches fléchées à l'intérieur de chaque
-vignette. Cliquez sur le lien du titre pour accéder à la documentation.
+Faites pivoter chaque modèle pour l’examiner sous différents angles. Sélectionnez son titre pour ouvrir l’exemple.
+Les modèles de CLAS12 présentent les différents détecteurs d’une expérience de physique des particules en activité.
 
 {% assign gallery_examples = site.data.examples | where: "gallery", true %}
 
 <div class="gallery-grid">
   {% for example in gallery_examples %}
     <article class="gallery-card">
-      <h3 class="gallery-card-title"><a href="{{ example.link }}">{{ example.title }}</a></h3>
+      <h3 class="gallery-card-title">
+        <a href="{{ example.link }}">
+          {{ example.task | default: example.gallery_title | default: example.title }}
+        </a>
+      </h3>
       <iframe src="/home/assets/vtkjs-viewer.html?fileURL={{ example.vtksz }}"
         title="Interactive VTK.js view of {{ example.title }}"
         loading="lazy"></iframe>
@@ -108,25 +130,25 @@ vignette. Cliquez sur le lien du titre pour accéder à la documentation.
 
 <br/><br/>
 
-## `pygemc` : l'API Python
+## Écrivez du code, visualisez la géométrie, simulez-la avec Geant4 et analysez les résultats
 
-L'API Python de GEMC, `pygemc`, fournit des outils de création de bases de données de géométrie et de matériaux,
-la visualisation de géométries avec `pyvista`, `gemc-system-template` et `gemc-analyzer`. L'analyseur peut lire les
-données de sortie de GEMC aux formats CSV et ROOT et tracer des histogrammes à partir de variables sélectionnées.
+La vidéo suivante montre le code de l’exemple [Un détecteur de flux simple](/home/examples/basic/simple_flux).
+Dès son exécution, `pyVista` affiche la géométrie. GEMC lance ensuite la simulation de cette géométrie avec Geant4.
+Les hits sont recueillis et analysés.
+
+Consultez également le [guide de démarrage rapide](/home/documentation/quickstart/) pour configurer une cible
+de méthane gazeux et compter les particules qui traversent un détecteur situé en aval de la cible.
 
 {% include figure.html
 src="/assets/images/gemc_showcase.gif"
-alt="Python API example"
-caption="  
-The code fills the database with the world volume, a liquid hydrogen target, and a flux plane. <br/>
-The `pyvista` option gives immediate geometry visualization. <br/>
-In the GEMC simulation, hits are created from particles generated by a beam of protons impinging
-on the liquid hydrogen target.<br/>
-The total deposited energy is plotted with the `analyzer` module."
+alt="A proton beam hits a target, followed by a plot of deposited energy."
+caption="
+This example uses a liquid hydrogen target. Define the target and detector in Python with <code>pygemc</code>.
+Preview the geometry, run the simulation, and plot the energy deposited in the detector."
 %}
 
-L'extrait ci-dessous définit le plan de flux sensible placé en aval de la cible. GEMC enregistre un hit %%flux%%
-chaque fois qu'une trajectoire générée traverse ce volume.
+Cet extrait de la configuration montre comment placer un plan de faible épaisseur en aval de la cible.
+GEMC enregistre un hit de type %%flux%% chaque fois qu’une particule traverse le plan.
 
 ```python
 # Place a thin scoring plane downstream of the target.
@@ -147,49 +169,46 @@ gvolume.set_position(0, 0, flux_z)
 gvolume.digitization = "flux"
 gvolume.set_identifier("flux_plane", 1)
 gvolume.publish(cfg)
- ```
+```
 
 <br/><br/>
 
-## Bases de données
+## Le flux de travail de GEMC
 
-Les définitions des détecteurs sont stockées dans des bases de données. Un déroulement typique comporte une
-seule étape réalisée par l'utilisateur :
+Décrivez votre expérience une seule fois et modifiez-la à volonté sans avoir à recompiler le code.
+GEMC stocke la géométrie et les matériaux dans une base de données ASCII ou SQLite distincte du moteur de simulation.
+Vous pouvez réutiliser le même modèle avec un autre faisceau ou modifier un composant sans toucher aux autres.
 
 {% include figure.html
 src="/assets/images/gemcArchitecture.svg"
 alt="Database-driven architecture"
 caption="
-Users define detector databases through the Python API (Step 1).
-GEMC then builds Geant4 objects, transports particles to create hits, applies digitization and electronics emulation,
-and streams the output data (Steps 2–5).
+You describe your setup in Python (Step 1). GEMC builds the geometry, follows the particles, simulates the
+detector response and writes the results (Steps 2–5).
 "
 %}
 
 <br/>
 
 
-> [!NOTE]
-> Lancer des simulations ne nécessite aucune connaissance préalable du C++ ou de Geant4.
-> Des connaissances de base en Python aident à organiser les configurations complexes.
-> Les utilisateurs peuvent aussi **définir leurs propres routines d'émulation matérielle**. Dans ce cas, des
-> connaissances de base en C++ sont utiles pour les numérisations complexes.
+GEMC enregistre les résultats au format ASCII, CSV, JSON ou ROOT. Utilisez `gemc-analyzer` pour représenter graphiquement les données de fichiers CSV ou ROOT.
+
+Pour les applications avancées, vous pouvez étendre les fonctionnalités de GEMC à l’aide de modules C++ pour
+la réponse des détecteurs, l’émulation de l’électronique, les champs magnétiques, les sources de particules et les formats de sortie.
 
 <br/><br/>
 
-## Variations de géométrie
+## Variantes de géométrie et runs
 
-Un détecteur peut être réutilisé dans plusieurs expériences, avec des changements de configuration tels que
-des déplacements de composants, des changements de matériaux ou des ajouts et suppressions de volumes.
-GEMC prend en charge ces versions de géométrie à l'aide de chaînes %%variation%% et/ou de numéros %%run%% pour
-s'adapter à différentes configurations de simulation.
+Chaque version d’une même géométrie de base peut être identifiée par une chaîne de caractères (%%variation%%) ou un entier (%%run%%).
+Ces identifiants permettent d’exécuter GEMC avec diverses configurations ou de suivre l’évolution de la géométrie au cours du temps.
+Par exemple, pour CLAS12, nous utilisions `rga_fall2018`, `rgm_summer2022`, etc. pour sélectionner une configuration
+expérimentale. Le numéro de %%run%% servait à sélectionner les constantes d’étalonnage appropriées.
 
 {% include figure.html
 src="/assets/images/clas12v.gif"
-alt="Python API example"
-caption="The animation shows two variations of the CLAS12 Central Detector.
-The geometries are identical except for the target position. Users select them
-with a variation string or run number in the configuration file or command-line options."
+alt="Two target positions inside the CLAS12 Central Detector"
+caption="The target moves while the rest of the CLAS12 Central Detector stays in place."
 %}
 
 <br/><br/>
@@ -229,105 +248,11 @@ with a variation string or run number in the configuration file or command-line 
 
 <br/><br/>
 
-## Intégration continue
+## Citer GEMC
 
-GEMC est compilé, testé et déployé sous forme d'images Docker par l'intégration continue de GitHub sur plusieurs
-plateformes et sur les deux architectures ARM64 et AMD64.
+Si vous utilisez GEMC, veillez à citer l’article suivant :
 
-<table class="ci-badges">
-  <thead>
-    <tr>
-      <th width="33%">Qualité</th>
-      <th width="34%">Déploiement</th>
-      <th width="33%">Documentation</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center" valign="middle">
-        <a href="https://github.com/gemc/src/actions/workflows/test.yml">
-          <img alt="Test" src="https://github.com/gemc/src/actions/workflows/test.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/src/actions/workflows/sanitize.yml">
-          <img alt="Sanitize" src="https://github.com/gemc/src/actions/workflows/sanitize.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/src/actions/workflows/codeql.yml">
-          <img alt="CodeQL" src="https://github.com/gemc/src/actions/workflows/codeql.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/src/actions/workflows/thread_scaling.yml">
-          <img alt="Thread Scaling"
-               src="https://github.com/gemc/src/actions/workflows/thread_scaling.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/src/actions/workflows/valgrind_profile.yml">
-          <img alt="Valgrind Profile"
-               src="https://github.com/gemc/src/actions/workflows/valgrind_profile.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/pygemc/actions/workflows/pygemc_tests.yml">
-          <img alt="pygemc tests"
-               src="https://github.com/gemc/pygemc/actions/workflows/pygemc_tests.yml/badge.svg">
-        </a><br/>
-        <a href="https://hub.docker.com/r/gemc/gemc">
-          <img alt="Docker Pulls" src="https://img.shields.io/docker/pulls/gemc/gemc.svg">
-        </a>
-      </td>
-      <td align="center" valign="middle">
-        <a href="https://github.com/gemc/src/actions/workflows/deploy.yml">
-          <img alt="Deploy" src="https://github.com/gemc/src/actions/workflows/deploy.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/src/actions/workflows/binary_tarballs.yml">
-          <img alt="Binary Tarballs"
-               src="https://github.com/gemc/src/actions/workflows/binary_tarballs.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/src/actions/workflows/release_tarballs.yml">
-          <img alt="Release Tarballs"
-               src="https://github.com/gemc/src/actions/workflows/release_tarballs.yml/badge.svg?event=release">
-        </a><br/>
-        <a href="https://github.com/gemc/src/actions/workflows/macos_tarball.yml">
-          <img alt="macOS Tarball"
-               src="https://github.com/gemc/src/actions/workflows/macos_tarball.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/src/actions/workflows/dev_release.yml">
-          <img alt="Nightly gemc Release"
-               src="https://github.com/gemc/src/actions/workflows/dev_release.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/pygemc/actions/workflows/publish_pypi.yml">
-          <img alt="Publish PyPI"
-               src="https://github.com/gemc/pygemc/actions/workflows/publish_pypi.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/pygemc/actions/workflows/dev_release.yml">
-          <img alt="Nightly pygemc Release"
-               src="https://github.com/gemc/pygemc/actions/workflows/dev_release.yml/badge.svg">
-        </a><br/>
-        <a href="https://pypi.org/project/pygemc/">
-          <img alt="pygemc PyPI" src="https://img.shields.io/pypi/v/pygemc.svg?cacheSeconds=300">
-        </a>
-      </td>
-      <td align="center" valign="middle">
-        <a href="https://gemc.github.io/home/">
-          <img alt="GEMC documentation" src="https://img.shields.io/badge/docs-gemc.github.io-blue.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/src/actions/workflows/doxygen.yml">
-          <img alt="Doxygen" src="https://github.com/gemc/src/actions/workflows/doxygen.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/home/actions/workflows/jekyll.yml">
-          <img alt="Homepage" src="https://github.com/gemc/home/actions/workflows/jekyll.yml/badge.svg">
-        </a><br/>
-        <a href="https://github.com/gemc/binder-tutorials/actions/workflows/publish-image.yml">
-          <img alt="Publish Jupyter Image"
-               src="https://github.com/gemc/binder-tutorials/actions/workflows/publish-image.yml/badge.svg">
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-<br/><br/>
-
-## Référence
-
-Veillez à citer l'article suivant si vous utilisez GEMC :
-
-> M. Ungaro and the CLAS Collaboration, "The CLAS12 Geant4 simulation," *Nuclear Instruments and
+> M. Ungaro et la collaboration CLAS, « The CLAS12 Geant4 simulation », *Nuclear Instruments and
 > Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated
 > Equipment* **959**, 163422 (2020). <https://doi.org/10.1016/j.nima.2020.163422>
 
@@ -364,10 +289,27 @@ M. Ungaro and the CLAS Collaboration,
 ## Code source et licence
 
 Le [code source de GEMC](https://github.com/gemc/src) est distribué sous la
-[licence Apache, version 2.0](/home/license/) ; voir [NOTICE](/home/license/#notice) pour les mentions d'attribution
-et les remerciements aux tiers. Le logiciel dépend également de composants tiers sous des licences distinctes,
-notamment Geant4, CLHEP, Qt, ROOT, SQLite et Assimp.
+[licence Apache, version 2.0](/home/license/). Consultez [NOTICE](/home/license/#notice) pour les mentions
+d’attribution et les remerciements aux tiers. Le logiciel dépend également de composants tiers distribués
+sous des licences distinctes, notamment Geant4, CLHEP, Qt, ROOT, SQLite et Assimp.
 
 <br/><br/>
 
 <hr/>
+
+## Un mot personnel de Maurizio Ungaro
+
+Lors de la conception des détecteurs de CLAS12, j’ai eu le privilège de travailler avec un groupe extraordinaire
+de physiciens. Chacun savait concevoir des instruments complexes, en réaliser des prototypes, les construire,
+les tester et les installer. Je me souviens de réunions où nous esquissions des idées sur le papier. Plus tard,
+je pouvais reconnaître et admirer ces mêmes traits de crayon dans le résultat final.
+
+Je tenais à ce que ces physiciens participent directement aux simulations Geant4, car ils connaissaient
+de première main la géométrie et la réponse des détecteurs. Je voulais leur permettre de créer un volume,
+de le déplacer ou d’essayer un autre matériau sans avoir à apprendre au préalable à utiliser Geant4 ou à programmer en C++.
+
+C’est pourquoi j’ai créé GEMC. J’espère qu’il vous aidera à mener à bien votre projet et à répondre à vos questions, quel que soit votre domaine.
+
+Si vous utilisez GEMC dans vos recherches ou votre enseignement, j’aimerais beaucoup savoir sur quoi vous travaillez.
+Si un point vous semble obscur ou si un exemple vous serait utile, n’hésitez pas à [m’écrire](mailto:{{ site.email }}).
+Vous pouvez également [signaler un problème](https://github.com/gemc/src/issues).

@@ -6,8 +6,10 @@ title: "Mirrors"
 # Mirrors Example
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-This example showcases the GEMC optical surfaces ("mirrors"). Three identical 1 GeV electrons
-cross a low-index gas radiator, each aimed at the center of one reflector plate. The Cherenkov
+How does the pattern of reflected light change when you roughen a mirror?
+
+Compare three optical surfaces. Three identical 1 GeV electrons cross a
+low-index gas radiator, each aimed at the center of one reflector plate. The Cherenkov
 photons stay in a narrow forward cone around each electron and land on that electron's plate.
 Each plate demonstrates a different mirror definition:
 
@@ -38,8 +40,6 @@ after they cross a large gap behind the semi-transparent plate. Typical relative
 
 Copy the example to your current directory.
 To create the geometry, run 10 events, and produce CSV output files:
-
-{% include notes/example-copy-note.md example="optical/mirrors" %}
 
 ```shell
 gemc-example optical/mirrors
@@ -153,3 +153,8 @@ shown on each image is the number of rows selected from the true-information str
 [mirrors-rough-panel-yvsx]: /home/assets/images/examples/mirrors/rough_panel_y_vs_x.png
 [mirrors-semi-panel-yvsx]: /home/assets/images/examples/mirrors/semi_panel_y_vs_x.png
 [mirrors-back-panel-yvsx]: /home/assets/images/examples/mirrors/back_panel_y_vs_x.png
+
+## Things to try
+
+- Compare the reflected photons from the polished and rough plates. Which spread is wider?
+- Follow photons at the semi-transparent plate. Which pass through and which are reflected?

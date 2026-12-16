@@ -20,8 +20,6 @@ human_reviewed: false
 
 将示例复制到当前目录，创建几何结构，并运行一个事例：
 
-{% include notes/example-copy-note.md example="optical/parabolic_mirror" %}
-
 ```shell
 gemc-example optical/parabolic_mirror
 cd parabolic_mirror

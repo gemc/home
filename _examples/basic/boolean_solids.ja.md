@@ -22,8 +22,6 @@ human_reviewed: false
 この例をカレントディレクトリにコピーします。
 ジオメトリを作成して 10 イベントを実行するには、次のようにします。
 
-{% include notes/example-copy-note.md example="basic/boolean_solids" %}
-
 ```shell
 gemc-example basic/boolean_solids
 cd boolean_solids

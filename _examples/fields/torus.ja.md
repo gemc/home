@@ -20,8 +20,6 @@ human_reviewed: false
 
 例をカレントディレクトリにコピーし、ジオメトリデータベースを構築して、フィールド表示を開きます。
 
-{% include notes/example-copy-note.md example="fields/torus" %}
-
 ```shell
 gemc-example fields/torus
 cd torus

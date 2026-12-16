@@ -24,8 +24,6 @@ human_reviewed: false
 この例を現在のディレクトリにコピーします。CAD 定義をアップロードし、200 イベントを実行して
 CSV 出力を生成し、各臓器の線量をプロットするには、次のようにします。
 
-{% include notes/example-copy-note.md example="basic/cad" %}
-
 ```shell
 gemc-example basic/cad
 cd cad

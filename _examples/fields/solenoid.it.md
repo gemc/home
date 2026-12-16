@@ -20,8 +20,6 @@ Il file della mappa è volutamente piccolo, così l'esempio è facile da esamina
 
 Copia l'esempio nella directory corrente, crea il database della geometria e apri la visualizzazione del campo:
 
-{% include notes/example-copy-note.md example="fields/solenoid" %}
-
 ```shell
 gemc-example fields/solenoid
 cd solenoid

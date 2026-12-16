@@ -16,7 +16,9 @@ title: "Cherenkov"
 
 <br/>
 
-This example shows how to activate Cherenkov radiation in a GEMC detector.
+How does the refractive index affect the amount and direction of Cherenkov light?
+
+Send electrons through three radiators and compare the photon patterns.
 The three radiator names are neutral demonstration labels. Their optical constants may be unphysical and should
 not be read as definitions of real materials.
 
@@ -30,8 +32,6 @@ You can run this example in your browser: [![{{ example.title }}]({{ example.bad
 
 Copy the example to your current directory.
 To create the geometry, run 1 event, and produce ROOT and CSV output files:
-
-{% include notes/example-copy-note.md example="optical/cherenkov" %}
 
 ```shell
 gemc-example optical/cherenkov
@@ -116,7 +116,7 @@ backplate.digitization = "gPhotonDetector"
 backplate.set_identifier("detector", panel_id)
 ```
 
-See the [Flux Documentation]( /home/documentation/sensitivity/gPhotonDetector ) for more information.
+See [how photon detectors record light](/home/documentation/sensitivity/photon_detectors/).
 
 
 <br/>
@@ -230,3 +230,8 @@ gemc-analyzer cherenkov_t0_true_info.csv --kind csv --data true_info --plot yvsx
 ![cherenkov y vs x hit positions][cherenkov-analyzer_yvsx]{:width="70%"}
 
 [cherenkov-analyzer_yvsx]: /home/assets/images/examples/cherenkov/analyzer_yvsx.png
+
+## Things to try
+
+- Compare the photon positions for the three radiators. Which pattern is widest?
+- Lower the electron energy and repeat the comparison. Do all three radiators still produce light?

@@ -20,8 +20,6 @@ human_reviewed: false
 
 例をカレントディレクトリにコピーし、ジオメトリデータベースをビルドして、磁場表示を開きます。
 
-{% include notes/example-copy-note.md example="fields/solenoid" %}
-
 ```shell
 gemc-example fields/solenoid
 cd solenoid

@@ -5,13 +5,12 @@ description: Explore and select Geant4 Physics modules
 order: 40
 ---
 
-The Geant4 physics list is selected with the `phys_list` option. By default, GEMC uses `FTFP_BERT`.
+Which interactions do you need to simulate? A Geant4 physics list selects the processes and models
+used to follow particles through your setup. GEMC uses `FTFP_BERT` by default.
 
-<br/>
-### Usage:
+## Usage
 
-<br/>
-In YAML, add this line to select the desired physics:
+For example, to follow optical photons, add `G4OpticalPhysics` to your physics list in YAML.
 
 ```yaml
 phys_list: "FTFP_BERT + G4OpticalPhysics"

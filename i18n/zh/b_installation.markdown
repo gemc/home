@@ -335,8 +335,6 @@ test_gdata_event_verbose
 `gemc-example` 辅助工具随 GEMC 源码安装和二进制发行版一起提供。它需要 Python 3；
 几何脚本还需要在当前激活的 Python 环境中安装 `pygemc`。
 
-{% include notes/example-copy-note.md example="basic/b1" %}
-
 ```shell
 gemc-example basic/b1
 cd b1

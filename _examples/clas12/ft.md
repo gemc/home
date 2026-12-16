@@ -8,7 +8,9 @@ title: "CLAS12 FT"
 
 <br/>
 
-This example shows the CLAS12 Forward Tagger (FT) geometry from `clas12-systems`. The FT sits at small
+Which detectors can a particle encounter close to the beam direction?
+
+Explore the CLAS12 Forward Tagger (FT) geometry from `clas12-systems`. The FT sits at small
 polar angles and is built from three subsystems: an electromagnetic calorimeter, a scintillator hodoscope,
 and a Micromegas tracker.
 
@@ -176,3 +178,8 @@ gemc-analyzer ft_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins
 ![ft y vs x hit positions][ft-analyzer_yvsx]{:width="70%"}
 
 [ft-analyzer_yvsx]: /home/assets/images/examples/ft/analyzer_yvsx.png
+
+## Things to try
+
+- View the tracker, hodoscope and calorimeter from the side. In what order would a particle reach them?
+- Vary the polar angle around the example value and follow the tracks near the central opening.

@@ -1,3 +1,25 @@
+# Writing for the GEMC website
+
+Write for a colleague who knows their experiment and may be using Geant4 for the first time.
+Start with a question they want to answer. Describe what they can do and show the result they can expect.
+Keep the precise API names, implementation details and references available after that first explanation.
+
+For each tutorial, help the reader answer five questions.
+
+1. What am I studying?
+2. What software, files and prior knowledge do I need?
+3. How do I run the example?
+4. What should I see, and how can I check it?
+5. What can I change next? End with **Things to try** and suggest a comparison.
+
+Use direct invitations such as “try changing the beam energy”. Avoid “simply”, “obviously” and claims that
+a task is easy. State assumptions and limitations, distinguish demonstrations from validated models and
+describe which steps GEMC handles. Link to the closest working example and invite feedback.
+
+Edit the English sources only. Keep existing links and the names used to look up examples intact.
+Use backticks for packages and code, and double percent signs around variable names.
+Mark unreleased changes with “Upcoming with the next release”. Wrap new prose at 112 columns.
+
 ## GIF Demo Pipeline
 
 Scripts in `scripts/asciinema/` record GEMC Python examples as terminal animations,

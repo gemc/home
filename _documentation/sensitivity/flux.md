@@ -8,9 +8,9 @@ permalink: /documentation/sensitivity/flux/
 
 # Flux
 
-The `flux` digitization records track passage through a sensitive volume. It is useful for planes,
-chambers, counters, and other detectors where each track crossing a detector element should create
-one digitized hit.
+To find out which particles reach a detector, place a sensitive volume in their path.
+Use %%flux%% to record tracks crossing that volume, as in the
+[plane behind a target](/home/examples/basic/simple_flux).
 
 ```python
 gvolume.digitization = "flux"

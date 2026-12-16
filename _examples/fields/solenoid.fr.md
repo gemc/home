@@ -20,8 +20,6 @@ Le fichier de carte est volontairement petit, de sorte que l'exemple est facile 
 
 Copiez l'exemple dans votre répertoire courant, construisez la base de données de géométrie, puis ouvrez l'affichage du champ :
 
-{% include notes/example-copy-note.md example="fields/solenoid" %}
-
 ```shell
 gemc-example fields/solenoid
 cd solenoid

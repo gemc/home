@@ -20,8 +20,6 @@ Cet exemple de champ affiche une carte de champ ASCII segmentée en phi, chargé
 
 Copiez l'exemple dans votre répertoire courant, construisez la base de données géométrique et ouvrez l'affichage du champ :
 
-{% include notes/example-copy-note.md example="fields/torus" %}
-
 ```shell
 gemc-example fields/torus
 cd torus

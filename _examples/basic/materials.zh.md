@@ -25,8 +25,6 @@ human_reviewed: false
 将示例复制到当前目录。
 创建几何体并运行 10 个事例：
 
-{% include notes/example-copy-note.md example="basic/material" %}
-
 ```shell
 gemc-example basic/material
 cd material

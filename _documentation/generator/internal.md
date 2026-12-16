@@ -7,7 +7,8 @@ description: GEMC gparticle and gparticlefile generator options
 
 # Internal Generator
 
-The internal GEMC generator is configured with two cumulative options.
+Choose which particles enter your setup, where they start and which way they travel.
+You can describe a beam directly, read particles from a file or combine both sources in one run.
 
 %%gparticle%% defines inline particle sources. Each entry adds one particle (or a group of
 identical copies) to every event. Multiple entries can be combined in the same list.

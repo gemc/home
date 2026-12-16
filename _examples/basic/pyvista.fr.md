@@ -22,8 +22,6 @@ directement depuis Python. La géométrie peut être affichée de façon interac
 
 Copiez l'exemple dans votre répertoire courant :
 
-{% include notes/example-copy-note.md example="basic/pyvista" %}
-
 ```shell
 gemc-example basic/pyvista
 cd pyvista

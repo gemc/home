@@ -8,7 +8,9 @@ title: "CLAS12 PCAL"
 
 <br/>
 
-This example shows the CLAS12 Preshower Calorimeter (PCAL) geometry from `clas12-systems`.
+How do the three strip directions help locate energy deposits?
+
+Explore the CLAS12 Preshower Calorimeter (PCAL) geometry from `clas12-systems`.
 
 {% assign example = site.data.examples | where: "title", "PCAL" | first %}
 
@@ -174,3 +176,8 @@ gemc-analyzer pcal_t0_true_info.csv --kind csv --data true_info --plot yvsx --bi
 ![pcal y vs x hit positions][pcal-analyzer_yvsx]{:width="70%"}
 
 [pcal-analyzer_yvsx]: /home/assets/images/examples/pcal/analyzer_yvsx.png
+
+## Things to try
+
+- Compare the U, V and W strip directions in one sector.
+- Pick a point on the front face. Which strips in each view would a perpendicular track cross?

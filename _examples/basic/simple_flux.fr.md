@@ -24,8 +24,6 @@ Vous pouvez exécuter cet exemple dans votre navigateur : [![{{ example.title }}
 Copiez l'exemple dans votre répertoire courant.
 Pour créer la géométrie, exécuter 10 événements et produire des fichiers de sortie ROOT et CSV :
 
-{% include notes/example-copy-note.md example="basic/simple_flux" %}
-
 ```shell
 gemc-example basic/simple_flux
 cd simple_flux

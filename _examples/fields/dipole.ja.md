@@ -20,8 +20,6 @@ human_reviewed: false
 
 例を現在のディレクトリにコピーし、ジオメトリデータベースを構築して、磁場表示を開きます。
 
-{% include notes/example-copy-note.md example="fields/dipole" %}
-
 ```shell
 gemc-example fields/dipole
 cd dipole

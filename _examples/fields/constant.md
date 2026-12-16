@@ -6,8 +6,10 @@ title: "Constant Field"
 # Constant Field Example
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-This field example displays a uniform longitudinal magnetic field using `gmultipoles`. It is a
-minimal scene for checking field-line visualization without running events.
+What does a uniform field along the beam axis look like?
+
+View a uniform longitudinal field defined with `gmultipoles`.
+The default setup displays field lines without generating particles.
 
 {% assign example = site.data.examples | where: "title", "Constant Field" | first %}
 
@@ -16,8 +18,6 @@ minimal scene for checking field-line visualization without running events.
 ## Quickstart
 
 Copy the example to your current directory, build the geometry database, and open the field display:
-
-{% include notes/example-copy-note.md example="fields/constant" %}
 
 ```shell
 gemc-example fields/constant
@@ -74,3 +74,8 @@ The file `constant.yaml` sets `n: 0`, so no `/run/beamOn` is needed for this dis
 ```shell
 gemc constant.yaml -fieldAt="0*cm 0*cm 0*cm"
 ```
+
+## Things to try
+
+- Use `-fieldAt` at two points inside the box and compare the field vectors.
+- Change %%show_field_lines%% and repeat the check. Does the field itself change?

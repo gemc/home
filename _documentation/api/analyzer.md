@@ -5,9 +5,9 @@ title: Analyzer
 
 # GEMC Analyzer
 
-`analyzer` is a small Python package for reading GEMC output files and plotting
-variables by name. It currently focuses on CSV and ROOT output from %%gstreamer%%,
-with a reader structure that can be extended to other formats later.
+After a run, you can inspect the recorded quantities and plot them by name. For example,
+[plot the energy deposited in a detector](/home/documentation/quickstart/#plot-total-energy-deposited).
+The `analyzer` package reads GEMC CSV and ROOT output from Python or the command line.
 
 ## Dependencies
 

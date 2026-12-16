@@ -27,8 +27,6 @@ Vous pouvez exécuter cet exemple dans votre navigateur : [![{{ example.title }}
 Copiez l'exemple dans votre répertoire courant.
 Pour créer la géométrie et exécuter 3 événements :
 
-{% include notes/example-copy-note.md example="basic/scintillator_barrel" %}
-
 ```shell
 gemc-example basic/scintillator_barrel
 cd scintillator_barrel

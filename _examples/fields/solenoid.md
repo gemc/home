@@ -6,8 +6,10 @@ title: "Solenoid ASCII Field Map"
 # Solenoid ASCII Field Map Example
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-This field example displays a cylindrical ASCII field map loaded through the `asciimap` field plugin.
-The map file is intentionally small, so the example is easy to inspect and modify.
+How does the magnetic field vary along a solenoid?
+
+Explore a small cylindrical field map loaded with the `asciimap` plugin.
+The default setup displays field lines without generating particles.
 
 {% assign example = site.data.examples | where: "title", "Solenoid ASCII Field Map" | first %}
 
@@ -16,8 +18,6 @@ The map file is intentionally small, so the example is easy to inspect and modif
 ## Quickstart
 
 Copy the example to your current directory, build the geometry database, and open the field display:
-
-{% include notes/example-copy-note.md example="fields/solenoid" %}
 
 ```shell
 gemc-example fields/solenoid
@@ -73,3 +73,8 @@ The file `solenoid.yaml` sets `n: 0`, so no `/run/beamOn` is needed for this dis
 ```shell
 gemc solenoid.yaml -fieldAt="1*m 0*m 0*m"
 ```
+
+## Things to try
+
+- Measure the field at the example point and again at the same radius with z set to 1 m.
+- Check a point halfway between two map entries. How does the interpolated value compare with its neighbors?

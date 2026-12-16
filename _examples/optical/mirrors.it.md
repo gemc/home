@@ -43,8 +43,6 @@ Conteggi relativi tipici dei fotoni (pannello piano = 1):
 Copia l'esempio nella directory corrente.
 Per creare la geometria, simulare 10 eventi e produrre i file di output CSV:
 
-{% include notes/example-copy-note.md example="optical/mirrors" %}
-
 ```shell
 gemc-example optical/mirrors
 cd mirrors

@@ -21,8 +21,6 @@ GEMC 使用 [PyVista](https://docs.pyvista.org/) 直接通过 Python 可视化�
 
 将示例复制到当前目录：
 
-{% include notes/example-copy-note.md example="basic/pyvista" %}
-
 ```shell
 gemc-example basic/pyvista
 cd pyvista

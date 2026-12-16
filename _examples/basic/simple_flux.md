@@ -8,7 +8,9 @@ title: "Simple flux"
 
 <br/>
 
-This example uses the %%flux%% digitization to save true and digitized information in the output.
+Which particles cross a plane behind a liquid hydrogen target?
+
+Use a %%flux%% detector to record the particles and compare their tracks with the digitized hits.
 
 {% assign example = site.data.examples | where: "title", "Simple Flux" | first %}
 
@@ -20,8 +22,6 @@ You can run this example in your browser: [![{{ example.title }}]({{ example.bad
 
 Copy the example to your current directory.
 To create the geometry, run 10 events, and produce ROOT and CSV output files:
-
-{% include notes/example-copy-note.md example="basic/simple_flux" %}
 
 ```shell
 gemc-example basic/simple_flux
@@ -185,3 +185,9 @@ gemc-analyzer simple_flux_t0_true_info.csv E --kind csv --data true_info
 ![simple_flux true particle track energy][simple_flux-analyzer_true_energy]{:width="70%"}
 
 [simple_flux-analyzer_true_energy]: /home/assets/images/examples/simple_flux/analyzer_true_energy.png
+
+## Things to try
+
+- Move the plane farther from the target within the world volume. Compare the number of crossings for the same
+  beam.
+- Compare the particle types recorded at the two positions.

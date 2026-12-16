@@ -8,7 +8,9 @@ title: "CLAS12 FTOF"
 
 <br/>
 
-This example shows the CLAS12 Forward Time-of-Flight (FTOF) geometry from `clas12-systems`.
+How do scintillator paddles cover the forward part of the detector?
+
+Explore the CLAS12 Forward Time-of-Flight (FTOF) geometry from `clas12-systems`.
 
 {% assign example = site.data.examples | where: "title", "FTOF" | first %}
 
@@ -170,3 +172,8 @@ gemc-analyzer ftof_t0_true_info.csv --kind csv --data true_info --plot yvsx --bi
 ![ftof y vs x hit positions][ftof-analyzer_yvsx]{:width="70%"}
 
 [ftof-analyzer_yvsx]: /home/assets/images/examples/ftof/analyzer_yvsx.png
+
+## Things to try
+
+- Compare the number and width of paddles in panels 1a and 1b.
+- View a sector from the target. Where does panel 2 extend the coverage?

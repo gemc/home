@@ -6,7 +6,9 @@ title: "Parabolic Mirror"
 # Parabolic Mirror Example
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-This example builds a telescope-like optical mirror from two Geant4 `G4Paraboloid`
+Where does a parallel beam of light converge after reflection from a parabolic mirror?
+
+Build a telescope-like optical mirror from two Geant4 `G4Paraboloid`
 solids. A parallel bundle of optical photons enters an optical vacuum volume,
 reflects from the inner surface of the mirror shell, and is collected by a small
 %%gPhotonDetector%% panel near the nominal focus.
@@ -16,8 +18,6 @@ reflects from the inner surface of the mirror shell, and is collected by a small
 ## Quickstart
 
 Copy the example to your current directory, create the geometry, and run one event:
-
-{% include notes/example-copy-note.md example="optical/parabolic_mirror" %}
 
 ```shell
 gemc-example optical/parabolic_mirror
@@ -129,3 +129,8 @@ gparticle:
 
 Geant4 may warn that generated optical photons have zero polarization and assign a
 random polarization. That warning is expected for this simple source.
+
+## Things to try
+
+- Move the detector slightly along the axis and compare the size of the light spot.
+- Move it the same distance in the opposite direction. Where is the spot smallest?

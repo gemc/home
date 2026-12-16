@@ -343,8 +343,6 @@ L'utilitaire `gemc-example` est fourni avec les installations de GEMC depuis les
 binaires. Il nécessite Python 3 ; les scripts de géométrie nécessitent également `pygemc` dans votre
 environnement Python actif.
 
-{% include notes/example-copy-note.md example="basic/b1" %}
-
 ```shell
 gemc-example basic/b1
 cd b1

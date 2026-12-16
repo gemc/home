@@ -8,8 +8,11 @@ permalink: /documentation/fields/
 
 # Fields
 
-GEMC propagates charged tracks through one or more **electromagnetic fields**. Each field is an
-independent, named object that Geant4 queries for a magnetic flux density `B` at every step point.
+Explore how a magnetic field bends the path of a charged particle. You can start by
+[viewing field lines](/home/examples/fields/constant) or [loading a field map](/home/examples/fields/solenoid).
+These examples display the field before you add a beam.
+
+Each field has a name. Geant4 queries it for the magnetic flux density %%B%% along a track.
 
 Fields are declared in YAML. A configuration can mix any number of them; GEMC builds the field
 registry once per worker thread and hands each volume the field manager it needs.

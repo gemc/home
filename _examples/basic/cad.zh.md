@@ -22,8 +22,6 @@ human_reviewed: false
 
 将示例复制到当前目录。要上传 CAD 定义、运行 200 个事例并生成 CSV 输出，再绘制各器官的剂量图：
 
-{% include notes/example-copy-note.md example="basic/cad" %}
-
 ```shell
 gemc-example basic/cad
 cd cad

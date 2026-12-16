@@ -42,8 +42,6 @@ typiques de photons (panneau plat = 1) :
 Copiez l'exemple dans votre répertoire courant.
 Pour créer la géométrie, simuler 10 événements et produire des fichiers de sortie CSV :
 
-{% include notes/example-copy-note.md example="optical/mirrors" %}
-
 ```shell
 gemc-example optical/mirrors
 cd mirrors

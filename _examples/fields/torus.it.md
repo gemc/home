@@ -22,8 +22,6 @@ riconoscibile la regione del campo.
 Copia l'esempio nella directory corrente, costruisci il database della geometria e apri la
 visualizzazione del campo:
 
-{% include notes/example-copy-note.md example="fields/torus" %}
-
 ```shell
 gemc-example fields/torus
 cd torus

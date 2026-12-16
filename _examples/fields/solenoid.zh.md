@@ -20,8 +20,6 @@ human_reviewed: false
 
 将示例复制到当前目录，构建几何数据库，然后打开场显示：
 
-{% include notes/example-copy-note.md example="fields/solenoid" %}
-
 ```shell
 gemc-example fields/solenoid
 cd solenoid

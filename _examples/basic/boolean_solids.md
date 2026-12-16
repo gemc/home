@@ -8,9 +8,9 @@ title: "Boolean Solids"
 
 <br/>
 
-This example demonstrates GEMC boolean solid operations. It builds three placed solids from
-unplaced component volumes: a plate with a subtracted hole, a cross made from a union, and a lens
-made from the intersection of two spheres.
+How can you cut a hole in a plate or form a lens from two spheres?
+
+Combine simpler shapes by subtraction, union and intersection to build a plate, a cross and a lens.
 
 <br/>
 
@@ -18,8 +18,6 @@ made from the intersection of two spheres.
 
 Copy the example to your current directory.
 To create the geometry and run 10 events:
-
-{% include notes/example-copy-note.md example="basic/boolean_solids" %}
 
 ```shell
 gemc-example basic/boolean_solids
@@ -126,3 +124,8 @@ gemc boolean_solids.yaml -gui
 src="/assets/images/examples/boolean_solids/gemc_view.png"
 caption="Boolean solids simulation: electrons crossing the subtraction, union, and intersection volumes."
 %}
+
+## Things to try
+
+- Change the radius of the hole and inspect the plate from the direction of the beam.
+- Move the centers of the two spheres closer together. How does their intersection change?

@@ -25,8 +25,6 @@ human_reviewed: false
 この例をカレントディレクトリにコピーします。
 ジオメトリを作成して 10 イベントを実行するには:
 
-{% include notes/example-copy-note.md example="basic/material" %}
-
 ```shell
 gemc-example basic/material
 cd material

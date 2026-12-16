@@ -22,8 +22,6 @@ et une lentille issue de l'intersection de deux sphères.
 Copiez l'exemple dans votre répertoire courant.
 Pour créer la géométrie et exécuter 10 événements :
 
-{% include notes/example-copy-note.md example="basic/boolean_solids" %}
-
 ```shell
 gemc-example basic/boolean_solids
 cd boolean_solids

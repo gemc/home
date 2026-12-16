@@ -34,8 +34,6 @@ human_reviewed: false
 この例を現在のディレクトリにコピーします。
 ジオメトリを作成し、1 イベントを実行して ROOT および CSV の出力ファイルを生成するには、次のようにします:
 
-{% include notes/example-copy-note.md example="optical/cherenkov" %}
-
 ```shell
 gemc-example optical/cherenkov
 cd cherenkov

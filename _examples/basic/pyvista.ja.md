@@ -22,8 +22,6 @@ GEMC は [PyVista](https://docs.pyvista.org/) を使用して、検出器ジオ�
 
 サンプルを現在のディレクトリにコピーします:
 
-{% include notes/example-copy-note.md example="basic/pyvista" %}
-
 ```shell
 gemc-example basic/pyvista
 cd pyvista

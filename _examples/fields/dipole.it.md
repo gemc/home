@@ -20,8 +20,6 @@ verificare l'associazione del campo a un singolo volume e le opzioni iniziali di
 
 Copia l'esempio nella directory corrente, genera il database della geometria e apri la visualizzazione del campo:
 
-{% include notes/example-copy-note.md example="fields/dipole" %}
-
 ```shell
 gemc-example fields/dipole
 cd dipole
