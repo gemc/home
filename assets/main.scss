@@ -11,14 +11,26 @@
 /* Design tokens                                                              */
 /* ========================================================================== */
 
+/* Inter typography and sizing — Upcoming with the next release */
+@each $face, $weight, $style in (Regular, 400, normal), (Italic, 400, italic),
+    (SemiBold, 600, normal), (SemiBoldItalic, 600, italic) {
+  @font-face {
+    font-family: "Inter";
+    src: url("fonts/Inter-#{$face}.otf") format("opentype");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}
+
 :root {
   /* Typography */
-  --font-sans: Avenir, system-ui, -apple-system, "Segoe UI", Roboto,
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Noto Color Emoji";
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
-  --font-heading: var(--font-mono);
+  --font-heading: var(--font-sans);
   --line: 1.6;
 
   /* Page */
@@ -162,7 +174,7 @@ body {
   width: 90vw;
   margin: 10px;
   font-family: var(--font-sans);
-  font-size: 1.2em;
+  font-size: 1.1em;
   line-height: var(--line);
   font-synthesis: none;
   font-variant-numeric: lining-nums tabular-nums;
@@ -213,7 +225,7 @@ h5,
 h6 {
   color: var(--text);
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -630,7 +642,7 @@ table.csv-preview td {
   border-bottom: 2px solid var(--table-zebra-border);
   font-family: var(--font-heading);
   font-size: 1.7rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: capitalize;
 }
@@ -1332,8 +1344,7 @@ pre:not(.highlight) {
   padding: 32px 24px 24px;
   background: #ffffff;
   color: #24292f;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
-    Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -1362,7 +1373,7 @@ pre:not(.highlight) {
   border-bottom: 1px solid #d0d7de;
   font-family: var(--font-heading);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.25;
 }
@@ -1713,7 +1724,7 @@ li input[type="checkbox"] {
   color: var(--news-text);
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.05;
 }
@@ -1788,7 +1799,7 @@ li input[type="checkbox"] {
   margin: 0 0 0.55rem;
   font-family: var(--font-heading);
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.2;
 }

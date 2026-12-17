@@ -26,70 +26,55 @@ lang: ja
 human_reviewed: false
 ---
 
-### ライセンス
+<!-- Upcoming with the next release -->
 
-[ライセンス条件](/home/license/)を参照してください。
+## GEMC を始める
+
+GEMC を初めて使用する方は、[ブラウザでノートブックを試してみてください](/home/#try-gemc-in-your-browser)。
+何もインストールせずに、設定を変更してシミュレーションを実行できます。
+
+ローカルで作業する場合は、`gemc` でシミュレーションを実行し、`pygemc` でジオメトリの設計や結果の解析を行います。
+ほとんどの例で両方を使用します。バイナリ配布版をダウンロードする場合は、Python パッケージを別途インストールしてください。
+
+| 目的                             | 最初の手順                                                                 |
+|---------------------------------|---------------------------------------------------------------------------|
+| 自分のコンピュータでシミュレーションを実行する | [GEMC をダウンロード](#download-a-precompiled-binary-distribution)              |
+| ジオメトリの設計やデータの解析を行う     | [pygemc をインストール](#install-the-python-api)                                 |
+| ローカルでノートブックを実行する        | [JupyterLab](#run-the-tutorials-in-jupyterlab)                            |
+| コンテナを使用する                   | [Docker](#run-in-a-docker-container) または [Apptainer](#run-using-apptainer) |
+| GEMC 自体を開発する                 | [ソースからビルド](#build-from-source)                                   |
+
+
+両方のコンポーネントを用意したら、[最初のシミュレーションを実行](/home/documentation/quickstart/)してみましょう。
 
 <br/>
-
-### リリースノート
-
-- `gemc` [{{ page.latest_tag }}][gemc-release] {{ page.latest_release_date }}{: .meta }
-- `pygemc` [{{ page.latest_pytag }}][pygemc-release] {{ page.latest_prelease_date }}{: .meta }
-- `clas12-systems` [{{ page.latest_ctag }}][clas12-release] {{ page.latest_crelease_date }}{: .meta }
-- [`dev`]({{ page.release_notes }}/tag/{{ page.development_tag }}) {{ page.development_release_date }}{: .meta }
-
-[gemc-release]: {{ page.release_notes }}/tag/{{ page.latest_tag }}
-[pygemc-release]: {{ page.prelease_notes }}/tag/{{ page.latest_pytag }}
-[clas12-release]: {{ page.crelease_notes }}/tag/{{ page.latest_ctag }}
-
-<br/>
-
-[ストリーミング読み出し](/home/documentation/sro/plugins/)には、GEMC 0.5 の SRO インターフェイスと、同一の GEMC
-インストールに対して再ビルドした実験用プラグインが必要です。FT-Cal の JLAB エンコーダは
-`clas12-systems` に属します。`pygemc` のみをインストールしてもネイティブの SRO 実装は提供されません。
-
-[頂点と角度に関する例](/home/examples/basic/generator_manipulations)
-には、11 個のステアリングカードと準備済みの Analyzer プロットが含まれています。GEMC 0.5 以降を使用してください。GUI
-プロットには Qt Charts が必要です。これらの例のバッチシミュレーションと CSV チェックは Qt Charts がなくても動作します。
-
-次のリリースで導入予定: Qt Linguist ツールがビルド時に GUI 言語カタログをコンパイルし、Qt の翻訳データが標準ダイアログを
-ローカライズします。以下のパッケージインストールコマンドには両方が含まれます。Homebrew の Qt はこれらのツールとカタログを提供します。GUI
-の言語は自動検出されますが、必要に応じて `-language=<code>` で上書きできます。
 
 ## 目次
 
-- [Python API のインストール](#install-the-python-api)
-- [コンパイル済みバイナリ配布物のダウンロード](#download-a-precompiled-binary-distribution)
-- [インストール済みの例のコピー](#copy-an-installed-example)
-- [ソースからのビルド](#build-from-source)
-- [Docker コンテナでの実行](#run-in-a-docker-container)
-- [Apptainer を使用した実行](#run-using-apptainer)
-
+- [Python API をインストール](#install-the-python-api)
+- [コンパイル済みのバイナリ配布版をダウンロード](#download-a-precompiled-binary-distribution)
+- [ソースからビルド](#build-from-source)
+- [JupyterLab でチュートリアルを実行](#run-the-tutorials-in-jupyterlab)
+- [Docker コンテナで実行](#run-in-a-docker-container)
+- [Apptainer を使って実行](#run-using-apptainer)
+- [リリースノート](#release-notes)と[ライセンス](#license)
 - *付録*:
-  - [バイナリインストールに必要なソフトウェア](#software-prerequisites-for-binary-installation)
-  - [GEMC のビルドに必要なソフトウェアと Geant4
-    のインストール](#software-prerequisites-and-geant4-installation-for-the-gemc-build)
-  - [サポート対象およびテスト済みのプラットフォーム](#supported-and-tested-platforms)
+  - [バイナリ版のインストールに必要なソフトウェア](#software-prerequisites-for-binary-installation)
+  - [GEMC のビルドに必要なソフトウェアと Geant4 の
+    インストール](#software-prerequisites-and-geant4-installation-for-the-gemc-build)
+  - [サポート対象でテスト済みのプラットフォーム](#supported-and-tested-platforms)
 
 <br/><br/>
 
-## Python API のインストール
+## Python API をインストール
 
 <br/>
 
 `pygemc` は [PyPI](https://pypi.org/project/pygemc/) から入手できます。
-直接 `pip` でインストールする場合は、仮想環境内で Python 3.10〜3.14 を使用してください。macOS では
-`brew install python@3.14` を使用し、環境を作成する際にはバージョン指定のない `python3` ではなく `python3.14` を選択してください。
+`pip` で直接インストールする場合は、仮想環境で Python 3.10〜3.14 を使用してください。macOS では、
+`brew install python@3.14` で Python をインストールし、仮想環境の作成時にはバージョン指定のない `python3` の代わりに `python3.14` を使用してください。
 
-次のリリースで導入予定: pygemc は Python 3.10〜3.15（`>=3.10,<3.16`）をサポートします。pygemc の Meson サブプロジェクトが、
-GEMC と CLAS12 検出器システムの両方の Python 環境を管理し、インストール済みのサポート対象インタープリタを選択して、
-`meson install` 時にコア依存パッケージをインストールします。メッシュ修復と安定したブール演算プレビューには、
-オプションの `mesh` extra（`python -m pip install "pygemc[mesh]"`）が必要です。お使いのバージョン／プラットフォーム向けの
-pymeshlab 配布物がない場合は、この extra に対応した Python インタープリタを使用してください。この extra がない場合、
-ブール演算プレビューは警告を出し、信頼性の低い VTK フォールバックを使用します。
-
-環境を作成して有効化します:
+仮想環境を作成して有効化します。
 
 ```shell
 python3 -m venv ~/venv/pygemc
@@ -97,32 +82,41 @@ source ~/venv/pygemc/bin/activate
 python -m pip install pygemc
 ```
 
-PyVista の VTK エクスポートで使用されるオプションの Jupyter モジュールは、次のコマンドでインストールできます:
+### PyVista をインストール
+
+Python パッケージには、ジオメトリを確認するための `pyvista` が含まれています。Jupyter で VTK 形式にエクスポートするには、
+同じ環境にオプションのノートブック用ツールを追加してください。
 
 ```shell
 python -m pip install "pygemc[jupyter]"
 ```
 
-ROOT ファイル解析用のオプションの依存パッケージは、次のコマンドでインストールできます:
+ROOT ファイルの解析に必要なオプションの依存パッケージは、次のコマンドでインストールできます。
 
 ```shell
 python -m pip install "pygemc[root]"
 ```
 
-[PyPI](https://pypi.org/project/pygemc/) からのインストールには `gemc` 実行ファイルは含まれませんが、ジオメトリの作成・可視化や
-結果の解析には使用できます。
+### Python のバージョンとメッシュツール
+
+次のリリースでは、pygemc が Python 3.10〜3.15（`>=3.10,<3.16`）をサポートする予定です。pygemc の Meson サブプロジェクトが
+GEMC 用と CLAS12 検出器システム用の両方の Python 環境を管理し、インストール済みのインタプリタから対応バージョンを選択して、
+`meson install` の実行時に主要な依存パッケージをインストールします。メッシュの修復と信頼性の高いブール演算のプレビューには、
+オプションの追加パッケージ群 `mesh`（`python -m pip install "pygemc[mesh]"`）が必要です。お使いの Python バージョンや
+プラットフォーム向けに pymeshlab が配布されていない場合は、この追加パッケージ群に対応する Python インタプリタを使用してください。
+`mesh` がない場合、ブール演算のプレビュー時に警告が表示され、信頼性の劣る VTK による代替処理が使用されます。
 
 <br/>
 
-## コンパイル済みバイナリ配布物のダウンロード
+## コンパイル済みのバイナリ配布版をダウンロード
 
-バイナリ tarball には `gemc` 実行ファイルと例が含まれます（ただし `pygemc` は含まれません）。Linux ビルドは
-`amd64` および `arm64` 向けに提供されます。macOS ビルドは Apple Silicon（`arm64`）ネイティブです。
+バイナリ版の tar アーカイブには、`gemc` 実行ファイルとサンプルが含まれています（`pygemc` は含まれません）。Linux 向けには
+`amd64` 版と `arm64` 版が提供され、macOS 版は Apple Silicon（`arm64`）にネイティブ対応しています。
 
-tarball を展開する前に、必ず[バイナリインストールに必要なソフトウェア](#software-prerequisites-for-binary-installation)
+tar アーカイブを展開する前に、必ず[バイナリ版のインストールに必要なソフトウェア](#software-prerequisites-for-binary-installation)
 を確認してください。
 
-まずインストール先ディレクトリを選択します:
+まず、インストール先のディレクトリを選択します。
 
 ```shell
 gemc_home=/path/to/gemc
@@ -130,8 +124,8 @@ mkdir -p "$gemc_home"
 cd "$gemc_home"
 ```
 
-次に、お使いの Linux ディストリビューションと CPU アーキテクチャに一致するタブのコマンドを使用します。
-これにより GEMC と Geant4 data ファイルがインストールされます。
+次に、お使いの Linux ディストリビューションと CPU アーキテクチャに対応するタブのコマンドを実行します。
+これにより、GEMC と Geant4 data ファイルがインストールされます。
 
 {% capture tab1 %}
 
@@ -256,8 +250,8 @@ tar -xzf "$archive" -C "$gemc_home" --strip-components=1
 
 {% capture tab12 %}
 
-macOS のアセットにはビルドホストの macOS と Clang のバージョンが付くため、正確な名前は時期によって変わります。
-`{{ page.binary_tag }}` リリースから該当する名前を取得し、ダウンロードして展開します:
+macOS 版の配布ファイル名にはビルドホストの macOS と Clang のバージョンが含まれるため、ファイル名は随時変わります。
+`{{ page.binary_tag }}` リリースから該当するファイル名を取得し、ダウンロードして展開します。
 
 ```shell
 archive=$(curl -sL https://api.github.com/repos/gemc/src/releases/tags/{{ page.binary_tag }} \
@@ -312,14 +306,14 @@ tab12_content=tab12
 %}
 
 <br/>
-インストール後、GEMC 環境ファイルを source で読み込みます。すべてのシェルで利用できるようにするには、この行を
-`.bashrc` または `.zshrc` に追加してください:
+インストール後、source コマンドで GEMC の環境設定ファイルを読み込んでください。すべてのシェルで利用できるようにするには、
+次の行を `.bashrc` または `.zshrc` に追加します。
 
 ```shell
 source /path/to/gemc/gemc.env
 ```
 
-いくつかのチェックを実行してインストールを検証します:
+次のコマンドを実行して、インストールが正常に完了したことを確認します。
 
 ```shell
 gemc -v
@@ -330,35 +324,23 @@ test_gdata_event_verbose
 
 <br/>
 
-## インストール済みの例のコピー
 
-`gemc-example` ヘルパーは、ソースからインストールした GEMC とバイナリ配布物に同梱されています。Python 3 が必要です。
-ジオメトリスクリプトの実行には、現在有効な Python 環境に `pygemc` がインストールされていることも必要です。
 
-```shell
-gemc-example basic/b1
-cd b1
-./b1.py
-gemc b1.yaml -n=10
-```
+## ソースからビルド
 
-<br/>
-
-## ソースからのビルド
-
-GEMC をビルドするには Geant4 が必要です。要件の完全な一覧については、付録の
-[GEMC のビルドに必要なソフトウェアと Geant4
-のインストール](#software-prerequisites-and-geant4-installation-for-the-gemc-build)
-を確認してください。
+GEMC をビルドするには Geant4 が必要です。要件の一覧については、付録の
+[GEMC のビルドに必要なソフトウェアと Geant4 の
+インストール](#software-prerequisites-and-geant4-installation-for-the-gemc-build)
+を参照してください。
 
 <br/>
 
 ### 1. ソースの取得
 
-コードをダウンロードします:
+ソースコードをダウンロードします。
 
 {% capture tab1 %}
-最新リリースをダウンロードします:
+最新のリリースをダウンロードします。
 
 ```shell
 git clone -c advice.detachedHead=false --branch {{ page.latest_tag }} {{ page.repo_link }}
@@ -368,7 +350,7 @@ cd src
 {% endcapture %}
 
 {% capture tab2 %}
-ナイトリー開発版をビルドするには、リポジトリをクローンします:
+ナイトリー開発版をビルドするには、リポジトリをクローンします。
 
 ```shell
 git clone --depth=1 {{ page.repo_link }}
@@ -397,48 +379,48 @@ tab2_content=tab2
 
 ### 2. ビルドの設定と GEMC のインストール
 
-GEMC のコンパイルとインストールには [Meson](https://mesonbuild.com) ビルドシステムを使用します。
+GEMC のコンパイルとインストールには、[Meson](https://mesonbuild.com) ビルドシステムを使用します。
 
-**セットアップ**フェーズでは、必要な依存関係を確認し、外部ライブラリを取得します。
+**setup** フェーズでは、必要な依存関係を確認し、外部ライブラリを取得します。
 ここでは `build` ディレクトリを使用します。
 
 ```shell
 meson setup build --prefix=/path/to/install/gemc
 ```
 
-**インストール**フェーズでは GEMC をビルドしてインストールします。ここではビルド時の出力を抑えるために `-q` を使用します。
+**install** フェーズでは、GEMC をビルドしてインストールします。ここでは、ビルド時の出力を抑えるために `-q` を使用します。
 
 ```shell
 meson install -C build -q
 ```
 
-インストール後、必要に応じて `meson test -C build` を実行し、設定済みの GEMC ビルドをテストできます。
+インストール後、必要に応じて `meson test -C build` を実行し、指定した設定でビルドした GEMC をテストできます。
 
 <br/>
 
 ### ビルドオプション
 
-- セットアップオプション `-Droot=enabled` を指定すると ROOT サポートが追加されます（システムに ROOT がインストールされている必要があります）。
-- セットアップオプション `-Di_test=true` を指定すると、テストで GUI インターフェイスが有効になります。
-- ビルド／テスト時に `-v` を使用すると詳細な出力が得られます。
-- ビルドディレクトリを削除してやり直すには、`rm -rf build` を実行してからセットアップを再実行してください。
+- setup オプション `-Droot=enabled` を指定すると、ROOT サポートが追加されます（システムに ROOT がインストールされている必要があります）。
+- setup オプション `-Di_test=true` を指定すると、テストで GUI が有効になります。
+- ビルド時やテスト時に `-v` を使用すると、詳細な情報が出力されます。
+- ビルドディレクトリを削除して最初からやり直すには、`rm -rf build` を実行してから setup を再実行します。
 - コンパイル時のスレッド数を設定するには `-jN` を使用します。
 
 <br/>
 
-### インストール後の設定
+### インストール後の作業
 
-次の行をシェル設定ファイル（例: `~/.bashrc` または `~/.zshrc`）に追加してください:
+次の行をシェルの設定ファイル（例：`~/.bashrc` または `~/.zshrc`）に追加してください。
 
 ```shell
 export PATH=/path/to/install/gemc/bin:/path/to/install/gemc/python_env/bin:$PATH
 ```
 
-2 番目の PATH エントリは同梱の Python 仮想環境を追加するもので、これにより `python3` が仮想環境の
-インタープリタを指すようになり、スクリプト内で `import pygemc`
-が利用できるようになります。
+PATH の 2 つ目のエントリで、同梱の Python 仮想環境を検索パスに追加します。これにより、`python3` で
+仮想環境のインタプリタが起動し、スクリプト内で `import pygemc`
+を使用できるようになります。
 
-インストールされたシミュレータと Python ツールを次のコマンドで確認します:
+次のコマンドで、インストールしたシミュレータと Python ツールの動作を確認します。
 
 ```shell
 gemc -v
@@ -449,16 +431,16 @@ gemc-analyzer --help
 
 <br/>
 
-### CLAS12 検出器システムのソースからのビルド
+### CLAS12 検出器システムをソースからビルド
 
 CLAS12 検出器システム
-（[`clas12-systems`](https://github.com/gemc/clas12-systems)）0.3 は、同じ Meson の手順でビルドでき、事前に
-GEMC をインストールする必要がなくなりました。Geant4 のみが用意された環境、例えば
-[`g4install`](https://github.com/gemc/g4install) の Docker イメージでは、ビルド時に `gemc`
-サブプロジェクトから GEMC が自動的にコンパイルされ、同じインストール先プレフィックスにインストールされるため、検出器のジオメトリと
-プラグインをゼロからインストールできます。事前に用意する必要があるのは Geant4 だけです（Geant4 自体はビルドされません）。
-GEMC は、明示的な `-Duse-gemc-location=<dir>`、`PATH`/pkg-config で見つかるインストール済みの GEMC、
-ソースからビルドするサブプロジェクトの順に優先して選択されます。
+（[`clas12-systems`](https://github.com/gemc/clas12-systems)）0.3 は、同じ Meson の手順でビルドでき、
+GEMC を事前にインストールする必要がなくなりました。Geant4 のみをインストールした環境（例えば
+[`g4install`](https://github.com/gemc/g4install) の Docker イメージ）では、ビルド時に
+`gemc` サブプロジェクトから GEMC が自動的にコンパイルされ、同じインストールプレフィックスにインストールされるため、
+検出器のジオメトリとプラグインを一からインストールできます。事前に必要なのは Geant4 のみです（Geant4 はビルドされません）。GEMC の検索では、
+まず `-Duse-gemc-location=<dir>` で明示的に指定した場所、次に `PATH` または pkg-config で見つかるインストール済みの GEMC、
+最後にソースからビルドするサブプロジェクトの順に優先されます。
 
 ```shell
 git clone --depth=1 --branch {{ page.latest_ctag }} https://github.com/gemc/clas12-systems
@@ -468,39 +450,57 @@ meson compile -C build
 meson install -C build
 ```
 
-次のリリースで導入予定: インストール済みの GEMC に対してビルドする場合、CLAS12 のビルド時に `python_env` 配下の
-`pygemc` とそのコマンドラインツールもインストールまたは更新され、GEMC を単独でインストールした場合と同じ
-ディレクトリ構成になります。
+次のリリースでは、インストール済みの GEMC を使って CLAS12 をビルドする場合にも、`pygemc` とそのコマンドラインツールが
+`python_env` 配下にインストールまたは更新される予定です。これにより、GEMC を単独でインストールした場合と
+同じディレクトリ構成になります。
 
 
 <br/><br/>
 
-## Docker コンテナでの実行
+## JupyterLab でチュートリアルを実行
+
+<!-- Upcoming with the next release -->
+
+[GEMC チュートリアル](/home/#try-gemc-in-your-browser)をローカルまたはクラスタ上で実行するには、Docker または
+Apptainer を選択します。どちらも同じビルド済みイメージを使用します。
+
+```shell
+# Docker
+docker run --rm -p 8888:8888 ghcr.io/gemc/binder-tutorials:latest
+
+# Apptainer
+apptainer pull gemc-binder-tutorials.sif docker://ghcr.io/gemc/binder-tutorials:latest
+apptainer exec gemc-binder-tutorials.sif jupyter lab --ip=0.0.0.0 --no-browser
+```
+
+<br/>
+
+## Docker コンテナで実行
 
 Docker を使って GEMC を実行できます。利用可能なイメージは以下のとおりです。
-`arm64` と `amd64` の両方がサポートされています（`amd64` のみの Arch Linux イメージを除く [^1]）。
+`arm64` と `amd64` の両方がサポートされています（Arch Linux イメージは `amd64` のみ [^1]）。
 
 {:.zebra}
 
-| OS | GEMC バージョン | レジストリアドレス | arm64 | amd64 |
+| OS | GEMC バージョン | レジストリのアドレス | arm64 | amd64 |
 |----|--------------|------------------|-------|-------|
 {% for img in site.data.docker.images -%}
 | {{ img.id }} {{ img.osversion }} | {{ img.gemcv }} | ```{{ img.tag }}``` | {{ img.arm64 }} | {{ img.amd64 }} |
 {% endfor %}
 
-上記のアドレスは [Docker Hub](https://hub.docker.com/r/gemc/gemc) のイメージを指しており、
-[Docker-Sponsored Open Source](https://www.docker.com/community/open-source/application/) プログラムを通じて
-公開されているため、匿名で無制限にプルできます。これらは正式な
-[GitHub Container Registry](https://github.com/gemc/src/pkgs/container/src) のビルドをミラーしたものです。2 つのレジストリは
-同一の内容とタグを持ちます。代わりに GHCR からプルするには、`docker.io/gemc/gemc:` プレフィックスを
-`ghcr.io/gemc/src:` に置き換え、同じタグを使用します。例: `ghcr.io/gemc/src:dev-ubuntu-24.04`。
+上記のアドレスは、[Docker Hub](https://hub.docker.com/r/gemc/gemc) で公開されているイメージのものです。
+[Docker-Sponsored Open Source](https://www.docker.com/community/open-source/application/) プログラムを通じて公開されているため、
+匿名で回数制限なくプルできます。これらのイメージは、配布元である
+[GitHub Container Registry](https://github.com/gemc/src/pkgs/container/src) のビルドをミラーしたものです。両レジストリの
+内容とタグは同一です。GHCR からプルするには、タグはそのままにして、プレフィックス `docker.io/gemc/gemc:` を
+`ghcr.io/gemc/src:` に置き換えます。例えば、`ghcr.io/gemc/src:dev-ubuntu-24.04` となります。
 
-作業内容を保存・保管するために、ローカルディレクトリをバインドすることを推奨します。
-以下のコマンド例では、コンテナのパス `{{ page.docker_remote_mount }}` を
-`{{ page.docker_local_mount }}` にバインドし、イメージ `{{ site.data.docker.images[0].tag }}` を使用します。
+作業内容を保存しておくために、ローカルディレクトリをバインドマウントすることをお勧めします。
+以下のコマンド例では、コンテナ内のパス `{{ page.docker_remote_mount }}` に
+`{{ page.docker_local_mount }}` をバインドマウントし、イメージ `{{ site.data.docker.images[0].tag }}` を使用します。
 
-[^1]: Apple Silicon Mac で使用する場合、`docker run` コマンドにオプション `--platform linux/amd64` を追加すると、
-`archlinux amd64` イメージを使用できます。
+[^1]: Apple Silicon 搭載の Mac で `archlinux amd64` イメージを使用する場合は、`docker run` コマンドに
+`--platform linux/amd64` オプションを追加してください。
 
 <br/>
 
@@ -512,9 +512,9 @@ docker run -it --rm -v {{ page.docker_local_mount }}:{{ page.docker_remote_mount
 
 <br/>
 
-### ブラウザのグラフィカルインターフェイス
+### ブラウザでのグラフィカルインターフェースの使用
 
-対話セッションで使用するため、次の変数を設定します。パスワードは任意のものを指定してください:
+対話型セッションで使用する以下の変数を設定します。パスワードは任意のものに変更してください。
 
 ```shell
 VPORTS=(-p 6080:6080 -p 5900:5900)
@@ -528,23 +528,23 @@ docker run -it --rm -v {{ page.docker_local_mount }}:{{ page.docker_remote_mount
 ```
 
 次に、ブラウザで [`http://localhost:6080/vnc.html`](http://localhost:6080/vnc.html) にアクセスすると、
-グラフィカルインターフェイスを利用できます。
+グラフィカルインターフェースを利用できます。
 
 <br/>
 
 
 
-## Apptainer を使用した実行
+## Apptainer を使って実行
 
-Linux ホストでは `apptainer`（旧称 `singularity`）を使って Docker コンテナを実行できます。
-上記の Docker イメージを使用できます。Docker と同様に動作しますが、エントリポイントを明示的に
-source で読み込む必要があります。
+Linux ホストでは、`apptainer`（旧称 `singularity`）を使って Docker コンテナを実行できます。
+上記の Docker イメージも使用できます。Docker と同様に動作しますが、エントリポイントのスクリプトを
+source コマンドで明示的に読み込む必要があります。
 
 ```
 apptainer exec --cleanenv --bind {{ page.docker_local_mount }}:{{ page.docker_remote_mount}} docker://{{ site.data.docker.images[0].tag }} bash
 ```
 
-次に:
+次に、以下のコマンドを実行します。
 
 ```
 source /usr/local/bin/docker-entrypoint.sh
@@ -554,7 +554,7 @@ gemc -v
 <br/>
 
 > [!WARNING]
-> リモートホスト経由で接続した場合、Apptainer ではグラフィカルインターフェイス、特に OpenGL ウィンドウが
+> リモートホスト経由で接続する場合、Apptainer ではグラフィカルインターフェース、特に OpenGL ウィンドウが
 > 正しく動作しないことがあります。
 
 
@@ -563,15 +563,15 @@ gemc -v
 <blockquote class="doc-important" markdown="1">
 **注記**
 
-Apptainer はイメージを保存するためにデフォルトのキャッシュディレクトリを使用します。これがいっぱいになった場合は、キャッシュおよび
-一時ディレクトリを十分なディスク容量のある場所に設定してください。
-例えば、`sim_cache` を十分な容量のある場所に設定します:
+Apptainer はデフォルトのキャッシュディレクトリにイメージを保存します。このディレクトリの空き容量がなくなった場合は、
+キャッシュディレクトリと一時ディレクトリを、ディスクの空き容量が十分にある場所に設定してください。
+例えば、まず `sim_cache` に十分な空き容量のある場所を指定します。
 
 ```shell
 	export sif_cache=/path/to/$USER/cache
 ```
 
-次にこれらの変数を設定します:
+次に、以下の変数を設定します。
 
 ```shell
 	export APPTAINER_CACHEDIR=$sif_cache/apptainer-cache
@@ -583,18 +583,56 @@ Apptainer はイメージを保存するためにデフォルトのキャッシ�
 </blockquote>
 
 
+<br/><br/>
+
+### リリースノート
+
+- `gemc` [{{ page.latest_tag }}][gemc-release] {{ page.latest_release_date }}{: .meta }
+- `pygemc` [{{ page.latest_pytag }}][pygemc-release] {{ page.latest_prelease_date }}{: .meta }
+- `clas12-systems` [{{ page.latest_ctag }}][clas12-release] {{ page.latest_crelease_date }}{: .meta }
+- [`dev`]({{ page.release_notes }}/tag/{{ page.development_tag }}) {{ page.development_release_date }}{: .meta }
+
+
 <br/><br/><br/>
 
 # 付録
 
+### ライセンス
+
+[ライセンス条件](/home/license/)を参照してください。
+
 <br/>
 
-## バイナリインストールに必要なソフトウェア
+
+[gemc-release]: {{ page.release_notes }}/tag/{{ page.latest_tag }}
+[pygemc-release]: {{ page.prelease_notes }}/tag/{{ page.latest_pytag }}
+[clas12-release]: {{ page.crelease_notes }}/tag/{{ page.latest_ctag }}
 
 <br/>
 
-バイナリ tarball からのインストールには、`gemc` 実行ファイルが必要とするランタイムパッケージと、アーカイブのダウンロードおよび展開に
-使用するツールのみが必要です。ROOT は意図的にこの一覧から除外されています。
+### 特定の機能を使用するための要件
+
+[ストリーミング読み出し](/home/documentation/sro/plugins/)には、GEMC 0.5 の SRO インターフェースと、同じインストール先の GEMC を使って
+再ビルドした実験用プラグインが必要です。FT-Cal の JLAB エンコーダは
+`clas12-systems` に含まれています。`pygemc` をインストールするだけでは、ネイティブの SRO 実装は利用できません。
+
+[頂点と角度の設定例](/home/examples/basic/generator_manipulations)には、
+11 枚のステアリングカードと、あらかじめ用意された Analyzer のプロットが含まれています。GEMC 0.5 以降を使用してください。GUI でのプロットには
+Qt Charts が必要です。これらの例のバッチシミュレーションと CSV の検証は、Qt Charts がなくても実行できます。
+
+次のリリースでは、ビルド時に Qt Linguist ツールで GUI の翻訳カタログをコンパイルし、Qt の
+翻訳データを使って標準ダイアログをローカライズする予定です。以下のパッケージインストールコマンドには両方が含まれています。Homebrew 版の Qt にも
+これらのツールとカタログが含まれています。GUI の表示言語は自動検出されますが、`-language=<code>` オプションで変更できます。
+
+
+<br/>
+
+## バイナリ版のインストールに必要なソフトウェア
+
+<br/>
+
+バイナリ版の tar アーカイブからのインストールに必要なのは、`gemc` の実行に必要なランタイムパッケージと、アーカイブの
+ダウンロードおよび展開に使用するツールのみです。ROOT は意図的にこの一覧から除外しています。
 
 <br/>
 
@@ -665,8 +703,8 @@ libx11 libxext libxmu libxt mesa qt6-base qt6-svg qt6-charts qt6-translations tb
 
 {% capture btab7 %}
 
-このバイナリは Homebrew の Qt、SQLite、expat、zlib、TBB にリンクされています。可視化に使用される X11/OpenGL
-ランタイムは XQuartz が提供します。
+バイナリは Homebrew の Qt、SQLite、expat、zlib、TBB にリンクされています。可視化に使用する
+X11/OpenGL ランタイムは XQuartz が提供します。
 
 ```shell
 brew install qt sqlite expat zlib tbb
@@ -706,26 +744,26 @@ tab7_content=btab7
 
 <br/>
 
-- ビルドツールとコンパイラ:
+- ビルドツールとコンパイラ
 
-    - GEMC 0.5 以降では C++20 をサポートする C++ コンパイラと標準ライブラリ — GCC 11+、Clang 13+、または
-      Apple Clang 14+。サポート対象のすべてのプラットフォームには、すでに要件を満たすコンパイラが同梱されています
+    - GEMC 0.5 以降では、C++20 に対応する C++ コンパイラと標準ライブラリが必要です。GCC 11 以降、Clang 13 以降、または
+      Apple Clang 14 以降を使用してください。サポート対象のすべてのプラットフォームで、要件を満たすコンパイラが標準で提供されています
     - [CMake](https://cmake.org) 3.16 以降
     - [Meson](https://mesonbuild.com) 1.10.1 以降
 
 <br/>
 
-- システムパッケージ（通常はシステムのパッケージマネージャでインストールします）:
+- システムパッケージ（通常はシステムのパッケージマネージャでインストールします）
 
-    - expat: 2.0.1 以上
-    - zlib: 1.2.3 以上
-    - [Qt6](https://www.qt.io): 6.4.2 以上（GUI に必須）。SVG はツールバーのアイコンを提供し、Charts は GUI の
-      Analyzer を有効にしますが、どちらのモジュールもオプションです
-    - [ROOT](https://root.cern): 6.36.04 以上（オプション。ROOT 出力には必須）
+    - expat：2.0.1 以上
+    - zlib：1.2.3 以上
+    - [Qt6](https://www.qt.io)：6.4.2 以上（GUI に必須）。SVG はツールバーのアイコンを提供し、Charts は
+      GUI の Analyzer を有効にします。どちらのモジュールもオプションです
+    - [ROOT](https://root.cern)：6.36.04 以上（オプション、ROOT 形式での出力には必須）
 
 <br/>
 
-macOS および一部の主要な Linux ディストリビューションで、基本パッケージと依存パッケージをインストールするための 1 行コマンド:
+macOS および主要な Linux ディストリビューションの一部で、基本パッケージとその依存パッケージを 1 行でインストールするコマンドを以下に示します。
 
 <br/>
 
@@ -827,7 +865,7 @@ pacman-key --init && pacman-key --populate
 pacman -Sy --noconfirm archlinux-keyring
 pacman -Syu --noconfirm --needed git make cmake gcc gdb valgrind expat zlib \
 mariadb mariadb-libs sqlite python python-pip ninja mesa glu \
-libx11 libxext libxmu libxt libxpm libxft libxrender xorg-server-xvfb xorg-xrandr \
+libx11 libxpm libxft libxt libxmu libxrender xorg-server-xvfb xorg-xrandr \
 bzip2 wget curl nano bash zsh inetutils gedit pv which fakeroot \
 psmisc procps mailcap net-tools rsync patch bash-completion ncurses python-numpy \
 xterm tigervnc openbox ttf-dejavu qt6-base qt6-svg qt6-charts qt6-tools qt6-translations root gcc-libs tbb
@@ -870,22 +908,22 @@ tab7_content=tab7
 
 <br/>
 
-- GEMC と同じ C++ 標準（GEMC 0.5 以降では C++20）を使用してソースからコンパイルする外部ライブラリ:
+- GEMC と同じ C++ 規格（GEMC 0.5 以降では C++20）を指定してソースからコンパイルする外部ライブラリ
 
-    - [CLHEP](https://proj-clhep.web.cern.ch/proj-clhep/): 2.4.6.0 以上
-    - [Xerces-C](https://xerces.apache.org/xerces-c/): 3.2 以上
-    - [Geant4](https://geant4.web.cern.ch): 11.3.2 以上
+    - [CLHEP](https://proj-clhep.web.cern.ch/proj-clhep/)：2.4.6.0 以上
+    - [Xerces-C](https://xerces.apache.org/xerces-c/)：3.2 以上
+    - [Geant4](https://geant4.web.cern.ch)：11.3.2 以上
 
 <br/>
 
 > [!IMPORTANT]
-> GEMC は任意のカスタムインストールの `CLHEP`/`Xerces-C`/`Geant4` を使用できますが、
-> **Geant4 のインストールには [g4install](https://github.com/gemc/g4install) リポジトリの使用を推奨します**。
-> 複数の Geant4 バージョンを共存させる仕組みとインストールスクリプトが提供されているためです。
+> GEMC では、独自にインストールした `CLHEP`、`Xerces-C`、`Geant4` を使用できますが、
+> **Geant4 のインストールには [g4install](https://github.com/gemc/g4install) リポジトリの使用をお勧めします**。
+> インストールスクリプトが用意されており、複数のバージョンの Geant4 を共存させることができます。
 
 <br/>
 
-## サポート対象およびテスト済みのプラットフォーム
+## サポート対象でテスト済みのプラットフォーム
 
 - macOS: 26（Apple Silicon、`arm64`）
   {% for img in site.data.docker.images -%}

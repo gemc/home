@@ -26,51 +26,43 @@ lang: zh
 human_reviewed: false
 ---
 
-### 许可证
+<!-- Upcoming with the next release -->
 
-参见[许可条款](/home/license/)。
+## GEMC 入门
+
+如果你刚开始使用 GEMC，可以[在浏览器中试用 Notebook](/home/#try-gemc-in-your-browser)。
+无需安装任何软件，即可修改配置并运行仿真。
+
+在本地使用时，`gemc` 负责运行仿真，`pygemc` 则帮助你设计几何结构并分析结果。
+大多数示例都会用到这两个组件。如果下载的是二进制发行版，请单独安装 Python 包。
+
+| 目的                             | 从哪里开始                                                                  |
+|---------------------------------|---------------------------------------------------------------------------|
+| 在本机上运行仿真                  | [下载 GEMC](#download-a-precompiled-binary-distribution)                   |
+| 设计几何结构或分析数据            | [安装 pygemc](#install-the-python-api)                                     |
+| 在本地运行 Notebook              | [JupyterLab](#run-the-tutorials-in-jupyterlab)                            |
+| 使用容器                         | [Docker](#run-in-a-docker-container) 或 [Apptainer](#run-using-apptainer) |
+| 参与 GEMC 本身的开发              | [从源码构建](#build-from-source)                                           |
+
+
+安装好这两个组件后，即可[运行你的第一次仿真](/home/documentation/quickstart/)。
 
 <br/>
-
-### 发行说明
-
-- `gemc` [{{ page.latest_tag }}][gemc-release] {{ page.latest_release_date }}{: .meta }
-- `pygemc` [{{ page.latest_pytag }}][pygemc-release] {{ page.latest_prelease_date }}{: .meta }
-- `clas12-systems` [{{ page.latest_ctag }}][clas12-release] {{ page.latest_crelease_date }}{: .meta }
-- [`dev`]({{ page.release_notes }}/tag/{{ page.development_tag }}) {{ page.development_release_date }}{: .meta }
-
-[gemc-release]: {{ page.release_notes }}/tag/{{ page.latest_tag }}
-[pygemc-release]: {{ page.prelease_notes }}/tag/{{ page.latest_pytag }}
-[clas12-release]: {{ page.crelease_notes }}/tag/{{ page.latest_ctag }}
-
-<br/>
-
-[流式读出](/home/documentation/sro/plugins/)需要 GEMC 0.5 的 SRO 接口，以及针对同一套 GEMC 安装
-重新编译的实验插件。FT-Cal 的 JLAB 编码器
-属于 `clas12-systems`；仅安装 `pygemc` 并不会提供原生 SRO 实现。
-
-[顶点与角度示例](/home/examples/basic/generator_manipulations)
-包含 11 个运行控制卡和预先准备好的 Analyzer 图表。请使用 GEMC 0.5 或更高版本；GUI 图表需要
-Qt Charts。其批处理模拟和 CSV 检查在没有 Qt Charts 的情况下同样可用。
-
-下一版本即将推出：Qt Linguist 工具会在构建期间编译 GUI 翻译消息目录；Qt
-翻译数据用于本地化标准对话框。下面的软件包安装命令包含这两项。Homebrew Qt 提供
-这些工具和翻译消息目录。GUI 语言会自动检测，也可通过可选的 `-language=<code>` 参数覆盖。
 
 ## 目录
 
 - [安装 Python API](#install-the-python-api)
 - [下载预编译的二进制发行版](#download-a-precompiled-binary-distribution)
-- [复制已安装的示例](#copy-an-installed-example)
 - [从源码构建](#build-from-source)
+- [在 JupyterLab 中运行教程](#run-the-tutorials-in-jupyterlab)
 - [在 Docker 容器中运行](#run-in-a-docker-container)
 - [使用 Apptainer 运行](#run-using-apptainer)
-
+- [发行说明](#release-notes)与[许可证](#license)
 - *附录*：
-  - [二进制安装的软件前置条件](#software-prerequisites-for-binary-installation)
-  - [GEMC 构建的软件前置条件与 Geant4
+  - [安装二进制发行版所需的软件](#software-prerequisites-for-binary-installation)
+  - [构建 GEMC 所需的软件与 Geant4
     安装](#software-prerequisites-and-geant4-installation-for-the-gemc-build)
-  - [支持且经过测试的平台](#supported-and-tested-platforms)
+  - [受支持且经过测试的平台](#supported-and-tested-platforms)
 
 <br/><br/>
 
@@ -79,17 +71,10 @@ Qt Charts。其批处理模拟和 CSV 检查在没有 Qt Charts 的情况下同�
 <br/>
 
 `pygemc` 可从 [PyPI](https://pypi.org/project/pygemc/) 获取。
-直接使用 `pip` 安装时，请在虚拟环境中使用 Python 3.10-3.14。在 macOS 上，请使用
-`brew install python@3.14`，并在创建虚拟环境时选择 `python3.14`，而不是未指定版本的 `python3`。
+直接使用 `pip` 安装时，请在虚拟环境中使用 Python 3.10–3.14。在 macOS 上，请先运行
+`brew install python@3.14`，然后在创建虚拟环境时使用 `python3.14`，而非不带版本号的 `python3`。
 
-下一版本即将推出：pygemc 支持 Python 3.10-3.15（`>=3.10,<3.16`）。其 Meson 子项目会管理
-GEMC 和 CLAS12 系统各自的 Python 环境，选择一个受支持的已安装解释器，
-并在 `meson install` 期间安装核心依赖。网格修复和可靠的布尔运算预览
-需要可选的 `mesh` 附加依赖（`python -m pip install "pygemc[mesh]"`）。当 pymeshlab 没有适用于你的
-Python 版本或平台的发行包时，请为该附加依赖使用兼容的 Python 解释器；若缺少它，
-布尔运算预览会发出警告，并回退到可靠性较低的 VTK 实现。
-
-创建并激活环境：
+创建并激活虚拟环境：
 
 ```shell
 python3 -m venv ~/venv/pygemc
@@ -97,32 +82,40 @@ source ~/venv/pygemc/bin/activate
 python -m pip install pygemc
 ```
 
-PyVista VTK 导出所用的可选 Jupyter 模块可通过以下命令安装：
+### 安装 PyVista
+
+该 Python 包包含用于查看几何结构的 `pyvista`。要在 Jupyter 中导出 VTK 数据，请在同一环境中
+安装可选的 Notebook 工具。
 
 ```shell
 python -m pip install "pygemc[jupyter]"
 ```
 
-可选的 ROOT 文件分析依赖可通过以下命令安装：
+可使用以下命令安装用于分析 ROOT 文件的可选依赖项：
 
 ```shell
 python -m pip install "pygemc[root]"
 ```
 
-从 [PyPI](https://pypi.org/project/pygemc/) 安装的包不包含 `gemc` 可执行文件，但可用于
-创建和可视化几何结构或分析结果。
+### Python 版本与网格工具
+
+在下一版本中，pygemc 将支持 Python 3.10–3.15（`>=3.10,<3.16`）。其 Meson 子项目将同时管理
+GEMC 和 CLAS12 探测器系统各自的 Python 环境，从已安装的解释器中选择受支持的版本，
+并在执行 `meson install` 时安装核心依赖项。网格修复和可靠的布尔运算预览
+需要安装可选的 `mesh` 扩展依赖（`python -m pip install "pygemc[mesh]"`）。如果 pymeshlab 未提供
+适用于你的 Python 版本或平台的发行包，请使用兼容的 Python 解释器安装此扩展依赖。若未安装，
+布尔运算预览功能会发出警告，并改用可靠性较低的 VTK 备用方案。
 
 <br/>
 
 ## 下载预编译的二进制发行版
 
-二进制压缩包包含 `gemc` 可执行文件和示例（但不含 `pygemc`）。Linux 构建版本支持
-`amd64` 和 `arm64`；macOS 构建版本原生支持 Apple Silicon（`arm64`）。
+二进制压缩包包含 `gemc` 可执行文件和示例（不含 `pygemc`）。Linux 版提供
+`amd64` 和 `arm64` 两种架构的构建版本，macOS 版原生支持 Apple Silicon（`arm64`）。
 
-请务必先查看[二进制安装的软件前置条件](#software-prerequisites-for-binary-installation)，
-再解压压缩包。
+解压之前，请务必查看[安装二进制发行版所需的软件](#software-prerequisites-for-binary-installation)。
 
-首先选择一个安装目录：
+首先选择安装目录：
 
 ```shell
 gemc_home=/path/to/gemc
@@ -130,8 +123,8 @@ mkdir -p "$gemc_home"
 cd "$gemc_home"
 ```
 
-然后，使用与你的 Linux 发行版和 CPU 架构相匹配的选项卡中的命令。
-这将安装 GEMC 和 Geant4 data 文件。
+然后，执行与你的 Linux 发行版和 CPU 架构相匹配的选项卡中的命令。
+这些命令将安装 GEMC 和 Geant4 data 文件。
 
 {% capture tab1 %}
 
@@ -256,8 +249,8 @@ tar -xzf "$archive" -C "$gemc_home" --strip-components=1
 
 {% capture tab12 %}
 
-macOS 下载包的名称包含构建主机的 macOS 和 Clang 版本，因此其确切名称会随时间变化。
-请先从 `{{ page.binary_tag }}` 发行版中确定该名称，然后下载并解压：
+macOS 安装包的文件名包含构建主机的 macOS 和 Clang 版本号，因此会随时间变化。
+请先从 `{{ page.binary_tag }}` 发行版中获取确切的文件名，然后下载并解压：
 
 ```shell
 archive=$(curl -sL https://api.github.com/repos/gemc/src/releases/tags/{{ page.binary_tag }} \
@@ -312,14 +305,14 @@ tab12_content=tab12
 %}
 
 <br/>
-安装完成后，使用 source 命令加载 GEMC 环境文件。如果希望在每个 shell 中都可用，请将下面这行添加到
-`.bashrc` 或 `.zshrc`：
+安装完成后，使用 source 命令加载 GEMC 环境文件。如果希望每次启动 shell 时都能使用 GEMC，
+请将以下命令添加到 `.bashrc` 或 `.zshrc` 中：
 
 ```shell
 source /path/to/gemc/gemc.env
 ```
 
-运行几项检查以验证安装：
+运行以下几项检查，验证安装是否成功：
 
 ```shell
 gemc -v
@@ -330,26 +323,14 @@ test_gdata_event_verbose
 
 <br/>
 
-## 复制已安装的示例
 
-`gemc-example` 辅助工具随 GEMC 源码安装和二进制发行版一起提供。它需要 Python 3；
-几何脚本还需要在当前激活的 Python 环境中安装 `pygemc`。
-
-```shell
-gemc-example basic/b1
-cd b1
-./b1.py
-gemc b1.yaml -n=10
-```
-
-<br/>
 
 ## 从源码构建
 
-构建 GEMC 需要 Geant4。完整的依赖清单请查看附录中的
-[GEMC 构建的软件前置条件与 Geant4
+构建 GEMC 需要 Geant4。完整的要求列表请参见附录中的
+[构建 GEMC 所需的软件与 Geant4
 安装](#software-prerequisites-and-geant4-installation-for-the-gemc-build)
-部分。
+一节。
 
 <br/>
 
@@ -368,7 +349,7 @@ cd src
 {% endcapture %}
 
 {% capture tab2 %}
-克隆仓库以构建每日开发版本：
+克隆仓库以构建每夜更新的开发版：
 
 ```shell
 git clone --depth=1 {{ page.repo_link }}
@@ -399,46 +380,46 @@ tab2_content=tab2
 
 GEMC 使用 [Meson](https://mesonbuild.com) 构建系统进行编译和安装。
 
-**配置**阶段会检查所需的依赖并获取外部库。
-此处使用 `build` 目录。
+**setup** 阶段会检查所需的依赖项并获取外部库。
+这里使用 `build` 作为构建目录。
 
 ```shell
 meson setup build --prefix=/path/to/install/gemc
 ```
 
-**安装**阶段会构建并安装 GEMC。此处使用 `-q` 以静默模式构建。
+**install** 阶段会构建并安装 GEMC。这里使用 `-q` 进行静默构建。
 
 ```shell
 meson install -C build -q
 ```
 
-安装完成后，可选择运行 `meson test -C build` 来测试已配置的 GEMC 构建。
+安装完成后，还可以运行 `meson test -C build`，测试按当前配置构建的 GEMC。
 
 <br/>
 
 ### 构建选项
 
-- 配置选项 `-Droot=enabled` 将添加 ROOT 支持（需要系统上已安装 ROOT）。
-- 配置选项 `-Di_test=true` 将在测试中启用 GUI 界面。
-- 在构建/测试时使用 `-v` 可获得详细输出。
-- 若要清空构建目录并重新开始，请使用 `rm -rf build`，然后重新运行配置步骤。
-- 使用 `-jN` 设置编译期间的线程数。
+- setup 选项 `-Droot=enabled` 可启用 ROOT 支持（需要系统已安装 ROOT）。
+- setup 选项 `-Di_test=true` 可在测试中启用图形用户界面。
+- 在构建或测试时使用 `-v` 可获得详细输出。
+- 要删除构建目录并重新开始，请执行 `rm -rf build`，然后重新运行 setup。
+- 使用 `-jN` 设置编译时的线程数。
 
 <br/>
 
-### 安装后
+### 安装后设置
 
-将以下几行添加到 shell 配置文件中（例如 `~/.bashrc` 或 `~/.zshrc`）：
+将以下内容添加到 shell 配置文件中（例如 `~/.bashrc` 或 `~/.zshrc`）：
 
 ```shell
 export PATH=/path/to/install/gemc/bin:/path/to/install/gemc/python_env/bin:$PATH
 ```
 
-第二个 PATH 条目将随附的 Python 虚拟环境加入搜索路径，使 `python3`
-指向该虚拟环境的解释器，从而让脚本中的 `import pygemc`
-能够正常使用。
+PATH 中的第二个条目将随附的 Python 虚拟环境添加到搜索路径中，使 `python3`
+指向该虚拟环境中的解释器，从而可以在脚本中使用
+`import pygemc`。
 
-通过以下命令检查已安装的模拟器和 Python 工具：
+使用以下命令检查已安装的仿真器和 Python 工具：
 
 ```shell
 gemc -v
@@ -452,13 +433,13 @@ gemc-analyzer --help
 ### 从源码构建 CLAS12 探测器系统
 
 CLAS12 探测器系统
-（[`clas12-systems`](https://github.com/gemc/clas12-systems)）0.3 采用相同的 Meson 流程构建，不再
+（[`clas12-systems`](https://github.com/gemc/clas12-systems)）0.3 版采用相同的 Meson 构建流程，不再
 需要预先安装 GEMC。在仅安装了 Geant4 的环境中，例如
-[`g4install`](https://github.com/gemc/g4install) Docker 镜像，构建过程会从
-`gemc` 子项目自动编译 GEMC，并将其安装到同一安装前缀下，因此探测器几何结构和插件可以
-完全从零安装。只有 Geant4 必须预先安装（构建过程不会编译它）；查找 GEMC 时依次优先使用
-显式指定的 `-Duse-gemc-location=<dir>`、通过 `PATH`/pkg-config 找到的已安装 GEMC，最后是
-从源码构建的子项目。
+[`g4install`](https://github.com/gemc/g4install) Docker 镜像中，构建系统会自动从
+`gemc` 子项目编译 GEMC，并将其安装到同一安装前缀下，因此可以从零开始安装
+探测器几何结构和插件。只有 Geant4 必须预先安装，构建过程不会编译 Geant4。构建系统会优先
+使用通过 `-Duse-gemc-location=<dir>` 显式指定的 GEMC，其次通过 `PATH` 或 pkg-config 查找已安装的 GEMC，
+最后才从子项目源码构建 GEMC。
 
 ```shell
 git clone --depth=1 --branch {{ page.latest_ctag }} https://github.com/gemc/clas12-systems
@@ -468,17 +449,34 @@ meson compile -C build
 meson install -C build
 ```
 
-下一版本即将推出：在基于已安装的 GEMC 构建时，CLAS12 构建过程还会在
-`python_env` 下安装或更新 `pygemc` 及其命令行工具，与独立 GEMC 安装的
-目录布局保持一致。
+在下一版本中，使用已安装的 GEMC 构建 CLAS12 时，构建系统还将在 `python_env` 下安装或
+更新 `pygemc` 及其命令行工具，使目录布局与单独安装 GEMC 时一致。
 
 
 <br/><br/>
 
+## 在 JupyterLab 中运行教程
+
+<!-- Upcoming with the next release -->
+
+要在本地或集群上运行 [GEMC 教程](/home/#try-gemc-in-your-browser)，可以选择 Docker 或
+Apptainer。两者使用相同的预构建镜像。
+
+```shell
+# Docker
+docker run --rm -p 8888:8888 ghcr.io/gemc/binder-tutorials:latest
+
+# Apptainer
+apptainer pull gemc-binder-tutorials.sif docker://ghcr.io/gemc/binder-tutorials:latest
+apptainer exec gemc-binder-tutorials.sif jupyter lab --ip=0.0.0.0 --no-browser
+```
+
+<br/>
+
 ## 在 Docker 容器中运行
 
-你可以使用 Docker 运行 GEMC。可用的镜像列于下方。
-`arm64` 和 `amd64` 均受支持（Arch Linux 镜像除外，它仅支持 `amd64` [^1]）。
+你可以使用 Docker 运行 GEMC。下表列出了可用的镜像。
+这些镜像同时支持 `arm64` 和 `amd64`（Arch Linux 镜像仅支持 `amd64` [^1]）。
 
 {:.zebra}
 
@@ -488,19 +486,19 @@ meson install -C build
 | {{ img.id }} {{ img.osversion }} | {{ img.gemcv }} | ```{{ img.tag }}``` | {{ img.arm64 }} | {{ img.amd64 }} |
 {% endfor %}
 
-上述地址指向 [Docker Hub](https://hub.docker.com/r/gemc/gemc) 镜像，这些镜像通过
-[Docker 开源赞助计划](https://www.docker.com/community/open-source/application/)发布，该计划允许
-不限次数的匿名拉取。它们由作为权威来源的
-[GitHub Container Registry](https://github.com/gemc/src/pkgs/container/src) 构建镜像同步而来：两个镜像仓库
-提供完全相同的内容和标签。若要改从 GHCR 拉取，请将 `docker.io/gemc/gemc:` 前缀替换为
-`ghcr.io/gemc/src:`，并保留相同的标签，例如 `ghcr.io/gemc/src:dev-ubuntu-24.04`。
+上表列出的是 [Docker Hub](https://hub.docker.com/r/gemc/gemc) 上的镜像地址。这些镜像通过
+[Docker 开源项目赞助计划](https://www.docker.com/community/open-source/application/)发布，该计划允许
+不限次数地匿名拉取镜像。这些镜像同步自
+[GitHub Container Registry](https://github.com/gemc/src/pkgs/container/src) 上的原始构建版本，
+两个镜像仓库中的内容和标签完全相同。要改为从 GHCR 拉取镜像，请将 `docker.io/gemc/gemc:` 前缀替换为
+`ghcr.io/gemc/src:` 并保留原标签，例如 `ghcr.io/gemc/src:dev-ubuntu-24.04`。
 
-建议绑定一个本地目录来保存和存储工作成果。
-作为示例，下面的命令将容器路径 `{{ page.docker_remote_mount }}` 绑定到
-`{{ page.docker_local_mount }}`，并使用镜像 `{{ site.data.docker.images[0].tag }}`。
+建议通过绑定挂载将工作成果保存在本地目录中。
+以下命令以 `{{ site.data.docker.images[0].tag }}` 镜像为例，将容器路径 `{{ page.docker_remote_mount }}`
+绑定到本地目录 `{{ page.docker_local_mount }}`。
 
-[^1]: 对于 Apple Silicon Mac，如果要使用
-`archlinux amd64` 镜像，请在 `docker run` 命令中添加 `--platform linux/amd64` 选项。
+[^1]: 在配备 Apple Silicon 的 Mac 上，如果要使用 `archlinux amd64` 镜像，请在 `docker run` 命令中添加
+`--platform linux/amd64` 选项。
 
 <br/>
 
@@ -514,7 +512,7 @@ docker run -it --rm -v {{ page.docker_local_mount }}:{{ page.docker_remote_mount
 
 ### 浏览器图形界面
 
-为交互式会话设置以下便捷变量。请自行选择密码：
+为方便启动交互式会话，请设置以下变量，并自行设置密码：
 
 ```shell
 VPORTS=(-p 6080:6080 -p 5900:5900)
@@ -527,7 +525,7 @@ GEO_FLAGS=(-e GEOMETRY=1920x1200)
 docker run -it --rm -v {{ page.docker_local_mount }}:{{ page.docker_remote_mount}} $VPORTS $VNC_BIND $VNC_PASS $GEO_FLAGS {{ site.data.docker.images[0].tag }}
 ```
 
-然后在浏览器中访问 [`http://localhost:6080/vnc.html`](http://localhost:6080/vnc.html) 以进入
+然后在浏览器中打开 [`http://localhost:6080/vnc.html`](http://localhost:6080/vnc.html)，即可访问
 图形界面。
 
 <br/>
@@ -536,15 +534,15 @@ docker run -it --rm -v {{ page.docker_local_mount }}:{{ page.docker_remote_mount
 
 ## 使用 Apptainer 运行
 
-Linux 主机可以使用 `apptainer`（原名 `singularity`）运行 Docker 容器。
-它可以使用上面的 Docker 镜像。其运行方式与 Docker 类似，但需要显式使用 source 命令
+在 Linux 主机上，可以使用 `apptainer`（原名 `singularity`）运行 Docker 容器。
+上面列出的 Docker 镜像也可用于 Apptainer。其运行方式与 Docker 类似，但需要显式使用 source 命令
 加载入口脚本。
 
 ```
 apptainer exec --cleanenv --bind {{ page.docker_local_mount }}:{{ page.docker_remote_mount}} docker://{{ site.data.docker.images[0].tag }} bash
 ```
 
-然后：
+然后执行：
 
 ```
 source /usr/local/bin/docker-entrypoint.sh
@@ -554,8 +552,8 @@ gemc -v
 <br/>
 
 > [!WARNING]
-> 通过远程主机连接时，图形界面，尤其是 OpenGL 窗口，在 Apptainer 中可能
-> 无法正常工作。
+> 通过远程主机连接时，Apptainer 中的图形界面（尤其是 OpenGL 窗口）可能无法
+> 正常工作。
 
 
 <br/>
@@ -563,15 +561,15 @@ gemc -v
 <blockquote class="doc-important" markdown="1">
 **注意**
 
-Apptainer 使用默认缓存目录存储镜像。如果该目录所在磁盘已满，请将缓存目录和
-临时目录设置到有足够磁盘空间的位置。
-例如，将 `sim_cache` 设置到有足够空间的位置：
+Apptainer 使用默认缓存目录存储镜像。如果缓存目录已满，请将缓存目录和
+临时目录设置在磁盘空间充足的位置。
+例如，将 `sim_cache` 设置为一个空间充足的目录：
 
 ```shell
 	export sif_cache=/path/to/$USER/cache
 ```
 
-然后设置这些变量：
+然后设置以下变量：
 
 ```shell
 	export APPTAINER_CACHEDIR=$sif_cache/apptainer-cache
@@ -579,22 +577,60 @@ Apptainer 使用默认缓存目录存储镜像。如果该目录所在磁盘已�
 	export TMPDIR=$sif_cache/apptainer-tmp
 ```
 
-并再次运行 apptainer。
+再重新运行 apptainer。
 </blockquote>
+
+
+<br/><br/>
+
+### 发行说明
+
+- `gemc` [{{ page.latest_tag }}][gemc-release] {{ page.latest_release_date }}{: .meta }
+- `pygemc` [{{ page.latest_pytag }}][pygemc-release] {{ page.latest_prelease_date }}{: .meta }
+- `clas12-systems` [{{ page.latest_ctag }}][clas12-release] {{ page.latest_crelease_date }}{: .meta }
+- [`dev`]({{ page.release_notes }}/tag/{{ page.development_tag }}) {{ page.development_release_date }}{: .meta }
 
 
 <br/><br/><br/>
 
 # 附录
 
+### 许可证
+
+参见[许可证条款](/home/license/)。
+
 <br/>
 
-## 二进制安装的软件前置条件
+
+[gemc-release]: {{ page.release_notes }}/tag/{{ page.latest_tag }}
+[pygemc-release]: {{ page.prelease_notes }}/tag/{{ page.latest_pytag }}
+[clas12-release]: {{ page.crelease_notes }}/tag/{{ page.latest_ctag }}
 
 <br/>
 
-二进制压缩包安装只需要 `gemc` 可执行文件所需的运行时软件包，以及用于
-下载和解压归档文件的工具。此列表特意未包含 ROOT。
+### 特定功能的要求
+
+[流式读出](/home/documentation/sro/plugins/)需要 GEMC 0.5 的 SRO 接口，实验插件也必须基于同一套
+GEMC 安装重新构建。FT-Cal 的 JLAB 编码器
+属于 `clas12-systems`，单独安装 `pygemc` 无法获得原生 SRO 实现。
+
+[顶点与角度示例](/home/examples/basic/generator_manipulations)
+包含 11 个仿真控制文件和预先准备好的 Analyzer 图表。请使用 GEMC 0.5 或更高版本。GUI 中的图表需要
+Qt Charts。即使没有 Qt Charts，也可以运行这些示例的批处理仿真和 CSV 检查。
+
+在下一版本中，Qt Linguist 工具将在构建期间编译 GUI 翻译文件，Qt 翻译数据将用于
+标准对话框的本地化。下方的软件包安装命令涵盖这两项。Homebrew 提供的 Qt 也包含
+这些工具和翻译文件。系统会自动检测 GUI 语言，也可以使用 `-language=<code>` 手动指定语言。
+
+
+<br/>
+
+## 安装二进制发行版所需的软件
+
+<br/>
+
+使用二进制压缩包安装时，只需安装 `gemc` 可执行文件所需的运行时软件包，以及用于下载和解压的工具。
+此列表特意省略了 ROOT。
 
 <br/>
 
@@ -665,8 +701,8 @@ libx11 libxext libxmu libxt mesa qt6-base qt6-svg qt6-charts qt6-translations tb
 
 {% capture btab7 %}
 
-该二进制文件链接到 Homebrew Qt、SQLite、expat、zlib 和 TBB；XQuartz 提供可视化所使用的 X11/OpenGL
-运行时。
+二进制文件链接到 Homebrew 提供的 Qt、SQLite、expat、zlib 和 TBB。XQuartz 提供
+可视化功能所需的 X11/OpenGL 运行时环境。
 
 ```shell
 brew install qt sqlite expat zlib tbb
@@ -702,30 +738,30 @@ tab7_content=btab7
 
 <br/>
 
-## GEMC 构建的软件前置条件与 Geant4 安装
+## 构建 GEMC 所需的软件与 Geant4 安装
 
 <br/>
 
 - 构建工具与编译器：
 
-    - GEMC 0.5 或更高版本需要支持 C++20 的 C++ 编译器和标准库，即 GCC 11+、Clang 13+ 或
-      Apple Clang 14+；所有受支持的平台都已自带满足要求的编译器
+    - GEMC 0.5 或更高版本需要支持 C++20 的 C++ 编译器和标准库，可使用 GCC 11+、Clang 13+ 或
+      Apple Clang 14+。所有受支持的平台均自带符合要求的编译器
     - [CMake](https://cmake.org) 3.16 或更高版本
     - [Meson](https://mesonbuild.com) 1.10.1 或更高版本
 
 <br/>
 
-- 系统软件包（通常通过系统包管理器安装）：
+- 系统软件包（通常使用系统软件包管理器安装）：
 
     - expat：2.0.1 或更高版本
     - zlib：1.2.3 或更高版本
-    - [Qt6](https://www.qt.io)：6.4.2 或更高版本（GUI 所需）；SVG 模块提供工具栏图标，Charts 模块
-      启用 GUI Analyzer，但这两个模块都是可选的
-    - [ROOT](https://root.cern)：6.36.04 或更高版本（可选，ROOT 输出所需）
+    - [Qt6](https://www.qt.io)：6.4.2 或更高版本（GUI 所需）。SVG 模块提供工具栏图标，Charts 模块
+      用于启用 GUI 中的 Analyzer，这两个模块均为可选项
+    - [ROOT](https://root.cern)：6.36.04 或更高版本（可选，输出 ROOT 格式时必需）
 
 <br/>
 
-在 macOS 和一些常见 Linux 发行版上安装基本软件包和依赖的单行命令：
+以下单行命令可在 macOS 和一些常用的 Linux 发行版上安装基本软件包及其依赖项：
 
 <br/>
 
@@ -870,7 +906,7 @@ tab7_content=tab7
 
 <br/>
 
-- 外部库，需从源码编译，并使用与 GEMC 相同的 C++ 标准（GEMC 0.5 或更高版本为 C++20）：
+- 外部库，需使用与 GEMC 相同的 C++ 标准从源码编译（GEMC 0.5 或更高版本使用 C++20）：
 
     - [CLHEP](https://proj-clhep.web.cern.ch/proj-clhep/)：2.4.6.0 或更高版本
     - [Xerces-C](https://xerces.apache.org/xerces-c/)：3.2 或更高版本
@@ -879,18 +915,18 @@ tab7_content=tab7
 <br/>
 
 > [!IMPORTANT]
-> GEMC 可以使用任意自定义安装的 `CLHEP`/`Xerces-C`/`Geant4`，不过
-> **我们推荐使用 [g4install](https://github.com/gemc/g4install) 仓库安装 Geant4**，
-> 因为它支持多个 Geant4 版本共存，并提供安装脚本。
+> GEMC 支持以任意自定义方式安装的 `CLHEP`/`Xerces-C`/`Geant4`，不过
+> **我们建议使用 [g4install](https://github.com/gemc/g4install) 仓库安装 Geant4**，
+> 因为该仓库支持多个 Geant4 版本共存，并提供安装脚本。
 
 <br/>
 
-## 支持且经过测试的平台
+## 受支持且经过测试的平台
 
 - macOS：26（Apple Silicon，`arm64`）
   {% for img in site.data.docker.images -%}
   {% if img.gemcv == "dev" %}
-- {{ img.id }}：{{ img.osversion }}
+- {{ img.id }}: {{ img.osversion }}
   {% endif %}>
   {% endfor %}
 

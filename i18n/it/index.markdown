@@ -9,57 +9,62 @@ human_reviewed: false
 
 <br/>
 
-## Rendere più accessibili le simulazioni con Geant4
+## Rendere più accessibili le simulazioni Geant4
 
 
-**GEMC** semplifica l'uso del toolkit [Geant4](https://geant4.web.cern.ch) per lo studio delle
-interazioni delle particelle e delle radiazioni con la materia. Il suo framework
-è progettato per gestire configurazioni sperimentali complesse in modo intuitivo.
+**GEMC** facilita l'uso del toolkit [Geant4](https://geant4.web.cern.ch) per studiare
+le interazioni delle particelle e delle radiazioni con la materia.
+Consente di progettare in modo intuitivo configurazioni dalle più semplici alle più complesse.
+Offre la possibilità di importare modelli CAD, un'interfaccia grafica interattiva avanzata, dosimetri
+integrati, contatori di particelle, digitalizzazione e campi magnetici personalizzabili e output
+in formato ASCII, CSV, JSON e ROOT.
 
 Gli utenti descrivono la geometria in Python, specificano le particelle da generare
 e selezionano le grandezze da registrare per l'analisi.  
-La simulazione vera e propria viene poi eseguita da codice C++ compilato che utilizza il toolkit Geant4.
+La simulazione vera e propria viene quindi eseguita da codice C++ compilato che utilizza il toolkit Geant4.
 
-[Prova un esempio nel tuo browser](#try-gemc-in-your-browser) ·
-[Per iniziare](/home/documentation/quickstart/) · [Esplora gli esempi](/home/examples/)
 
 
 <br/>
 
 ## Come funziona
 
-Le seguenti 10 righe di codice consentono di misurare la dose assorbita in un cubo d'aria di 5 cm di lato.
+GEMC rappresenta gli oggetti e i metodi di Geant4 attraverso grandezze intuitive.
+Ad esempio, bastano le seguenti 10 righe di codice per costruire un cubo di tessuto adiposo di 5 cm di lato
+e misurare la dose di radiazione assorbita al suo interno.
 
 ```python
-detector = GVolume("AirDosimeter")
+detector = GVolume("FatTissue22")
 detector.mother = "root"
-detector.description = "Dosimeter #22"
-detector.make_box(2.5, 2.5, 2.5, "cm")  # Half the length of each side
-detector.material = "G4_AIR"
-detector.color = "FAFAD2"
-detector.set_position(0, 0, 10, "mm")
+detector.description = "Body Fat Dosimeter 22"  # this could the 22nd item of an array of volumes
+detector.make_box(2.5, 2.5, 2.5, "cm")          # if not specified, units is mm
+detector.material = "G4_ADIPOSE_TISSUE_ICRP"    # Use the NIST material database
+detector.color = "FAFAD2"                       # RRGGBB colors. Optional 7th number for opacity
+detector.set_position(0, 0, 10)                 # move it to z=10 mm
 
-detector.digitization = "dosimeter"
-detector.set_identifier("dosimeter", 22)
+detector.digitization = "dosimeter"             # assign built-in dosimeter digitization to this volume
+detector.set_identifier("airdos", 22)           # in the output, the identifier will be 'airdos', this volume #22
 detector.publish(cfg)
 ```
 
 
-Con queste definizioni, GEMC esegue per te le seguenti operazioni:
+A partire da queste definizioni, GEMC esegue automaticamente le seguenti operazioni:
 
 
-| Cosa fa GEMC                      | Come funziona in Geant4                                                                                 |
-|-----------------------------------|--------------------------------------------------------------------------------------------------------|
-| Costruisce e posiziona il cubo    | `DetectorConstruction::Construct()` crea il materiale, il solido, il volume logico e il volume fisico. |
-| Definisce un rivelatore sensibile | `GSensitiveDetector` eredita da `G4VSensitiveDetector`.                                             |
-| Associa il rivelatore al cubo     | `ConstructSDandField()` lo assegna al volume logico.                                              |
-| Registra i depositi di energia    | `ProcessHits()` aggiorna un oggetto `GHit` derivato da `G4VHit`.                                         |
-| Calcola la dose                   | Le azioni `Event` e `Run` combinano i contributi di tutti i thread.                                      |
-| Salva i risultati                 | Il plugin di output selezionato scrive l'ID del rivelatore, l'energia depositata e la dose.          |
+| Algoritmo                            | Come funziona in Geant4                                                                                 |
+|--------------------------------------|--------------------------------------------------------------------------------------------------------|
+| Costruisce e posiziona il cubo       | `DetectorConstruction::Construct()` crea il materiale, il solido, il volume logico e il volume fisico.  |
+| Definisce il dosimetro sensibile     | Viene istanziata la classe `GSensitiveDetector`, che eredita da `G4VSensitiveDetector`.                 |
+| Rende sensibile il cubo              | `ConstructSDandField()` associa il rivelatore sensibile al volume logico.                               |
+| Definisce il contenuto degli hit     | Viene istanziata la classe `GHit`, che eredita da `G4VHit`.                                             |
+| Registra i depositi di energia       | `ProcessHits()` crea e popola gli oggetti `GHit`.                                                      |
+| Calcola la dose                      | Le azioni associate a `Event` e `Run` combinano i contributi di tutti i thread.                         |
+| Salva i risultati                    | Il plugin di output selezionato scrive l'ID del rivelatore, l'energia depositata e la dose.            |
 {: .zebra}
 
 
-[Vedi l'esempio di base B1](/home/examples/basic/b1) ·
+[Prova un esempio nel tuo browser](#try-gemc-in-your-browser) ·
+[Per iniziare](/home/documentation/quickstart/) · [Esplora gli esempi](/home/examples/)
 [Esplora l'output del dosimetro](/home/documentation/sensitivity/dosimeter/)
 
 <br/>
@@ -68,20 +73,18 @@ Con queste definizioni, GEMC esegue per te le seguenti operazioni:
 ## Ambiti di applicazione
 
 - **Radiazioni e medicina.** Esempio: [Misurare la radiazione assorbita da un organo](/home/examples/basic/cad)
-- **Spazio e schermature.**
+- **Spazio e schermatura.**
 - **Rivelatori di particelle.** Esempio: [Un semplice rivelatore di flusso](/home/examples/basic/simple_flux)
 - **Ottica.** Esempio: [Luce Cherenkov](/home/examples/optical/cherenkov)
 - **Campi magnetici.** Esempio: [Un semplice dipolo](/home/examples/fields/dipole)
 - **Didattica.**
 
-Vedi anche [Esempi](/home/examples)
-
 <br/>
 
 ## Prova GEMC nel tuo browser
 
-**Non è richiesta alcuna installazione.** Seleziona un badge per aprire un notebook Jupyter. Esegui la
-simulazione, modifica la geometria o il fascio e osserva come cambiano i risultati.
+**Non è richiesta alcuna installazione.** Seleziona un badge per aprire un notebook Jupyter.
+Esegui la simulazione, modifica la geometria o il fascio e osserva come cambiano i risultati.
 
 {% assign visible_examples = site.data.examples | where: "display", true %}
 
@@ -106,7 +109,7 @@ simulazione, modifica la geometria o il fascio e osserva come cambiano i risulta
 ## Esplora le simulazioni in 3D
 
 Ruota ciascun modello per esaminarlo da diverse angolazioni. Seleziona il titolo per aprire l'esempio.
-I modelli di CLAS12 mostrano i singoli rivelatori di un esperimento di fisica delle particelle in funzione.
+I modelli di CLAS12 mostrano i singoli rivelatori di un esperimento di fisica delle particelle in attività.
 
 {% assign gallery_examples = site.data.examples | where: "gallery", true %}
 
@@ -130,14 +133,16 @@ I modelli di CLAS12 mostrano i singoli rivelatori di un esperimento di fisica de
 
 <br/><br/>
 
-## Scrivi il codice, visualizza la geometria, simulala con Geant4 e analizza i risultati
+## Scrivi il codice, visualizza la geometria, esegui la simulazione con Geant4 e analizza i risultati
 
-Il video seguente mostra il codice dell'esempio [Un semplice rivelatore di flusso](/home/examples/basic/simple_flux).
-Quando si esegue il codice, `pyVista` visualizza subito la geometria. GEMC avvia quindi la simulazione
-della geometria con Geant4. Gli hit vengono raccolti e analizzati.
+Il video seguente mostra il codice usato nell'esempio
+[Un semplice rivelatore di flusso](/home/examples/basic/simple_flux).
+All'esecuzione del codice, `pyVista` visualizza immediatamente la geometria. GEMC esegue quindi la simulazione
+con Geant4 utilizzando questa geometria.
+Gli hit vengono raccolti e analizzati.
 
-Vedi anche la [guida rapida](/home/documentation/quickstart/) per configurare un bersaglio di metano gassoso
-e contare le particelle che attraversano un rivelatore posto a valle del bersaglio.
+Consulta anche la [guida rapida](/home/documentation/quickstart/) per configurare un bersaglio di metano
+gassoso e contare le particelle che attraversano un rivelatore posto a valle del bersaglio.
 
 {% include figure.html
 src="/assets/images/gemc_showcase.gif"
@@ -162,6 +167,7 @@ gvolume.mother = "root"
 gvolume.description = "Flux Scoring Plane"
 gvolume.make_box(flux_dim * 0.5, flux_dim * 0.5, flux_dx * 0.5)
 gvolume.material = "G4_AIR"
+gvolume.color = "FAFAD2"
 gvolume.set_position(0, 0, flux_z)
 
 # Turn the volume into a GEMC flux detector and tag its output column.
@@ -191,20 +197,21 @@ detector response and writes the results (Steps 2–5).
 <br/>
 
 
-GEMC salva i risultati in formato ASCII, CSV, JSON o ROOT. Usa `gemc-analyzer` per creare grafici a partire
-dai dati contenuti nei file CSV o ROOT.
+GEMC salva i risultati in formato ASCII, CSV, JSON o ROOT. Usa `gemc-analyzer` per creare grafici
+a partire dai dati contenuti nei file CSV o ROOT.
 
-Per applicazioni avanzate, puoi estendere GEMC con plugin C++ per la risposta dei rivelatori,
-l'emulazione dell'elettronica, i campi magnetici, le sorgenti di particelle e i formati di output.
+Per applicazioni avanzate, puoi estendere GEMC con plugin C++ per la risposta dei rivelatori, l'emulazione
+dell'elettronica, i campi magnetici, le sorgenti di particelle e i formati di output.
 
 <br/><br/>
 
 ## Varianti della geometria e run
 
-Puoi identificare diverse versioni della stessa geometria di base mediante una stringa (%%variation%%)
-o un numero intero (%%run%%). Puoi usare questi identificatori per eseguire GEMC con diverse configurazioni
-o per registrare l'evoluzione della geometria nel tempo.
-Ad esempio, in CLAS12 usavamo `rga_fall2018`, `rgm_summer2022` e così via per selezionare la configurazione
+È possibile contrassegnare diverse versioni della stessa geometria di base con una stringa (%%variation%%)
+o un numero intero (%%run%%).
+Questi identificatori consentono di eseguire GEMC con diverse configurazioni o di registrare l'evoluzione
+temporale della geometria.
+Ad esempio, in CLAS12 usavamo `rga_fall2018`, `rgm_summer2022` ecc. per selezionare una configurazione
 sperimentale. Il numero di %%run%% serviva a selezionare le costanti di calibrazione appropriate.
 
 {% include figure.html
@@ -252,7 +259,7 @@ caption="The target moves while the rest of the CLAS12 Central Detector stays in
 
 ## Come citare GEMC
 
-Se utilizzi GEMC, ricordati di citare il seguente articolo:
+Se utilizzi GEMC, ricorda di citare il seguente articolo:
 
 > M. Ungaro and the CLAS Collaboration, "The CLAS12 Geant4 simulation," *Nuclear Instruments and
 > Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated
@@ -292,8 +299,8 @@ M. Ungaro and the CLAS Collaboration,
 
 Il [codice sorgente di GEMC](https://github.com/gemc/src) è distribuito ai sensi della
 [licenza Apache, versione 2.0](/home/license/). Consulta [NOTICE](/home/license/#notice) per le attribuzioni
-e i riconoscimenti a terzi. Il software dipende inoltre da componenti di terze parti con licenze proprie,
-tra cui Geant4, CLHEP, Qt, ROOT, SQLite e Assimp.
+e i riconoscimenti a terze parti. Il software dipende inoltre da componenti di terze parti distribuiti
+con licenze separate, tra cui Geant4, CLHEP, Qt, ROOT, SQLite e Assimp.
 
 <br/><br/>
 
@@ -301,18 +308,20 @@ tra cui Geant4, CLHEP, Qt, ROOT, SQLite e Assimp.
 
 ## Una nota personale di Maurizio Ungaro
 
-Durante la progettazione dei rivelatori di CLAS12, ho avuto il privilegio di lavorare con un gruppo
-straordinario di fisici. Ciascuno di loro sapeva progettare strumenti complessi, realizzarne i prototipi,
-costruirli, collaudarli e installarli. Ricordo le riunioni in cui si abbozzavano le idee su carta e come,
-più tardi, potessi riconoscere e ammirare quei tratti di matita nel risultato finale.
+Mentre lavoravo all'aggiornamento del progetto di CLAS12, ho avuto il privilegio di collaborare con
+uno straordinario gruppo di fisici. Ciascuno di loro sapeva progettare rivelatori complessi, realizzarne
+i prototipi, costruirli, collaudarli e installarli utilizzando le tecnologie più avanzate.
+Ricordo ancora le riunioni in cui si abbozzavano le idee sulla carta. Una volta costruiti e installati
+i rivelatori, potevo riconoscere e ammirare quei tratti di matita nella sala sperimentale.
 
-Volevo che fossero loro a occuparsi direttamente delle simulazioni con Geant4, perché conoscevano in prima
-persona la geometria e la risposta dei rivelatori. Volevo dar loro la possibilità di costruire un volume,
-provare a spostarlo o cambiare materiale senza dover prima imparare a usare Geant4 o a programmare in C++.
+Volevo coinvolgere direttamente questi scienziati nelle simulazioni Geant4 perché conoscevano in prima
+persona la geometria e la risposta dei rivelatori. Volevo dare loro la possibilità di costruire un volume,
+provare a spostarlo o usare un materiale diverso, senza dover prima imparare a usare Geant4 o a programmare
+in C++.
 
-È per questo che ho dato vita a GEMC. Spero che ti aiuti a sviluppare il tuo progetto e a trovare risposta
+È per questo che ho creato GEMC. Spero che ti aiuti a sviluppare il tuo progetto e a trovare risposta
 alle tue domande, qualunque sia il tuo campo.
 
-Se usi GEMC nella ricerca o nella didattica, mi farebbe piacere sapere a cosa stai lavorando.
-Se qualcosa non ti è chiaro o pensi che un esempio possa esserti utile, [scrivimi](mailto:{{ site.email }}).
+Se usi GEMC nella ricerca o nell'insegnamento, mi farebbe piacere sapere a cosa stai lavorando.
+Se qualcosa non è chiaro o pensi che un esempio possa esserti utile, [scrivimi](mailto:{{ site.email }}).
 Puoi anche [segnalare un problema](https://github.com/gemc/src/issues).

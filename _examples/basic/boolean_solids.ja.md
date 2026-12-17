@@ -6,21 +6,21 @@ lang: ja
 human_reviewed: false
 ---
 
-# ブール演算ソリッドの例
+# ブーリアンソリッドの例
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
-この例では、GEMC のソリッドに対するブール演算を示します。未配置のコンポーネントボリュームから、
-穴をくり抜いたプレート、和集合で作成した十字形、2 つの球の共通部分で作成したレンズという
-3 つのソリッドを構築して配置します。
+プレートに穴を開けたり、2つの球からレンズを形作ったりするには、どうすればよいでしょうか？
+
+より単純な形状を減算・和・積によって組み合わせ、プレート、十字、レンズを作り上げます。
 
 <br/>
 
 ## クイックスタート
 
-この例をカレントディレクトリにコピーします。
-ジオメトリを作成して 10 イベントを実行するには、次のようにします。
+この例を現在のディレクトリにコピーします。
+ジオメトリを作成して10イベントを実行するには、次のようにします。
 
 ```shell
 gemc-example basic/boolean_solids
@@ -35,17 +35,17 @@ gemc boolean_solids.yaml -n=10
 
 ジオメトリは `boolean_solids.py` で定義されています。
 
-ワールド（%%root%% という名前のボックス）には、3 つの可視ブールボリュームが含まれています。
+ワールド（%%root%% という名前のボックス）には、3つの可視ブーリアンボリュームが含まれています。
 
-| ボリューム | 演算 | コンポーネント |
+| ボリューム | 操作 | 構成要素 |
 |--------|-----------|------------|
-| %%plate_with_hole%% | 差集合 | %%plate_box - plate_hole%% |
-| %%cross%% | 和集合 | %%bar + bar_rotated%% |
-| %%lens%% | 共通部分 | %%sphere_one * sphere_two%% |
+| %%plate_with_hole%% | 減算 | %%plate_box - plate_hole%% |
+| %%cross%% | 和 | %%bar + bar_rotated%% |
+| %%lens%% | 積 | %%sphere_one * sphere_two%% |
 
-コンポーネントボリュームは特別な材料 %%Component%% を使用します。これらはブール式のオペランドを
-定義しますが、可視の検出器ボリュームとしては配置されません。結果として得られるブールボリュームは、
-他の `GVolume` と同様に、それぞれ固有の材料、色、位置、回転を指定して配置します。
+構成要素のボリュームには特別な材料 %%Component%% が使われています。これらはブーリアン式の
+被演算子を定義しますが、可視の検出器ボリュームとしては配置されません。結果として得られる
+ブーリアンボリュームは、他の `GVolume` と同様に、独自の材料、色、位置、回転を持って配置されます。
 
 インタラクティブビューア:
 
@@ -62,9 +62,9 @@ gemc boolean_solids.yaml -n=10
 
 <br/>
 
-## ブール式
+## ブーリアン式
 
-ブールソリッドは %%solidsOpr%% に式を設定することで指定します。
+ブーリアンソリッドは %%solidsOpr%% を割り当てることで選択されます。
 
 ```python
 plate.solidsOpr = 'plate_box - plate_hole'
@@ -72,15 +72,15 @@ cross.solidsOpr = 'bar + bar_rotated'
 lens.solidsOpr = 'sphere_one * sphere_two'
 ```
 
-最初のオペランドはそれ自身の原点で評価されます。2 番目のオペランドには、最初のオペランドに対する
-相対的な位置と回転が適用されます。たとえば、%%plate_hole%% は 30 mm 移動してから
-%%plate_box%% から差し引かれるため、穴は中心からずれた位置になります。
+最初の被演算子は、それ自身の原点で評価されます。2番目の被演算子は、最初の被演算子に対する
+それ自身の位置と回転を使用します。たとえば、%%plate_hole%% は %%plate_box%% から減算される前に
+30 mm ずらされるため、穴は中心からずれた位置になります。
 
 <br/>
 
 ## ジェネレータ
 
-粒子の運動学的条件は YAML ファイルで定義されています。
+粒子の運動学はYAMLファイルで定義されています。
 
 ```yaml
 gparticle:
@@ -98,22 +98,22 @@ gparticle:
 
 ## 使い方
 
-### 検出器の構築
+### 検出器のビルド
 
-Python スクリプト `boolean_solids.py` を使用して検出器を構築します。デフォルトでは、構成は
+Python スクリプト `boolean_solids.py` を使って検出器をビルドします。デフォルトでは、セットアップは
 `gemc.db` という名前の SQLite ファイルに保存されます。
 
 ```shell
 ./boolean_solids.py
 ```
 
-詳細については、[ジオメトリの構築]( /home/documentation/geometry/geometry_building ) も参照してください。
+詳細については、[ジオメトリのビルド]( /home/documentation/geometry/geometry_building ) も参照してください。
 
 <br/>
 
 ### GEMC の実行
 
-`boolean_solids.yaml` ファイルを使用して、この構成で実行できます。インタラクティブに実行するには、
+`boolean_solids.yaml` ファイルを使ってセットアップを実行できます。インタラクティブに実行するには
 `-gui` を追加します。
 
 ```shell
@@ -128,3 +128,8 @@ gemc boolean_solids.yaml -gui
 src="/assets/images/examples/boolean_solids/gemc_view.png"
 caption="Boolean solids simulation: electrons crossing the subtraction, union, and intersection volumes."
 %}
+
+## 試してみよう
+
+- 穴の半径を変更し、ビームの方向からプレートを観察してみましょう。
+- 2つの球の中心を近づけてみましょう。それらの積はどのように変化するでしょうか？

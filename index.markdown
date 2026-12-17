@@ -10,54 +10,58 @@ permalink: /
 ## Making Geant4 simulations more accessible
 
 
-**GEMC** simplifies the use of [Geant4](https://geant4.web.cern.ch) Toolkit for the study of 
-the interactions of particles and radiation with matter. Its framework 
-is designed to handle complex experimental setups in an intuitive way. 
+**GEMC** facilitates the use of the [Geant4](https://geant4.web.cern.ch) Toolkit to study 
+the interactions of particles and radiation with matter. 
+It enables the design of simple to complex setups in an intuitive way, with accessibility to 
+CAD imports, advanced interactive graphical interface, built-in dosimeters, particle counters, 
+customizable digitization and magnetic fields, ASCII, CSV, JSON, and ROOT output.
 
 Users describe their geometry in Python, specify the particles to be generated, 
 and select quantities to record for analysis.  
 The simulation itself is then performed by compiled C++ code using the Geant4 toolkit.
 
-[Try an example in your browser](#try-gemc-in-your-browser) ·
-[Getting started](/home/documentation/quickstart/) · [Explore the examples](/home/examples/)
 
 
 <br/>
 
 ## How it works
 
-The following 10 lines of code enable measuring radiation dose on a 5cm cube of air. 
+Geant4 objects and methods are abstracted to quantities that feel natural. 
+For example, the following 10 lines of code are all that's needed to build a 5cm cube made of body fat 
+and measure the radiation dose in it.
 
 ```python
-detector = GVolume("AirDosimeter")
+detector = GVolume("FatTissue22")
 detector.mother = "root"
-detector.description = "Dosimeter #22"
-detector.make_box(2.5, 2.5, 2.5, "cm")  # Half the length of each side
-detector.material = "G4_AIR"
-detector.color = "FAFAD2"
-detector.set_position(0, 0, 10, "mm")
+detector.description = "Body Fat Dosimeter 22"  # this could the 22nd item of an array of volumes
+detector.make_box(2.5, 2.5, 2.5, "cm")          # if not specified, units is mm
+detector.material = "G4_ADIPOSE_TISSUE_ICRP"    # Use the NIST material database
+detector.color = "FAFAD2"                       # RRGGBB colors. Optional 7th number for opacity
+detector.set_position(0, 0, 10)                 # move it to z=10 mm
 
-detector.digitization = "dosimeter"
-detector.set_identifier("dosimeter", 22)
+detector.digitization = "dosimeter"             # assign built-in dosimeter digitization to this volume
+detector.set_identifier("airdos", 22)           # in the output, the identifier will be 'airdos', this volume #22
 detector.publish(cfg)
 ```
 
 
-With those definitions, GEMC handle the following tasks for you:
+With those definitions, GEMC handle the following tasks behind the scene:
 
 
-| What GEMC does                    | How it works in Geant4                                                                                 |
-|-----------------------------------|--------------------------------------------------------------------------------------------------------|
-| Builds and places the cube        | `DetectorConstruction::Construct()` creates the material and the solid, logical, and physical volumes. |
-| Defines a sensitive detector      | `GSensitiveDetector` inherits from `G4VSensitiveDetector`.                                             |
-| Attaches the detector to the cube | `ConstructSDandField()` assigns it to the logical volume.                                              |
-| Records energy deposits           | `ProcessHits()` updates a `GHit` object derived from `G4VHit`.                                         |
-| Calculates the dose               | `Event` and `Run` Actions combine contributions from all threads.                                      |
-| Saves the results                 | The selected output plugin writes the detector ID, deposited energy and dose.                          |
+| Algorithm                            | How it works in Geant4                                                                                 |
+|--------------------------------------|--------------------------------------------------------------------------------------------------------|
+| Builds and places the cube           | `DetectorConstruction::Construct()` creates the material and the solid, logical, and physical volumes. |
+| Defines the sensitive dosimeter      | `GSensitiveDetector` instantiated, inherits from `G4VSensitiveDetector`.                               |
+| Attaches the sensitivity to the cube | `ConstructSDandField()` assigns it to the logical volume.                                              |
+| Define the hit content               | `GHit` instantiated, inherit from `G4VHit`.                                                            |
+| Records energy deposits              | `ProcessHits()` creates and fill `GHit` objects.                                                       |
+| Calculates the dose                  | `Event` and `Run` Actions combine contributions from all threads.                                      |
+| Saves the results                    | The selected output plugin writes the detector ID, deposited energy and dose.                          |
 {: .zebra}
 
 
-[See basic example B1](/home/examples/basic/b1) ·
+[Try an example in your browser](#try-gemc-in-your-browser) ·
+[Getting started](/home/documentation/quickstart/) · [Explore the examples](/home/examples/)
 [Explore the dosimeter output](/home/documentation/sensitivity/dosimeter/)
 
 <br/>
@@ -71,8 +75,6 @@ With those definitions, GEMC handle the following tasks for you:
 - **Optics.** Example:[Cherenkov Light](/home/examples/optical/cherenkov)?
 - **Magnetic fields.** Example: [A simple Dipole](/home/examples/fields/dipole)
 - **Teaching.** 
-
-See also [Examples](/home/examples)
 
 <br/>
 
@@ -297,12 +299,13 @@ including Geant4, CLHEP, Qt, ROOT, SQLite, and Assimp.
 
 ## A personal note from Maurizio Ungaro
 
-When we were designing the CLAS12 detectors, I had the privilege of working with an extraordinary group of
-physicists. Each of them knew how to design, prototype, build, test and install intricate instruments.
-I remember meetings where ideas where sketched on paper, and later on I could recognize and admire those 
-pencil strokes in the final result.
+While working on the CLAS12 design upgrade, I had the privilege of working with an extraordinary group of
+physicists. Each of them knew how to design, prototype, build, test and install complex detectors using 
+the latest technologies.
+I still remember meetings where ideas where sketched on paper, and after build and installation 
+I could recognize and admire those pencil strokes in the experimental hall.
 
-I wanted them to be the ones involved directly with the Geant4 simulations because they were the ones 
+I wanted these scientists to be involved directly with the Geant4 simulations because they were the ones 
 with first-hand knowledge of the geometry and detector response. I wanted to enable them to build a volume,
 try a shift or a different material, without first having to learn Geant4 or C++.
 

@@ -12,76 +12,78 @@ human_reviewed: false
 ## Geant4 シミュレーションをより身近に
 
 
-**GEMC** は、粒子や放射線と物質との相互作用を研究するための [Geant4](https://geant4.web.cern.ch)
-ツールキットを使いやすくします。GEMC のフレームワークは、複雑な実験装置の構成を直感的に扱えるように
-設計されています。
+**GEMC** を使うと、[Geant4](https://geant4.web.cern.ch) ツールキットを用いて、粒子や放射線と物質との
+相互作用を手軽に研究できます。
+単純なものから複雑なものまで、さまざまな実験構成を直感的に設計できます。CAD データのインポート、高度な
+対話型グラフィカルユーザーインターフェース、組み込みの線量計や粒子カウンター、カスタマイズ可能な
+デジタイゼーションや磁場、ASCII、CSV、JSON、ROOT 形式での出力などの機能を利用できます。
 
-ユーザーは Python でジオメトリを記述し、生成する粒子を指定して、
-解析用に記録する物理量を選択します。  
-シミュレーション自体は、Geant4 ツールキットを使用するコンパイル済みの C++ コードが実行します。
+ユーザーはジオメトリを Python で記述し、生成する粒子を指定して、
+解析のために記録する物理量を選択します。  
+シミュレーション自体は、コンパイル済みの C++ コードが Geant4 ツールキットを使って実行します。
 
-[ブラウザで例を試す](#try-gemc-in-your-browser) ·
-[はじめに](/home/documentation/quickstart/) · [例を見る](/home/examples/)
 
 
 <br/>
 
 ## 仕組み
 
-以下の 10 行のコードで、一辺が 5 cm の立方体状の空気領域における吸収線量を測定できます。
+Geant4 のオブジェクトやメソッドは、直感的に扱える量として抽象化されています。
+たとえば、以下のわずか 10 行のコードで、脂肪組織からなる一辺 5 cm の立方体を作成し、
+その内部の放射線量を測定できます。
 
 ```python
-detector = GVolume("AirDosimeter")
+detector = GVolume("FatTissue22")
 detector.mother = "root"
-detector.description = "Dosimeter #22"
-detector.make_box(2.5, 2.5, 2.5, "cm")  # Half the length of each side
-detector.material = "G4_AIR"
-detector.color = "FAFAD2"
-detector.set_position(0, 0, 10, "mm")
+detector.description = "Body Fat Dosimeter 22"  # this could the 22nd item of an array of volumes
+detector.make_box(2.5, 2.5, 2.5, "cm")          # if not specified, units is mm
+detector.material = "G4_ADIPOSE_TISSUE_ICRP"    # Use the NIST material database
+detector.color = "FAFAD2"                       # RRGGBB colors. Optional 7th number for opacity
+detector.set_position(0, 0, 10)                 # move it to z=10 mm
 
-detector.digitization = "dosimeter"
-detector.set_identifier("dosimeter", 22)
+detector.digitization = "dosimeter"             # assign built-in dosimeter digitization to this volume
+detector.set_identifier("airdos", 22)           # in the output, the identifier will be 'airdos', this volume #22
 detector.publish(cfg)
 ```
 
 
-これらの定義に基づいて、GEMC が以下の処理を自動的に行います。
+これらの定義に基づいて、GEMC は内部で以下の処理を行います。
 
 
-| GEMC が行う処理                   | Geant4 での仕組み                                                                                      |
-|-----------------------------------|--------------------------------------------------------------------------------------------------------|
-| 立方体の構築と配置                | `DetectorConstruction::Construct()` がマテリアル、ソリッド、論理ボリューム、物理ボリュームを生成します。 |
-| 感応検出器の定義                  | `GSensitiveDetector` が `G4VSensitiveDetector` を継承します。                                          |
-| 立方体への感応検出器の割り当て    | `ConstructSDandField()` が感応検出器を論理ボリュームに割り当てます。                                  |
-| 付与エネルギーの記録              | `ProcessHits()` が `G4VHit` から派生した `GHit` オブジェクトを更新します。                            |
-| 線量の計算                        | `Event` と `Run` のアクションが、すべてのスレッドからの寄与を合算します。                             |
-| 結果の保存                        | 選択した出力プラグインが、検出器 ID、付与エネルギー、線量を書き出します。                             |
+| アルゴリズム                          | Geant4 での動作                                                                                        |
+|--------------------------------------|--------------------------------------------------------------------------------------------------------|
+| 立方体を作成して配置する              | `DetectorConstruction::Construct()` が物質、ソリッド、論理ボリューム、物理ボリュームを作成します。 |
+| 線量計を感応検出器として定義する      | `G4VSensitiveDetector` を継承した `GSensitiveDetector` のインスタンスを生成します。 |
+| 立方体に感応検出器を割り当てる        | `ConstructSDandField()` が感応検出器を論理ボリュームに割り当てます。 |
+| ヒットの内容を定義する                | `G4VHit` を継承した `GHit` のインスタンスを生成します。 |
+| 付与エネルギーを記録する              | `ProcessHits()` が `GHit` オブジェクトを作成し、データを格納します。 |
+| 線量を計算する                        | `Event` および `Run` アクションが全スレッドからの寄与を集計します。 |
+| 結果を保存する                        | 選択した出力プラグインが検出器 ID、付与エネルギー、線量を書き出します。 |
 {: .zebra}
 
 
-[基本例 B1 を見る](/home/examples/basic/b1) ·
-[線量計の出力を確認する](/home/documentation/sensitivity/dosimeter/)
+[ブラウザで例を試す](#try-gemc-in-your-browser) ·
+[はじめに](/home/documentation/quickstart/) · [例を見る](/home/examples/)
+[線量計の出力を見る](/home/documentation/sensitivity/dosimeter/)
 
 <br/>
 
 
 ## 応用分野
 
-- **放射線と医療**　例：[臓器の吸収線量の測定](/home/examples/basic/cad)
+- **放射線と医療**　例：[臓器の吸収線量を測定する](/home/examples/basic/cad)
 - **宇宙と放射線遮蔽**
-- **粒子検出器**　例：[簡単なフラックス検出器](/home/examples/basic/simple_flux)
-- **光学**　例：[チェレンコフ光](/home/examples/optical/cherenkov)
-- **磁場**　例：[簡単な双極子磁石](/home/examples/fields/dipole)
+- **粒子検出器**　例：[シンプルなフラックス検出器](/home/examples/basic/simple_flux)？
+- **光学**　例：[チェレンコフ光](/home/examples/optical/cherenkov)？
+- **磁場**　例：[シンプルな双極磁石](/home/examples/fields/dipole)
 - **教育**
-
-[例の一覧](/home/examples) もあわせてご覧ください。
 
 <br/>
 
 ## ブラウザで GEMC を試す
 
 **インストールは不要です。** バッジを選択すると Jupyter ノートブックが開きます。シミュレーションを実行し、
-ジオメトリやビームを変更して、結果がどう変わるかを確認してみてください。
+ジオメトリやビームを変更して、結果がどう変わるかを確認してください。
 
 {% assign visible_examples = site.data.examples | where: "display", true %}
 
@@ -105,8 +107,8 @@ detector.publish(cfg)
 
 ## シミュレーションを 3D で見る
 
-各モデルを回転させて、さまざまな角度から観察できます。タイトルを選択すると、その例が開きます。
-CLAS12 のモデルでは、実際の素粒子物理実験で使われている検出器を個別に見ることができます。
+各モデルを回転させて、さまざまな角度から確認できます。タイトルを選択すると例が開きます。
+CLAS12 のモデルでは、実際の素粒子物理実験で使用されている個々の検出器を見ることができます。
 
 {% assign gallery_examples = site.data.examples | where: "gallery", true %}
 
@@ -132,12 +134,12 @@ CLAS12 のモデルでは、実際の素粒子物理実験で使われている�
 
 ## コードを書き、ジオメトリを可視化し、Geant4 でシミュレーションを実行して結果を解析する
 
-以下の動画では、[簡単なフラックス検出器](/home/examples/basic/simple_flux) の例で使用するコードを紹介します。
-コードを実行すると、`pyVista` がすぐにジオメトリを可視化します。次に、GEMC を介して Geant4 で
-このジオメトリを使ったシミュレーションを実行し、ヒットを収集して解析します。
+以下の動画では、[シンプルなフラックス検出器](/home/examples/basic/simple_flux) で使用するコードを紹介します。
+コードを実行すると、`pyVista` ですぐにジオメトリを確認できます。次に、GEMC を使ってそのジオメトリで
+Geant4 シミュレーションを実行し、ヒットを収集して解析します。
 
-メタンガスの標的を設定し、その下流に置いた検出器を通過する粒子を数える方法については、
-[クイックスタート](/home/documentation/quickstart/) もあわせてご覧ください。
+メタンガスの標的を設定し、その後方にある検出器を通過する粒子を数える方法については、
+[はじめに](/home/documentation/quickstart/) もご覧ください。
 
 {% include figure.html
 src="/assets/images/gemc_showcase.gif"
@@ -147,8 +149,8 @@ This example uses a liquid hydrogen target. Define the target and detector in Py
 Preview the geometry, run the simulation, and plot the energy deposited in the detector."
 %}
 
-以下の設定コードの抜粋では、標的の下流に薄い計測面を配置する方法を示します。
-GEMC は、粒子がこの面を横切るたびに %%flux%% ヒットを記録します。
+以下に抜粋した設定コードでは、標的の下流に薄い測定面を配置する方法を示します。
+GEMC は、粒子がこの面を通過するたびに %%flux%% ヒットを記録します。
 
 ```python
 # Place a thin scoring plane downstream of the target.
@@ -175,9 +177,9 @@ gvolume.publish(cfg)
 
 ## GEMC のワークフロー
 
-実験構成を一度記述すれば、コードを再コンパイルせずに何度でも自由に変更できます。
-GEMC は、シミュレーションエンジンとは別に、ジオメトリとマテリアルを ASCII 形式または SQLite 形式のデータベースに保存します。
-同じモデルを異なるビームで再利用したり、他の部分を固定したまま 1 つの構成要素だけを変更したりできます。
+実験構成を一度記述すれば、コードを再コンパイルすることなく何度でも自由に変更できます。
+GEMC はジオメトリと物質の情報を、シミュレーションエンジンから独立した ASCII または SQLite 形式のデータベースに保存します。
+同じモデルを別のビームで再利用したり、他の部分は固定したまま 1 つの構成要素だけを変更したりできます。
 
 {% include figure.html
 src="/assets/images/gemcArchitecture.svg"
@@ -191,19 +193,19 @@ detector response and writes the results (Steps 2–5).
 <br/>
 
 
-GEMC は結果を ASCII、CSV、JSON、または ROOT 形式で保存します。CSV または ROOT ファイルのデータをプロットするには `gemc-analyzer` を使用します。
+GEMC は結果を ASCII、CSV、JSON、ROOT のいずれかの形式で保存します。CSV または ROOT ファイルのデータをプロットするには `gemc-analyzer` を使用してください。
 
-高度な用途では、検出器応答、電子回路のエミュレーション、磁場、粒子源、出力形式に対応する
-C++ プラグインで GEMC を拡張できます。
+高度な用途では、検出器の応答、電子回路のエミュレーション、磁場、粒子源、出力形式に対応する C++ プラグインで
+GEMC を拡張できます。
 
 <br/><br/>
 
 ## ジオメトリのバリエーションとラン
 
-同じ基本ジオメトリの異なるバージョンに、文字列（%%variation%%）または整数（%%run%%）でタグを付けられます。
-これらのタグを使って、さまざまな構成で GEMC を実行したり、ジオメトリの時間変化を記録したりできます。
-たとえば CLAS12 では、`rga_fall2018`、`rgm_summer2022` などを使って実験構成を選択していました。
-また、%%run%% を使って適切な較正定数を選択していました。
+同じ基本ジオメトリの異なるバージョンに、文字列（%%variation%%）または整数（%%run%%）でタグを付けることができます。
+これらを使って、さまざまな構成で GEMC を実行したり、ジオメトリの経時変化を記録したりできます。
+たとえば CLAS12 では、実験構成の選択に `rga_fall2018`、`rgm_summer2022` などを使用していました。
+また、適切な校正定数の選択には %%run%% を使用していました。
 
 {% include figure.html
 src="/assets/images/clas12v.gif"
@@ -289,27 +291,28 @@ M. Ungaro and the CLAS Collaboration,
 ## ソースコードとライセンス
 
 [GEMC のソースコード](https://github.com/gemc/src) には
-[Apache License, Version 2.0](/home/license/) が適用されます。帰属表示および第三者への謝辞については
-[NOTICE](/home/license/#notice) を参照してください。本ソフトウェアは、Geant4、CLHEP、Qt、ROOT、SQLite、
-Assimp など、個別のライセンスが適用されるサードパーティ製コンポーネントにも依存しています。
+[Apache License, Version 2.0](/home/license/) が適用されます。帰属表示とサードパーティへの謝辞については
+[NOTICE](/home/license/#notice) を参照してください。また、本ソフトウェアは Geant4、CLHEP、Qt、ROOT、
+SQLite、Assimp など、それぞれ別のライセンスが適用されるサードパーティ製コンポーネントにも依存しています。
 
 <br/><br/>
 
 <hr/>
 
-## Maurizio Ungaro からのメッセージ
+## Maurizio Ungaro からの個人的なメッセージ
 
-CLAS12 の検出器を設計していた頃、私は幸運にも素晴らしい物理学者たちと一緒に仕事をする機会に恵まれました。
-一人ひとりが、精巧な装置の設計から試作、製作、試験、設置までのすべてに精通していました。
-会議の席で皆がアイデアを紙にスケッチしていた光景を今でも覚えています。後に完成した装置の中に、
-あのとき鉛筆で描かれた線がそのまま形になっているのを見て、感嘆したものです。
+CLAS12 の設計改良に取り組む中で、私は卓越した物理学者たちと一緒に仕事をする機会に恵まれました。
+彼らは一人ひとりが、最新の技術を用いて複雑な検出器を設計し、試作、製作、試験を経て、
+設置するまでの工程を熟知していました。
+会議でアイデアを紙に描いていたときのことを、今でも覚えています。製作と設置が終わった後、
+実験ホールであの鉛筆の線の一つひとつが形になっているのを目にして、感嘆したものです。
 
-ジオメトリや検出器の応答を身をもって知る彼らにこそ、Geant4 のシミュレーションに直接携わってほしいと
-思いました。あらかじめ Geant4 や C++ を学ばなくても、ボリュームを作成し、
-位置をずらしたり、別のマテリアルを試したりできるようにしたかったのです。
+私は、こうした科学者たちに Geant4 シミュレーションに直接関わってほしいと考えていました。
+ジオメトリや検出器の応答を自らの経験を通じて熟知していたのは、彼ら自身だったからです。Geant4 や C++ を
+事前に学ばなくても、ボリュームを作成し、位置をずらしたり、別の物質を試したりできるようにしたかったのです。
 
-それが GEMC を始めた理由です。分野を問わず、皆さんがプロジェクトを進め、疑問への答えを見つける上で、GEMC がお役に立てば幸いです。
+それが、私が GEMC の開発を始めた理由です。分野を問わず、皆さんがプロジェクトを進め、疑問の答えを見つけるのに役立つことを願っています。
 
-研究や教育で GEMC をお使いの方は、どのようなことに取り組んでいるのか、ぜひお聞かせください。
-不明な点がある場合や、具体例が欲しい場合は、[私までご連絡ください](mailto:{{ site.email }})。
+研究や教育で GEMC を使用している方は、どのような取り組みをされているのか、ぜひお聞かせください。
+不明な点がある場合や、こんな例があると助かるというご要望があれば、ぜひ[私までご連絡ください](mailto:{{ site.email }})。
 [問題を報告する](https://github.com/gemc/src/issues)こともできます。

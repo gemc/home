@@ -6,18 +6,18 @@ lang: it
 human_reviewed: false
 ---
 
-# Esempio di solidi booleani
+# Esempio di Solidi Booleani
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
-Questo esempio illustra le operazioni sui solidi booleani di GEMC. Costruisce tre solidi posizionati a partire
-da volumi componenti non posizionati: una piastra con un foro ottenuto per sottrazione, una croce ottenuta
-dall'unione di due barre e una lente ottenuta dall'intersezione di due sfere.
+Come si può ricavare un foro in una piastra o formare una lente a partire da due sfere?
+
+Combina forme più semplici tramite sottrazione, unione e intersezione per costruire una piastra, una croce e una lente.
 
 <br/>
 
-## Guida rapida
+## Avvio rapido
 
 Copia l'esempio nella tua directory corrente.
 Per creare la geometria ed eseguire 10 eventi:
@@ -35,7 +35,7 @@ gemc boolean_solids.yaml -n=10
 
 La geometria è definita in `boolean_solids.py`.
 
-Il mondo (un parallelepipedo chiamato %%root%%) contiene tre volumi booleani visibili:
+Il mondo (una scatola chiamata %%root%%) contiene tre volumi booleani visibili:
 
 | Volume | Operazione | Componenti |
 |--------|-----------|------------|
@@ -43,9 +43,9 @@ Il mondo (un parallelepipedo chiamato %%root%%) contiene tre volumi booleani vis
 | %%cross%% | unione | %%bar + bar_rotated%% |
 | %%lens%% | intersezione | %%sphere_one * sphere_two%% |
 
-I volumi componenti utilizzano il materiale speciale %%Component%%. Definiscono gli operandi dell'espressione
-booleana ma non vengono posizionati come volumi visibili del rivelatore. I volumi booleani risultanti vengono
-posizionati come qualsiasi altro `GVolume`, con il proprio materiale, colore, posizione e rotazione.
+I volumi componenti usano il materiale speciale %%Component%%. Definiscono gli operandi dell'espressione
+booleana ma non vengono posizionati come volumi di rivelatore visibili. I volumi booleani risultanti
+vengono posizionati come qualsiasi altro `GVolume`, con il proprio materiale, colore, posizione e rotazione.
 
 Visualizzatore interattivo:
 
@@ -62,9 +62,9 @@ Visualizzatore interattivo:
 
 <br/>
 
-## Espressioni booleane
+## Espressioni Booleane
 
-Un solido booleano viene selezionato assegnando %%solidsOpr%%:
+Un solido booleano si seleziona assegnando %%solidsOpr%%:
 
 ```python
 plate.solidsOpr = 'plate_box - plate_hole'
@@ -72,9 +72,9 @@ cross.solidsOpr = 'bar + bar_rotated'
 lens.solidsOpr = 'sphere_one * sphere_two'
 ```
 
-Il primo operando viene valutato rispetto alla propria origine. Il secondo operando utilizza la propria
-posizione e rotazione rispetto al primo operando. Ad esempio, %%plate_hole%% viene traslato di 30 mm prima di
-essere sottratto da %%plate_box%%, in modo che il foro risulti decentrato.
+Il primo operando viene valutato nella propria origine. Il secondo operando usa la propria posizione e
+rotazione relative al primo operando. Ad esempio, %%plate_hole%% viene spostato di 30 mm prima di essere
+sottratto da %%plate_box%%, in modo che il foro risulti decentrato.
 
 <br/>
 
@@ -92,7 +92,7 @@ gparticle:
     randomVertexModel: uniform
 ```
 
-Vedi anche la [documentazione del generatore interno]( /home/documentation/generator/internal ) per maggiori informazioni.
+Vedi anche la [Documentazione del Generatore Interno]( /home/documentation/generator/internal ) per maggiori informazioni.
 
 <br/>
 
@@ -107,14 +107,13 @@ configurazione viene salvata in un file SQLite chiamato `gemc.db`.
 ./boolean_solids.py
 ```
 
-Vedi anche [Costruzione della geometria]( /home/documentation/geometry/geometry_building ) per maggiori informazioni.
+Vedi anche la [Costruzione della Geometria]( /home/documentation/geometry/geometry_building ) per maggiori informazioni.
 
 <br/>
 
 ### Esecuzione di GEMC
 
-Il file `boolean_solids.yaml` può essere usato per eseguire la configurazione. Aggiungi `-gui` per eseguire in
-modalità interattiva:
+Il file `boolean_solids.yaml` può essere usato per eseguire la configurazione. Aggiungi `-gui` per eseguire in modo interattivo:
 
 ```shell
 gemc boolean_solids.yaml -gui
@@ -122,9 +121,14 @@ gemc boolean_solids.yaml -gui
 
 <br/>
 
-## Esecuzione degli eventi
+## Esecuzione degli Eventi
 
 {% include figure.html
 src="/assets/images/examples/boolean_solids/gemc_view.png"
 caption="Boolean solids simulation: electrons crossing the subtraction, union, and intersection volumes."
 %}
+
+## Cose da provare
+
+- Cambia il raggio del foro ed esamina la piastra dalla direzione del fascio.
+- Avvicina tra loro i centri delle due sfere. Come cambia la loro intersezione?

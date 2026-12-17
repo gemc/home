@@ -11,16 +11,16 @@ human_reviewed: false
 
 <br/>
 
-Cet exemple illustre les opérations sur les solides booléens de GEMC. Il construit trois solides placés
-à partir de volumes composants non placés : une plaque avec un trou soustrait, une croix issue d'une union,
-et une lentille issue de l'intersection de deux sphères.
+Comment percer un trou dans une plaque ou former une lentille à partir de deux sphères ?
+
+Combinez des formes plus simples par soustraction, union et intersection pour construire une plaque, une croix et une lentille.
 
 <br/>
 
 ## Démarrage rapide
 
 Copiez l'exemple dans votre répertoire courant.
-Pour créer la géométrie et exécuter 10 événements :
+Pour créer la géométrie et lancer 10 événements :
 
 ```shell
 gemc-example basic/boolean_solids
@@ -44,8 +44,9 @@ Le monde (une boîte nommée %%root%%) contient trois volumes booléens visibles
 | %%lens%% | intersection | %%sphere_one * sphere_two%% |
 
 Les volumes composants utilisent le matériau spécial %%Component%%. Ils définissent les opérandes de
-l'expression booléenne mais ne sont pas placés comme volumes de détecteur visibles. Les volumes booléens
-résultants sont placés comme tout autre `GVolume`, avec leur propre matériau, couleur, position et rotation.
+l'expression booléenne, mais ne sont pas placés comme volumes de détecteur visibles. Les volumes booléens
+résultants sont placés comme n'importe quel autre `GVolume`, avec leur propre matériau, couleur, position et
+rotation.
 
 Visualiseur interactif :
 
@@ -72,9 +73,9 @@ cross.solidsOpr = 'bar + bar_rotated'
 lens.solidsOpr = 'sphere_one * sphere_two'
 ```
 
-Le premier opérande est évalué à sa propre origine. Le second opérande utilise sa propre position et sa
-propre rotation par rapport au premier opérande. Par exemple, %%plate_hole%% est décalé de 30 mm avant
-d'être soustrait de %%plate_box%%, de sorte que le trou est décentré.
+Le premier opérande est évalué à sa propre origine. Le second opérande utilise sa propre position et
+rotation relatives au premier opérande. Par exemple, %%plate_hole%% est décalé de 30 mm avant d'être
+soustrait de %%plate_box%%, de sorte que le trou est décentré.
 
 <br/>
 
@@ -92,8 +93,7 @@ gparticle:
     randomVertexModel: uniform
 ```
 
-Consultez également la [documentation du générateur interne]( /home/documentation/generator/internal ) pour
-plus d'informations.
+Consultez aussi la [documentation du générateur interne]( /home/documentation/generator/internal ) pour plus d'informations.
 
 <br/>
 
@@ -108,15 +108,13 @@ stockée dans un fichier SQLite nommé `gemc.db`.
 ./boolean_solids.py
 ```
 
-Consultez également la page [Construction de la géométrie]( /home/documentation/geometry/geometry_building )
-pour plus d'informations.
+Consultez aussi la page [Construction de la géométrie]( /home/documentation/geometry/geometry_building ) pour plus d'informations.
 
 <br/>
 
 ### Exécution de GEMC
 
-Le fichier `boolean_solids.yaml` peut être utilisé pour exécuter la configuration. Ajoutez `-gui` pour une
-exécution interactive :
+Le fichier `boolean_solids.yaml` peut être utilisé pour lancer la configuration. Ajoutez `-gui` pour une exécution interactive :
 
 ```shell
 gemc boolean_solids.yaml -gui
@@ -130,3 +128,8 @@ gemc boolean_solids.yaml -gui
 src="/assets/images/examples/boolean_solids/gemc_view.png"
 caption="Boolean solids simulation: electrons crossing the subtraction, union, and intersection volumes."
 %}
+
+## Pistes à explorer
+
+- Modifiez le rayon du trou et observez la plaque depuis la direction du faisceau.
+- Rapprochez les centres des deux sphères. Comment leur intersection change-t-elle ?

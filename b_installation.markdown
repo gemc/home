@@ -326,10 +326,9 @@ test_gdata_event_verbose
 
 ## Build from source
 
-You will need Geant4 to build GEMC.  Check the 
-[Software Prerequisites and Geant4 Installation for the GEMC
-build](#software-prerequisites-and-geant4-installation-for-the-gemc-build)
-in the appendix for the complete list of requirements. 
+Install the [build prerequisites](#software-prerequisites-and-geant4-installation-for-the-gemc-build).
+For Geant4, all GEMC needs is `geant4-config` on your %%PATH%%. Run `geant4-config --version` before
+configuring the build to check that it reports Geant4 11.3.2 or later.
 
 <br/>
 
@@ -772,7 +771,7 @@ dnf install -y --allowerasing git make cmake gcc-c++ gdb valgrind libxcrypt-deve
 expat-devel zlib zlib-devel mariadb-devel sqlite-devel python3-devel ninja-build \
 mesa-libGL-devel mesa-libGLU-devel libX11-devel libXpm-devel libXft-devel \
 libXt-devel libXmu-devel libXrender-devel xorg-x11-server-Xvfb xrandr \
-bzip2 wget curl nano bash zsh hostname gedit environment-modules pv which \
+bzip2 wget curl nano bash zsh hostname gedit pv which \
 psmisc procps mailcap net-tools rsync patch bash-completion python3-numpy \
 xterm x11vnc openbox lxqt-panel dejavu-sans-mono-fonts \
 qt6-qtbase-devel qt6-qtsvg qt6-qtsvg-devel qt6-qtcharts-devel \
@@ -789,7 +788,7 @@ dnf install -y --allowerasing git make cmake gcc-c++ gdb valgrind libxcrypt-deve
 expat-devel zlib zlib-devel mariadb-devel sqlite-devel python3-devel ninja-build \
 mesa-libGL-devel mesa-libGLU-devel libX11-devel libXpm-devel libXft-devel \
 libXt-devel libXmu-devel libXrender-devel \
-bzip2 wget curl nano bash zsh hostname gedit environment-modules pv which \
+bzip2 wget curl nano bash zsh hostname gedit pv which \
 psmisc procps mailcap net-tools rsync patch bash-completion python3-numpy \
 xterm dejavu-sans-mono-fonts \
 qt6-qtbase-devel qt6-qtsvg qt6-qtsvg-devel qt6-qtcharts-devel \
@@ -807,7 +806,7 @@ git make cmake g++ gdb valgrind libcrypt-dev libexpat1-dev zlib1g zlib1g-dev \
 libmysqlclient-dev libsqlite3-dev python3-dev python3-venv ninja-build \
 libgl1-mesa-dev libglu1-mesa-dev libx11-dev libxpm-dev libxft-dev \
 libxt-dev libxmu-dev libxrender-dev xvfb x11-xserver-utils \
-bzip2 wget curl nano bash zsh hostname gedit environment-modules pv which \
+bzip2 wget curl nano bash zsh hostname gedit pv which \
 ca-certificates psmisc procps mailcap net-tools rsync patch bash-completion python3-numpy \
 xterm x11vnc openbox tint2 dbus-x11 fonts-dejavu-core \
 qt6-base-dev libqt6opengl6 libqt6openglwidgets6 qt6-base-dev-tools libqt6svg6 qt6-svg-dev \
@@ -826,7 +825,7 @@ git make cmake g++ gdb valgrind libcrypt-dev libexpat1-dev zlib1g zlib1g-dev \
 libmysqlclient-dev libsqlite3-dev python3-dev python3-venv ninja-build \
 libgl1-mesa-dev libglu1-mesa-dev libx11-dev libxpm-dev libxft-dev \
 libxt-dev libxmu-dev libxrender-dev xvfb x11-xserver-utils \
-bzip2 wget curl nano bash zsh hostname gedit environment-modules pv which \
+bzip2 wget curl nano bash zsh hostname gedit pv which \
 ca-certificates psmisc procps mailcap net-tools rsync patch bash-completion python3-numpy \
 xterm x11vnc openbox tint2 dbus-x11 fonts-dejavu-core \
 qt6-base-dev libqt6opengl6 libqt6openglwidgets6 qt6-base-dev-tools libqt6svg6 qt6-svg-dev \
@@ -845,7 +844,7 @@ git make cmake g++ gdb valgrind libcrypt-dev libexpat1-dev zlib1g zlib1g-dev \
 libmariadb-dev libsqlite3-dev python3-dev python3-venv ninja-build \
 libgl1-mesa-dev libglu1-mesa-dev libx11-dev libxpm-dev libxft-dev \
 libxt-dev libxmu-dev libxrender-dev xvfb x11-xserver-utils \
-bzip2 wget curl nano bash zsh hostname gedit environment-modules pv which \
+bzip2 wget curl nano bash zsh hostname gedit pv which \
 ca-certificates psmisc procps mailcap net-tools rsync patch bash-completion python3-numpy \
 xterm x11vnc openbox tint2 dbus-x11 fonts-dejavu-core \
 qt6-base-dev libqt6opengl6-dev libqt6openglwidgets6 qt6-base-dev-tools libqt6svg6 qt6-svg-dev \
@@ -874,7 +873,7 @@ xterm tigervnc openbox ttf-dejavu qt6-base qt6-svg qt6-charts qt6-tools qt6-tran
 {% capture tab7 %}
 
 ```shell
-brew install gnu-tar cmake mysql qt freeglut modules sqlite meson
+brew install gnu-tar cmake mysql qt freeglut sqlite meson
 ```
 
 {% endcapture %}
@@ -906,18 +905,20 @@ tab7_content=tab7
 
 <br/>
 
-- External libraries, compiled from source against the same C++ standard as GEMC (C++20 for GEMC 0.5 or later):
+### Geant4
 
-    - [CLHEP](https://proj-clhep.web.cern.ch/proj-clhep/): 2.4.6.0 or higher
-    - [Xerces-C](https://xerces.apache.org/xerces-c/): 3.2 or higher
-    - [Geant4](https://geant4.web.cern.ch): 11.3.2 or higher
+**Upcoming with the next release**
 
-<br/>
+After installing the system packages above, the only additional requirement is
+[Geant4](https://geant4.web.cern.ch) 11.3.2 or later with `geant4-config` on your %%PATH%%.
+For example, if you installed Geant4 in `$HOME/geant4/install`, run
 
-> [!IMPORTANT]
-> GEMC can use any custom installation of `CLHEP`/`Xerces-C`/`Geant4`, however
-> **we recommend using the [g4install](https://github.com/gemc/g4install) repository to install Geant4**,
-> as it provides coexistence of multiple Geant4 versions and installation scripts.
+```shell
+export PATH="$HOME/geant4/install/bin:$PATH"
+geant4-config --version
+```
+
+If the version command already reports the Geant4 installation you want, you can skip the `export` step.
 
 <br/>
 
