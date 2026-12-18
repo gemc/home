@@ -6,23 +6,25 @@ lang: it
 human_reviewed: false
 ---
 
-# Rivelatore di flusso semplice
+# Semplice rivelatore di flusso
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
-Questo esempio utilizza la digitizzazione %%flux%% per salvare nell'output i valori veri e quelli digitizzati.
+Quali particelle attraversano un piano posto a valle di un bersaglio di idrogeno liquido?
+
+Usa un rivelatore %%flux%% per registrare le particelle e confrontarne le tracce con gli hit digitalizzati.
 
 {% assign example = site.data.examples | where: "title", "Simple Flux" | first %}
 
-Puoi eseguire questo esempio nel tuo browser: [![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
+Puoi eseguire questo esempio nel browser: [![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
 
 <br/>
 
 ## Avvio rapido
 
 Copia l'esempio nella directory corrente.
-Per creare la geometria, simulare 10 eventi e produrre file di output ROOT e CSV:
+Per creare la geometria, simulare 10 eventi e produrre i file di output in formato ROOT e CSV:
 
 ```shell
 gemc-example basic/simple_flux
@@ -37,10 +39,10 @@ gemc simple_flux.yaml -n=10
 
 La geometria, mostrata di seguito, è definita in `simple_flux.py`.
 
-Il volume mondo (un parallelepipedo chiamato %%root%%) contiene:
+Il volume mondo (un parallelepipedo denominato %%root%%) contiene:
 
 - %%target%%, un bersaglio cilindrico di idrogeno liquido (%%G4_lH2%%)
-- %%FluxPlane%%, un parallelepipedo di aria (%%G4_AIR%%) a cui è assegnata la digitizzazione %%flux%%
+- %%FluxPlane%%, un parallelepipedo d'aria (%%G4_AIR%%) a cui è assegnata la digitalizzazione %%flux%%
 
 
 Visualizzatore interattivo:
@@ -57,9 +59,9 @@ Visualizzatore interattivo:
 
 <br/>
 
-## Lista di fisica
+## Lista dei processi fisici
 
-Per impostazione predefinita viene utilizzata `QBBC`, selezionata nel file YAML con `phys_list: QBBC`.
+La lista predefinita è `QBBC`, selezionata nel file YAML tramite `phys_list: QBBC`.
 
 {% include notes/physics-list-note.md %}
 
@@ -80,16 +82,15 @@ gparticle:
     multiplicity: 10
 ```
 
-Vedi anche la [documentazione del generatore interno]( /home/documentation/generator/internal )
-per maggiori informazioni.
+Per maggiori informazioni, consulta anche la [documentazione del generatore interno]( /home/documentation/generator/internal ).
 
 <br/>
 
 
-## Digitizzazione
+## Digitalizzazione
 
-La sensibilità di %%FluxPlane%% è specificata con la digitizzazione %%flux%% (una delle routine integrate in GEMC)
-in `simple_flux.py`, con identificatore %%flux_plane = 1%%.
+La sensibilità di %%FluxPlane%% è definita in `simple_flux.py` tramite la digitalizzazione %%flux%%
+(una delle routine predefinite di GEMC), con l'identificatore %%flux_plane = 1%%.
 
 ```python
 gvolume.digitization = "flux"
@@ -98,10 +99,10 @@ gvolume.set_identifier("flux_plane", 1)
 
 In questo caso, %%identifier%% contiene un solo nome: %%flux_plane%%.
 
-Vedi la [documentazione di Flux]( /home/documentation/sensitivity/flux ) per maggiori informazioni.
+Per maggiori informazioni, consulta la [documentazione di Flux]( /home/documentation/sensitivity/flux ).
 
 
-Oltre alle variabili digitizzate, nello stream di output vengono salvate le informazioni sui valori veri.
+Oltre alle variabili digitalizzate, nel flusso di output vengono salvati i dati di verità Monte Carlo.
 
 {% include notes/true_info-note.md %}
 
@@ -113,26 +114,25 @@ Oltre alle variabili digitizzate, nello stream di output vengono salvate le info
 ### Costruzione del rivelatore
 
 Usa lo script Python `simple_flux.py` per costruire il rivelatore. Per impostazione predefinita, la configurazione
-viene memorizzata in un file SQLite chiamato `gemc.db`. Le opzioni da riga di comando consentono di definire il tipo
-di database, le varianti e il numero di run.
+viene salvata in un file SQLite denominato `gemc.db`. Le opzioni da riga di comando consentono di specificare
+il tipo di database, le varianti e il numero di run.
 
-Vedi anche la sezione [Costruzione della geometria]( /home/documentation/geometry/geometry_building )
-per maggiori informazioni.
+Per maggiori informazioni, consulta anche [Costruzione della geometria]( /home/documentation/geometry/geometry_building ).
 
 
 <br/>
 
 ### Esecuzione di GEMC
 
-Il file `simple_flux.yaml` può essere usato per eseguire la simulazione con questa configurazione.
-Aggiungi `-gui` per eseguirla in modalità interattiva:
+Usa il file `simple_flux.yaml` per eseguire la simulazione con questa configurazione. Aggiungi `-gui` per
+avviare la modalità interattiva:
 
 ```shell
 gemc simple_flux.yaml -gui
 ```
 
-Modifica `simple_flux.yaml` secondo necessità, in particolare per aggiungere particelle, controllare il numero
-di thread o cambiare l'output.
+Modifica `simple_flux.yaml` secondo necessità, in particolare per aggiungere particelle, impostare il numero
+di thread o modificare l'output.
 
 <br/>
 
@@ -147,7 +147,7 @@ caption="Simple flux simulation: proton tracks traversing the flux detector volu
 
 ## Output
 
-L'opzione %%gstreamer%% seleziona i nomi dei file di output e il formato:
+L'opzione %%gstreamer%% consente di selezionare i nomi dei file di output e il formato:
 
 ```yaml
 gstreamer:
@@ -155,39 +155,45 @@ gstreamer:
     filename: simple_flux
 ```
 
-Poiché %%flux%% è una digitizzazione per evento, GEMC produrrà un file di output per thread.
-Per i file ROOT, puoi usare `hadd` per unire i file.
+Poiché la digitalizzazione %%flux%% avviene evento per evento, GEMC produrrà un file di output per ogni thread.
+Per unire i file ROOT, puoi usare `hadd`.
 
 
-Vedi anche la [documentazione dell'output]( /home/documentation/output ) per maggiori informazioni.
+Per maggiori informazioni, consulta anche la [documentazione sull'output]( /home/documentation/output ).
 
 
 <br/>
 
-## Creazione di grafici con l'analizzatore GEMC
+## Creazione di grafici con GEMC Analyzer
 
-Esegui prima GEMC con 10.000 eventi. Il file YAML predefinito scrive gli stream CSV dell'analizzatore.
+Esegui prima GEMC con 10.000 eventi. La configurazione YAML predefinita genera i flussi CSV per l'analizzatore.
 
 ```shell
 gemc simple_flux.yaml -n=10000
 ```
 
-Traccia il grafico dell'energia totale depositata per hit:
+Crea un grafico dell'energia totale depositata per hit:
 
 ```shell
 gemc-analyzer simple_flux_t0_digitized.csv totEdep --kind csv
 ```
 
-![Energia totale depositata per hit in simple_flux][simple_flux-analyzer_totEdep]{:width="70%"}
+![simple_flux: energia totale depositata per hit][simple_flux-analyzer_totEdep]{:width="70%"}
 
 [simple_flux-analyzer_totEdep]: /home/assets/images/examples/simple_flux/analyzer_totEdep.png
 
-Traccia il grafico dell'energia vera della traccia della particella:
+Crea un grafico dell'energia vera associata alla traccia della particella:
 
 ```shell
 gemc-analyzer simple_flux_t0_true_info.csv E --kind csv --data true_info
 ```
 
-![Energia vera della traccia della particella in simple_flux][simple_flux-analyzer_true_energy]{:width="70%"}
+![simple_flux: energia vera associata alla traccia della particella][simple_flux-analyzer_true_energy]{:width="70%"}
 
 [simple_flux-analyzer_true_energy]: /home/assets/images/examples/simple_flux/analyzer_true_energy.png
+
+## Prove da fare
+
+- Allontana il piano dal bersaglio mantenendolo all'interno del volume mondo. Confronta il numero di
+  attraversamenti a parità di fascio.
+- Confronta i tipi di particelle registrati nelle due posizioni.

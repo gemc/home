@@ -11,7 +11,9 @@ human_reviewed: false
 
 <br/>
 
-Cet exemple utilise la numérisation %%flux%% pour enregistrer les informations vraies et numérisées dans la sortie.
+Quelles particules traversent un plan situé derrière une cible d'hydrogène liquide ?
+
+Utilisez un détecteur %%flux%% pour enregistrer les particules et comparer leurs trajectoires aux impacts numérisés.
 
 {% assign example = site.data.examples | where: "title", "Simple Flux" | first %}
 
@@ -22,7 +24,7 @@ Vous pouvez exécuter cet exemple dans votre navigateur : [![{{ example.title }}
 ## Démarrage rapide
 
 Copiez l'exemple dans votre répertoire courant.
-Pour créer la géométrie, exécuter 10 événements et produire des fichiers de sortie ROOT et CSV :
+Pour créer la géométrie, simuler 10 événements et produire des fichiers de sortie ROOT et CSV :
 
 ```shell
 gemc-example basic/simple_flux
@@ -37,10 +39,10 @@ gemc simple_flux.yaml -n=10
 
 La géométrie, présentée ci-dessous, est définie dans `simple_flux.py`.
 
-Le monde (une boîte nommée %%root%%) contient :
+Le volume monde (une boîte nommée %%root%%) contient :
 
 - %%target%%, une cible cylindrique d'hydrogène liquide (%%G4_lH2%%)
-- %%FluxPlane%%, une boîte constituée d'air (%%G4_AIR%%) à laquelle est affectée la numérisation %%flux%%
+- %%FluxPlane%%, une boîte remplie d'air (%%G4_AIR%%) à laquelle est associée la numérisation %%flux%%
 
 
 Visualiseur interactif :
@@ -59,7 +61,7 @@ Visualiseur interactif :
 
 ## Liste de physique
 
-`QBBC` est utilisée par défaut, sélectionnée dans le fichier YAML avec `phys_list: QBBC`.
+La liste de physique `QBBC` est sélectionnée par défaut dans le fichier YAML avec `phys_list: QBBC`.
 
 {% include notes/physics-list-note.md %}
 
@@ -87,20 +89,20 @@ Consultez également la [documentation du générateur interne]( /home/documenta
 
 ## Numérisation
 
-La sensibilité de %%FluxPlane%% est définie par la numérisation %%flux%% (l'une des routines intégrées à GEMC)
-dans `simple_flux.py`, avec l'identifiant %%flux_plane = 1%%.
+Dans `simple_flux.py`, la sensibilité de %%FluxPlane%% est définie à l'aide de la routine de numérisation
+%%flux%% (l'une des routines prédéfinies de GEMC), avec l'identifiant %%flux_plane = 1%%.
 
 ```python
 gvolume.digitization = "flux"
 gvolume.set_identifier("flux_plane", 1)
 ```
 
-Dans ce cas, l'%%identifier%% contient un seul nom : %%flux_plane%%.
+Dans ce cas, %%identifier%% contient un seul nom : %%flux_plane%%.
 
 Consultez la [documentation sur le flux]( /home/documentation/sensitivity/flux ) pour plus d'informations.
 
 
-En plus des variables numérisées, les informations vraies sont enregistrées dans le flux de sortie.
+Outre les variables numérisées, les données de vérité de la simulation sont enregistrées dans le flux de sortie.
 
 {% include notes/true_info-note.md %}
 
@@ -111,17 +113,17 @@ En plus des variables numérisées, les informations vraies sont enregistrées d
 
 ### Construction du détecteur
 
-Utilisez le script Python `simple_flux.py` pour construire le détecteur. La configuration est stockée par défaut
-dans un fichier SQLite nommé `gemc.db`. Les options en ligne de commande définissent le type de base de données, les variations et le numéro de run.
+Utilisez le script Python `simple_flux.py` pour construire le détecteur. Par défaut, la configuration est enregistrée
+dans un fichier SQLite nommé `gemc.db`. Les options de ligne de commande permettent de définir le type de base de données, les variantes et le numéro de run.
 
-Consultez également la [documentation sur la construction de la géométrie]( /home/documentation/geometry/geometry_building ) pour plus d'informations.
+Consultez également la page [Construction de la géométrie]( /home/documentation/geometry/geometry_building ) pour plus d'informations.
 
 
 <br/>
 
 ### Exécution de GEMC
 
-Le fichier `simple_flux.yaml` permet d'exécuter la simulation. Ajoutez `-gui` pour l'exécuter en mode interactif :
+Le fichier `simple_flux.yaml` permet de lancer la simulation. Ajoutez `-gui` pour passer en mode interactif :
 
 ```shell
 gemc simple_flux.yaml -gui
@@ -131,7 +133,7 @@ Modifiez `simple_flux.yaml` selon vos besoins, notamment pour ajouter des partic
 
 <br/>
 
-## Exécution des événements
+## Simulation des événements
 
 {% include figure.html
 src="/assets/images/examples/simple_flux/gemc_view.png"
@@ -142,7 +144,7 @@ caption="Simple flux simulation: proton tracks traversing the flux detector volu
 
 ## Sortie
 
-L'option %%gstreamer%% sélectionne les noms des fichiers de sortie et le format :
+L'option %%gstreamer%% permet de définir les noms et le format des fichiers de sortie :
 
 ```yaml
 gstreamer:
@@ -150,8 +152,8 @@ gstreamer:
     filename: simple_flux
 ```
 
-Comme %%flux%% est une numérisation par événement, GEMC produira un fichier de sortie par thread.
-Pour les fichiers ROOT, vous pouvez utiliser `hadd` pour fusionner les fichiers.
+Comme la numérisation %%flux%% s'effectue par événement, GEMC produit un fichier de sortie par thread.
+Vous pouvez utiliser `hadd` pour fusionner les fichiers ROOT.
 
 
 Consultez également la [documentation sur la sortie]( /home/documentation/output ) pour plus d'informations.
@@ -161,7 +163,7 @@ Consultez également la [documentation sur la sortie]( /home/documentation/outpu
 
 ## Tracé de graphiques avec l'analyseur GEMC
 
-Exécutez d'abord GEMC avec 10 000 événements. Le fichier YAML par défaut écrit les flux CSV de l'analyseur.
+Exécutez d'abord GEMC avec 10 000 événements. La configuration YAML par défaut génère les flux CSV destinés à l'analyseur.
 
 ```shell
 gemc simple_flux.yaml -n=10000
@@ -177,12 +179,18 @@ gemc-analyzer simple_flux_t0_digitized.csv totEdep --kind csv
 
 [simple_flux-analyzer_totEdep]: /home/assets/images/examples/simple_flux/analyzer_totEdep.png
 
-Tracez l'énergie vraie de la particule le long de sa trajectoire :
+Tracez l'énergie vraie de la particule associée à chaque trajectoire :
 
 ```shell
 gemc-analyzer simple_flux_t0_true_info.csv E --kind csv --data true_info
 ```
 
-![simple_flux : énergie vraie de la particule le long de sa trajectoire][simple_flux-analyzer_true_energy]{:width="70%"}
+![simple_flux : énergie vraie de la particule associée à chaque trajectoire][simple_flux-analyzer_true_energy]{:width="70%"}
 
 [simple_flux-analyzer_true_energy]: /home/assets/images/examples/simple_flux/analyzer_true_energy.png
+
+## Pistes à explorer
+
+- Éloignez le plan de la cible tout en le maintenant dans le volume monde. Comparez le nombre de traversées pour un même
+  faisceau.
+- Comparez les types de particules enregistrés aux deux positions.

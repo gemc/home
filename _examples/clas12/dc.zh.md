@@ -11,13 +11,15 @@ human_reviewed: false
 
 <br/>
 
-本示例展示来自 `clas12-systems` 的 CLAS12 漂移室几何。
+漂移室如何覆盖粒子离开靶后的运动路径？
+
+探索 `clas12-systems` 中的 CLAS12 漂移室几何结构。
 
 {% assign example = site.data.examples | where: "title", "DC" | first %}
 
 <br/>
 
-## 快速开始
+## 快速上手
 
 在 `clas12-systems` 仓库中，构建几何数据库并运行一次简短的模拟：
 
@@ -29,16 +31,16 @@ gemc dc.yaml -n=1
 
 <br/>
 
-## 几何
+## 几何结构
 
-下图所示的几何定义于 `geometry_src/dc/dc.py` 和 `geometry_src/dc/geometry.py` 中。
-DC 构建器读取本地 coatjava 几何工厂，将 CLAS12 漂移室的区域和
-超层转换为 GEMC 几何体，并将它们存储在 `gemc.db` 中。
+下图所示的几何结构定义在 `geometry_src/dc/dc.py` 和 `geometry_src/dc/geometry.py` 中。
+DC 构建器从本地 coatjava 几何工厂读取几何信息，将 CLAS12 漂移室的各区（region）和
+超层（superlayer）转换为 GEMC 几何体，并将其存储在 `gemc.db` 中。
 
-世界体积（一个名为 %%root%% 的长方体）包含：
+世界体（一个名为 %%root%% 的长方体）包含：
 
-- 六个扇区的区域母体积，命名为 %%region1_s1%% 至 %%region3_s6%%
-- 六个扇区的超层体积，命名为 %%sl1_s1%% 至 %%sl6_s6%%
+- 六个扇区中各区的母体积，名称从 %%region1_s1%% 到 %%region3_s6%%
+- 六个扇区中的超层几何体，名称从 %%sl1_s1%% 到 %%sl6_s6%%
 
 交互式查看器：
 
@@ -55,9 +57,9 @@ DC 构建器读取本地 coatjava 几何工厂，将 CLAS12 漂移室的区域�
 
 <br/>
 
-## 物理过程列表
+## 物理列表
 
-默认使用 `FTFP_BERT`，在 YAML 文件中通过 `phys_list: FTFP_BERT` 选择。
+默认使用 `FTFP_BERT`，在 YAML 文件中通过 `phys_list: FTFP_BERT` 指定。
 
 {% include notes/physics-list-note.md %}
 
@@ -78,14 +80,14 @@ gparticle:
     delta_phi: 180*deg
 ```
 
-更多信息另见[内部发生器文档]( /home/documentation/generator/internal )。
+更多信息请参阅[内部发生器文档]( /home/documentation/generator/internal )。
 
 <br/>
 
 ## 数字化
 
-超层的灵敏探测设置使用 CLAS12 专用的 %%dc%% 数字化插件。标识符记录扇区、
-超层、层和丝的编号：
+超层的灵敏探测器使用 CLAS12 专用的 %%dc%% 数字化插件。标识符记录扇区、
+超层、层和丝（wire）的编号：
 
 ```python
 gvolume.digitization = "dc"
@@ -98,26 +100,26 @@ gvolume.set_identifier("sector", sector, "superlayer", superlayer, "layer", 1, "
 
 ### 构建探测器
 
-使用 `geometry_src/dc/dc.py` 构建探测器。默认情况下，该配置存储在名为
+使用 `geometry_src/dc/dc.py` 构建探测器。默认情况下，探测器配置存储在名为
 `gemc.db` 的 SQLite 文件中。
 
-更多信息另见[构建几何]( /home/documentation/geometry/geometry_building )。
+更多信息请参阅[构建几何结构]( /home/documentation/geometry/geometry_building )。
 
 <br/>
 
 ### 运行 GEMC
 
-文件 `dc.yaml` 可用于运行该配置。添加 `-gui` 以交互方式运行：
+可使用 `dc.yaml` 文件运行此配置的模拟。添加 `-gui` 即可以交互模式运行：
 
 ```shell
 gemc dc.yaml -gui
 ```
 
-可根据需要修改 `dc.yaml`，特别是添加粒子、控制线程数量或更改输出。
+可根据需要修改 `dc.yaml`，例如添加粒子、控制线程数或更改输出。
 
 <br/>
 
-## 运行事例
+## 事例模拟
 
 {% include figure.html
 src="/assets/images/examples/dc/gemc_view.png"
@@ -138,43 +140,48 @@ gstreamer:
     filename: dc
 ```
 
-更多信息另见[输出文档]( /home/documentation/output )。
+更多信息请参阅[输出文档]( /home/documentation/output )。
 
 
-## 使用 GEMC 分析器绘图
+## 使用 GEMC Analyzer 绘图
 
-先运行 GEMC 模拟 2,000 个事例。默认 YAML 文件会写出分析器所需的 CSV 数据流。
+请先运行 GEMC 模拟 2,000 个事例。使用默认的 YAML 配置时，GEMC 会输出供分析器使用的 CSV 数据流。
 
 ```shell
 gemc dc.yaml -n=2000 -no_field=all -plugin_path=/opt/projects/gemc/clas12-systems/build
 ```
 
-绘制每次击中的总能量沉积：
+绘制每次击中（hit）的总能量沉积分布：
 
 ```shell
 gemc-analyzer dc_t0_true_info.csv totalEDeposited --kind csv --data true_info
 ```
 
-![dc 每次击中的总能量沉积][dc-analyzer_totEdep]{:width="70%"}
+![漂移室中每次击中的总能量沉积分布][dc-analyzer_totEdep]{:width="70%"}
 
 [dc-analyzer_totEdep]: /home/assets/images/examples/dc/analyzer_totEdep.png
 
-绘制击中位置的 y 与 x 关系图：
+绘制击中位置的 y 对 x 分布：
 
 ```shell
 gemc-analyzer dc_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins 80
 ```
 
-![dc 击中位置的 y 与 x 关系图][dc-analyzer_yvsx]{:width="70%"}
+![漂移室中击中位置的 y 对 x 分布][dc-analyzer_yvsx]{:width="70%"}
 
 [dc-analyzer_yvsx]: /home/assets/images/examples/dc/analyzer_yvsx.png
 
-绘制数字化后的 TDC 时间：
+绘制数字化后的 TDC 时间分布：
 
 ```shell
 gemc-analyzer dc_t0_digitized.csv TDC_TDC --kind csv
 ```
 
-![dc 数字化后的 TDC 时间][dc-analyzer_tdc]{:width="70%"}
+![漂移室数字化后的 TDC 时间分布][dc-analyzer_tdc]{:width="70%"}
 
 [dc-analyzer_tdc]: /home/assets/images/examples/dc/analyzer_tdc.png
+
+## 动手尝试
+
+- 沿同一个扇区从第一区观察到第三区，找出其中的六个超层。
+- 改变初始极角，比较径迹所穿过的区域有何不同。

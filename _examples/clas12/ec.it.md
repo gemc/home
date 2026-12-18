@@ -11,7 +11,9 @@ human_reviewed: false
 
 <br/>
 
-Questo esempio mostra la geometria del calorimetro elettromagnetico (EC) di CLAS12 tratta da `clas12-systems`.
+Come sono disposti gli assorbitori in piombo e le strisce di scintillatore in ciascun settore?
+
+Esplora la geometria del calorimetro elettromagnetico (EC) di CLAS12 disponibile in `clas12-systems`.
 
 {% assign example = site.data.examples | where: "title", "EC" | first %}
 
@@ -19,7 +21,7 @@ Questo esempio mostra la geometria del calorimetro elettromagnetico (EC) di CLAS
 
 ## Avvio rapido
 
-Dal repository `clas12-systems`, costruisci il database della geometria ed esegui una breve simulazione:
+Dal repository `clas12-systems`, crea il database della geometria ed esegui una breve simulazione:
 
 ```shell
 cd $GEMC_HOME/../clas12-systems/geometry_src/ec
@@ -32,19 +34,21 @@ gemc ec.yaml -n=1
 ## Geometria
 
 La geometria, mostrata di seguito, è definita in `geometry_src/ec/ec.py` e `geometry_src/ec/geometry.py`.
-Il generatore della geometria dell'EC legge la factory locale della geometria di coatjava, converte i settori
-del calorimetro di CLAS12, i coperchi, gli assorbitori in piombo e le strisce scintillanti in volumi GEMC
-e li memorizza in `gemc.db`.
+Il costruttore dell'EC legge la factory locale delle geometrie di coatjava, converte in volumi GEMC i settori del
+calorimetro di CLAS12, i coperchi, gli assorbitori in piombo e le strisce di scintillatore e li memorizza in
+`gemc.db`.
 
 Il volume mondo (una scatola denominata %%root%%) contiene:
 
-- sei volumi madre dei settori denominati da %%ec_s1%% a %%ec_s6%%
-- tre strati dei coperchi per settore (da %%eclid1%% a %%eclid3%%): due rivestimenti in acciaio inossidabile e un nucleo in Last-a-Foam
-- strati assorbitori in piombo denominati %%lead_<layer>_s<sector>_view_<view>_stack_<stack>%%
-- strisce scintillanti U, V e W denominate %%U_strip_...%%, %%V_strip_...%% e %%W_strip_...%%
+- sei volumi madre dei settori, denominati da %%ec_s1%% a %%ec_s6%%
+- tre strati del coperchio per settore (da %%eclid1%% a %%eclid3%%): due rivestimenti in acciaio inossidabile
+  e un'anima in Last-a-Foam
+- strati assorbenti in piombo denominati %%lead_<layer>_s<sector>_view_<view>_stack_<stack>%%
+- strisce di scintillatore U, V e W denominate %%U_strip_...%%, %%V_strip_...%% e %%W_strip_...%%
 
-L'EC ha una geometria di grandi dimensioni, quindi l'esempio imposta `pyvista-fast: true` in `_data/examples.yml`
-per usare la modalità di rendering veloce di PyVista durante l'esportazione della vista interattiva sottostante.
+Poiché la geometria dell'EC è di grandi dimensioni, l'esempio imposta `pyvista-fast: true` in
+`_data/examples.yml` per utilizzare la modalità di rendering rapido di PyVista durante l'esportazione della
+vista interattiva mostrata di seguito.
 
 Visualizzatore interattivo:
 
@@ -63,7 +67,7 @@ Visualizzatore interattivo:
 
 ## Lista di fisica
 
-Per impostazione predefinita viene usata `FTFP_BERT`, selezionata nel file YAML con `phys_list: FTFP_BERT`.
+Per impostazione predefinita viene utilizzata `FTFP_BERT`, selezionata nel file YAML con `phys_list: FTFP_BERT`.
 
 {% include notes/physics-list-note.md %}
 
@@ -85,15 +89,15 @@ gparticle:
     delta_phi: 180*deg
 ```
 
-Vedi anche la [Documentazione del generatore interno]( /home/documentation/generator/internal ) per maggiori
-informazioni.
+Consulta anche la [documentazione del generatore interno]( /home/documentation/generator/internal ) per
+maggiori informazioni.
 
 <br/>
 
-## Digitizzazione
+## Digitalizzazione
 
-Le strisce scintillanti usano il plugin di digitizzazione %%ec%% specifico di CLAS12. Gli identificatori
-registrano i numeri di settore, strato e striscia:
+Le strisce di scintillatore utilizzano il plugin di digitalizzazione %%ec%% specifico per CLAS12. Gli
+identificatori registrano i numeri di settore, strato e striscia:
 
 ```python
 gvolume.digitization = "ec"
@@ -109,14 +113,15 @@ gvolume.set_identifier("sector", sector, "layer", hipo_layer, "strip", strip)
 Usa `geometry_src/ec/ec.py` per costruire il rivelatore. Per impostazione predefinita, la configurazione viene
 memorizzata in un file SQLite denominato `gemc.db`.
 
-Vedi anche [Costruzione della geometria]( /home/documentation/geometry/geometry_building ) per maggiori informazioni.
+Consulta anche la sezione [Costruzione della geometria]( /home/documentation/geometry/geometry_building ) per
+maggiori informazioni.
 
 <br/>
 
 ### Esecuzione di GEMC
 
-Il file `ec.yaml` può essere usato per eseguire la simulazione con questa configurazione. Aggiungi `-gui` per
-l'esecuzione interattiva:
+Usa il file `ec.yaml` per eseguire la simulazione con questa configurazione. Aggiungi `-gui` per eseguirla
+in modalità interattiva:
 
 ```shell
 gemc ec.yaml -gui
@@ -127,7 +132,7 @@ o cambiare l'output.
 
 <br/>
 
-## Esecuzione degli eventi
+## Simulazione degli eventi
 
 {% include figure.html
 src="/assets/images/examples/ec/gemc_view.png"
@@ -138,7 +143,7 @@ caption="CLAS12 EC simulation: generated electrons showering in the electromagne
 
 ## Output
 
-L'opzione %%gstreamer%% seleziona i nomi dei file e i formati di output:
+L'opzione %%gstreamer%% consente di selezionare i nomi e i formati dei file di output:
 
 ```yaml
 gstreamer:
@@ -148,18 +153,19 @@ gstreamer:
     filename: ec
 ```
 
-Vedi anche la [Documentazione sull'output]( /home/documentation/output ) per maggiori informazioni.
+Consulta anche la [documentazione sull'output]( /home/documentation/output ) per maggiori informazioni.
 
 
-## Grafici con l'analizzatore GEMC
+## Grafici con l'analizzatore di GEMC
 
-Esegui prima GEMC con 2.000 eventi. Il file YAML predefinito scrive i flussi CSV dell'analizzatore.
+Esegui prima GEMC con 2.000 eventi. La configurazione YAML predefinita prevede la scrittura dei flussi di dati
+CSV per l'analizzatore.
 
 ```shell
 gemc ec.yaml -n=2000 -no_field=all -plugin_path=/opt/projects/gemc/clas12-systems/build
 ```
 
-Traccia l'energia totale depositata per hit:
+Traccia il grafico dell'energia totale depositata per hit:
 
 ```shell
 gemc-analyzer ec_t0_true_info.csv totalEDeposited --kind csv --data true_info
@@ -169,12 +175,17 @@ gemc-analyzer ec_t0_true_info.csv totalEDeposited --kind csv --data true_info
 
 [ec-analyzer_totEdep]: /home/assets/images/examples/ec/analyzer_totEdep.png
 
-Traccia le posizioni degli hit, y in funzione di x:
+Traccia il grafico delle posizioni degli hit con y in funzione di x:
 
 ```shell
 gemc-analyzer ec_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins 80
 ```
 
-![Posizioni degli hit nell'EC, y in funzione di x][ec-analyzer_yvsx]{:width="70%"}
+![Posizioni degli hit nell'EC con y in funzione di x][ec-analyzer_yvsx]{:width="70%"}
 
 [ec-analyzer_yvsx]: /home/assets/images/examples/ec/analyzer_yvsx.png
+
+## Cose da provare
+
+- Osserva un settore di taglio e individua gli strati alternati di assorbitore e scintillatore.
+- Confronta due settori adiacenti. Come si allineano le strisce lungo i bordi dei due settori?

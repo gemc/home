@@ -11,7 +11,9 @@ human_reviewed: false
 
 <br/>
 
-この例では、`clas12-systems` の CLAS12 電磁カロリメータ（EC）のジオメトリを示します。
+鉛吸収体とシンチレータストリップは、各セクターでどのように配置されているのでしょうか。
+
+`clas12-systems` の CLAS12 電磁カロリメータ（EC）のジオメトリを見てみましょう。
 
 {% assign example = site.data.examples | where: "title", "EC" | first %}
 
@@ -19,7 +21,7 @@ human_reviewed: false
 
 ## クイックスタート
 
-`clas12-systems` リポジトリ内で、ジオメトリデータベースを構築し、短いシミュレーションを実行します。
+`clas12-systems` リポジトリで、ジオメトリデータベースを構築し、短いシミュレーションを実行します。
 
 ```shell
 cd $GEMC_HOME/../clas12-systems/geometry_src/ec
@@ -32,18 +34,18 @@ gemc ec.yaml -n=1
 ## ジオメトリ
 
 以下に示すジオメトリは、`geometry_src/ec/ec.py` と `geometry_src/ec/geometry.py` で定義されています。
-EC ビルダーはローカルの coatjava ジオメトリファクトリを読み込み、CLAS12 カロリメータのセクター、リッド、
-鉛アブソーバー、シンチレータストリップを GEMC ボリュームに変換して `gemc.db` に格納します。
+EC ビルダーはローカルの coatjava ジオメトリファクトリを読み込み、CLAS12 カロリメータのセクター、蓋、
+鉛吸収体、シンチレータストリップを GEMC のボリュームに変換し、`gemc.db` に格納します。
 
-ワールド（%%root%% という名前のボックス）には、次のものが含まれます。
+ワールド（%%root%% という名前のボックス）には以下が含まれます。
 
-- %%ec_s1%% から %%ec_s6%% までの 6 つのセクターマザーボリューム
-- セクターごとに 3 つのリッド層（%%eclid1%% から %%eclid3%%）：2 枚のステンレス鋼のスキンと Last-a-Foam のコア
-- %%lead_<layer>_s<sector>_view_<view>_stack_<stack>%% という名前の鉛アブソーバー層
-- %%U_strip_...%%、%%V_strip_...%%、%%W_strip_...%% という名前の U、V、W の各シンチレータストリップ
+- %%ec_s1%% から %%ec_s6%% までの名前を持つ 6 つのセクターのマザーボリューム
+- 各セクターの蓋を構成する 3 層（%%eclid1%% から %%eclid3%%）：2 枚のステンレス鋼製の表面材と Last-a-Foam 製の芯材
+- %%lead_<layer>_s<sector>_view_<view>_stack_<stack>%% という名前の鉛吸収体層
+- %%U_strip_...%%、%%V_strip_...%%、%%W_strip_...%% という名前の U、V、W シンチレータストリップ
 
-EC は大規模なジオメトリであるため、この例では `_data/examples.yml` で `pyvista-fast: true` を設定し、
-以下のインタラクティブビューをエクスポートする際に高速な PyVista レンダリングパスを使用します。
+EC のジオメトリは大規模なため、この例では以下のインタラクティブビューをエクスポートする際に
+PyVista の高速レンダリング機能を使用するよう、`_data/examples.yml` で `pyvista-fast: true` を設定しています。
 
 インタラクティブビューア：
 
@@ -62,7 +64,7 @@ EC は大規模なジオメトリであるため、この例では `_data/exampl
 
 ## 物理リスト
 
-デフォルトでは `FTFP_BERT` が使用され、YAML ファイル内で `phys_list: FTFP_BERT` により選択されます。
+デフォルトでは `FTFP_BERT` が使用されます。YAML ファイルの `phys_list: FTFP_BERT` で指定されています。
 
 {% include notes/physics-list-note.md %}
 
@@ -70,7 +72,7 @@ EC は大規模なジオメトリであるため、この例では `_data/exampl
 
 ## ジェネレータ
 
-粒子の運動学的条件は YAML ファイルで定義されます。
+粒子の運動学的パラメータは YAML ファイルで定義されています。
 
 ```yaml
 gparticle:
@@ -84,14 +86,14 @@ gparticle:
     delta_phi: 180*deg
 ```
 
-詳細については、[内部ジェネレータのドキュメント]( /home/documentation/generator/internal ) も参照してください。
+詳細については [内部ジェネレータのドキュメント]( /home/documentation/generator/internal ) も参照してください。
 
 <br/>
 
 ## デジタイゼーション
 
-シンチレータストリップは、CLAS12 固有の %%ec%% デジタイゼーションプラグインを使用します。識別子には、
-セクター、層、ストリップの各番号が記録されます。
+シンチレータストリップには CLAS12 固有の %%ec%% デジタイゼーションプラグインを使用します。識別子にはセクター、
+レイヤー、ストリップの各番号が記録されます。
 
 ```python
 gvolume.digitization = "ec"
@@ -104,22 +106,22 @@ gvolume.set_identifier("sector", sector, "layer", hipo_layer, "strip", strip)
 
 ### 検出器の構築
 
-`geometry_src/ec/ec.py` を使って検出器を構築します。デフォルトでは、セットアップは `gemc.db` という名前の
-SQLite ファイルに格納されます。
+検出器の構築には `geometry_src/ec/ec.py` を使用します。デフォルトでは、検出器の構成は `gemc.db` という
+名前の SQLite ファイルに格納されます。
 
-詳細については、[ジオメトリの構築]( /home/documentation/geometry/geometry_building ) も参照してください。
+詳細については [ジオメトリの構築]( /home/documentation/geometry/geometry_building ) も参照してください。
 
 <br/>
 
 ### GEMC の実行
 
-`ec.yaml` ファイルを使ってセットアップを実行できます。インタラクティブに実行するには `-gui` を追加します。
+`ec.yaml` ファイルを使用して、この構成でシミュレーションを実行できます。対話モードで実行するには `-gui` を追加します。
 
 ```shell
 gemc ec.yaml -gui
 ```
 
-必要に応じて `ec.yaml` を変更します。特に、粒子の追加、スレッド数の制御、出力の変更などを行えます。
+粒子の追加、スレッド数の調整、出力の変更など、必要に応じて `ec.yaml` を編集してください。
 
 <br/>
 
@@ -134,7 +136,7 @@ caption="CLAS12 EC simulation: generated electrons showering in the electromagne
 
 ## 出力
 
-%%gstreamer%% オプションで、出力ファイル名とフォーマットを選択します。
+%%gstreamer%% オプションで出力ファイル名と形式を指定します。
 
 ```yaml
 gstreamer:
@@ -144,33 +146,38 @@ gstreamer:
     filename: ec
 ```
 
-詳細については、[出力のドキュメント]( /home/documentation/output ) も参照してください。
+詳細については [出力のドキュメント]( /home/documentation/output ) も参照してください。
 
 
 ## GEMC Analyzer によるプロット
 
-まず GEMC で 2,000 イベントを実行します。デフォルトの YAML ファイルではアナライザ用の CSV ストリームを出力します。
+まず、GEMC で 2,000 イベントをシミュレートします。デフォルトの YAML 設定では、GEMC Analyzer 用の CSV ストリームが出力されます。
 
 ```shell
 gemc ec.yaml -n=2000 -no_field=all -plugin_path=/opt/projects/gemc/clas12-systems/build
 ```
 
-ヒットごとの総エネルギー付与量をプロットします。
+ヒットごとに付与された総エネルギーをプロットします。
 
 ```shell
 gemc-analyzer ec_t0_true_info.csv totalEDeposited --kind csv --data true_info
 ```
 
-![ec のヒットごとの総エネルギー付与量][ec-analyzer_totEdep]{:width="70%"}
+![EC のヒットごとの総付与エネルギー][ec-analyzer_totEdep]{:width="70%"}
 
 [ec-analyzer_totEdep]: /home/assets/images/examples/ec/analyzer_totEdep.png
 
-ヒット位置の y 対 x をプロットします。
+ヒット位置を横軸に x、縦軸に y をとってプロットします。
 
 ```shell
 gemc-analyzer ec_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins 80
 ```
 
-![ec のヒット位置の y 対 x][ec-analyzer_yvsx]{:width="70%"}
+![EC のヒット位置（横軸 x、縦軸 y）][ec-analyzer_yvsx]{:width="70%"}
 
 [ec-analyzer_yvsx]: /home/assets/images/examples/ec/analyzer_yvsx.png
+
+## 試してみること
+
+- セクターを真横から見て、交互に並ぶ吸収体層とシンチレータ層を確認してみましょう。
+- 隣り合う 2 つのセクターを比較してみましょう。両セクターの境界でストリップはどのように並んでいるでしょうか。

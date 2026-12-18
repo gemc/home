@@ -12,53 +12,56 @@ human_reviewed: false
 ## 让 Geant4 模拟更易上手
 
 
-**GEMC** 让用户能够更轻松地使用 [Geant4](https://geant4.web.cern.ch) 工具包研究
-粒子和辐射与物质的相互作用。其框架旨在让用户以直观的方式处理复杂的实验装置。
+**GEMC** 让用户能够更轻松地使用 [Geant4](https://geant4.web.cern.ch) 工具包研究粒子和辐射与物质的相互作用。
+它让用户能够直观地设计从简单到复杂的各种实验装置，支持导入 CAD 模型，提供高级交互式图形界面、内置剂量计、
+粒子计数器、可自定义的数字化处理和磁场，并支持以 ASCII、CSV、JSON 和 ROOT 格式输出结果。
 
 用户用 Python 描述几何结构，指定要生成的粒子，
-并选择要记录以供分析的物理量。  
+并选择要记录哪些物理量以供分析。  
 随后，由编译后的 C++ 代码调用 Geant4 工具包执行模拟。
 
-[在浏览器中试用示例](#try-gemc-in-your-browser) ·
-[快速上手](/home/documentation/quickstart/) · [浏览示例](/home/examples/)
 
 
 <br/>
 
 ## 工作原理
 
-只需以下 10 行代码，即可测量边长为 5 厘米的立方体空气区域内的辐射剂量。
+GEMC 将 Geant4 的对象和方法抽象为符合直觉的物理量和参数。
+例如，只需下面这 10 行代码，就能构建一个边长为 5 cm、由人体脂肪组织构成的立方体，
+并测量其中的辐射剂量。
 
 ```python
-detector = GVolume("AirDosimeter")
+detector = GVolume("FatTissue22")
 detector.mother = "root"
-detector.description = "Dosimeter #22"
-detector.make_box(2.5, 2.5, 2.5, "cm")  # Half the length of each side
-detector.material = "G4_AIR"
-detector.color = "FAFAD2"
-detector.set_position(0, 0, 10, "mm")
+detector.description = "Body Fat Dosimeter 22"  # this could the 22nd item of an array of volumes
+detector.make_box(2.5, 2.5, 2.5, "cm")          # if not specified, units is mm
+detector.material = "G4_ADIPOSE_TISSUE_ICRP"    # Use the NIST material database
+detector.color = "FAFAD2"                       # RRGGBB colors. Optional 7th number for opacity
+detector.set_position(0, 0, 10)                 # move it to z=10 mm
 
-detector.digitization = "dosimeter"
-detector.set_identifier("dosimeter", 22)
+detector.digitization = "dosimeter"             # assign built-in dosimeter digitization to this volume
+detector.set_identifier("airdos", 22)           # in the output, the identifier will be 'airdos', this volume #22
 detector.publish(cfg)
 ```
 
 
-完成上述定义后，GEMC 会为你执行以下任务：
+有了这些定义，GEMC 就会在后台完成以下任务：
 
 
-| GEMC 执行的任务                    | 在 Geant4 中的实现方式                                                                                   |
-|-----------------------------------|--------------------------------------------------------------------------------------------------------|
-| 构建并放置立方体                    | `DetectorConstruction::Construct()` 创建材料、几何实体、逻辑体和物理体。                                    |
-| 定义灵敏探测器                      | `GSensitiveDetector` 继承自 `G4VSensitiveDetector`。                                                    |
-| 将灵敏探测器关联到立方体             | `ConstructSDandField()` 将灵敏探测器指定给相应的逻辑体。                                                  |
-| 记录能量沉积                        | `ProcessHits()` 更新派生自 `G4VHit` 的 `GHit` 对象。                                                    |
-| 计算剂量                           | `Event` 和 `Run` 用户动作汇总所有线程的贡献。                                                            |
-| 保存结果                           | 所选的输出插件写入探测器 ID、沉积能量和剂量。                                                             |
+| 算法                                 | 在 Geant4 中的实现方式                                                                                 |
+|--------------------------------------|--------------------------------------------------------------------------------------------------------|
+| 构建并放置立方体                     | `DetectorConstruction::Construct()` 创建材料、几何实体、逻辑体和物理体。                              |
+| 将剂量计定义为灵敏探测器             | 实例化继承自 `G4VSensitiveDetector` 的 `GSensitiveDetector`。                                         |
+| 将灵敏探测器关联到立方体             | `ConstructSDandField()` 将灵敏探测器分配给逻辑体。                                                    |
+| 定义击中记录的内容                   | 实例化继承自 `G4VHit` 的 `GHit`。                                                                     |
+| 记录能量沉积                         | `ProcessHits()` 创建并填充 `GHit` 对象。                                                              |
+| 计算剂量                             | `Event` 和 `Run` 的动作类汇总所有线程的贡献。                                                         |
+| 保存结果                             | 所选输出插件写出探测器 ID、沉积能量和剂量。                                                            |
 {: .zebra}
 
 
-[查看基础示例 B1](/home/examples/basic/b1) ·
+[在浏览器中试用示例](#try-gemc-in-your-browser) ·
+[快速上手](/home/documentation/quickstart/) · [浏览示例](/home/examples/)
 [查看剂量计输出](/home/documentation/sensitivity/dosimeter/)
 
 <br/>
@@ -67,20 +70,18 @@ detector.publish(cfg)
 ## 应用领域
 
 - **辐射与医学。** 示例：[测量器官吸收的辐射剂量](/home/examples/basic/cad)
-- **空间辐射与屏蔽。**
-- **粒子探测器。** 示例：[简单通量探测器](/home/examples/basic/simple_flux)
-- **光学。** 示例：[切伦科夫光](/home/examples/optical/cherenkov)
-- **磁场。** 示例：[简单二极磁铁](/home/examples/fields/dipole)
+- **航天与辐射屏蔽。**
+- **粒子探测器** 示例：[简单的通量探测器](/home/examples/basic/simple_flux)？
+- **光学。** 示例：[切伦科夫光](/home/examples/optical/cherenkov)？
+- **磁场。** 示例：[简单的二极磁铁](/home/examples/fields/dipole)
 - **教学。**
-
-另见[示例](/home/examples)
 
 <br/>
 
 ## 在浏览器中试用 GEMC
 
-**无需安装。** 点击任一徽章即可打开 Jupyter 笔记本。运行模拟，更改
-几何结构或束流，观察结果如何变化。
+**无需安装。** 点击徽章即可打开 Jupyter 笔记本。运行模拟，修改几何结构或束流，
+观察结果如何变化。
 
 {% assign visible_examples = site.data.examples | where: "display", true %}
 
@@ -104,7 +105,7 @@ detector.publish(cfg)
 
 ## 以三维视图探索模拟
 
-旋转模型即可从不同角度查看，点击模型标题即可打开相应的示例。
+旋转各个模型，从不同角度查看其结构。点击模型标题即可打开对应的示例。
 CLAS12 模型展示了实际运行的粒子物理实验中使用的各个探测器。
 
 {% assign gallery_examples = site.data.examples | where: "gallery", true %}
@@ -129,14 +130,14 @@ CLAS12 模型展示了实际运行的粒子物理实验中使用的各个探测�
 
 <br/><br/>
 
-## 编写代码、可视化几何结构、使用 Geant4 进行模拟、分析结果
+## 编写代码、可视化几何结构、用 Geant4 进行模拟、分析结果
 
-下面的短片展示了[简单通量探测器](/home/examples/basic/simple_flux)示例中使用的代码。
-运行代码时，`pyVista` 会即时显示几何结构。随后，GEMC 调用 Geant4 对该几何结构进行模拟，
-并收集和分析命中（hit）数据。
+下面的短片展示了[简单的通量探测器](/home/examples/basic/simple_flux)示例中使用的代码。
+运行代码时，`pyVista` 会即时显示几何结构。随后，GEMC 调用 Geant4 对该几何结构进行模拟。
+最后，收集并分析击中数据。
 
-另见[快速上手](/home/documentation/quickstart/)，了解如何设置甲烷气体靶并统计
-穿过靶后方探测器的粒子数。
+另请参阅[快速上手](/home/documentation/quickstart/)，了解如何设置甲烷气体靶，
+并统计穿过靶后方探测器的粒子数。
 
 {% include figure.html
 src="/assets/images/gemc_showcase.gif"
@@ -146,8 +147,8 @@ This example uses a liquid hydrogen target. Define the target and detector in Py
 Preview the geometry, run the simulation, and plot the energy deposited in the detector."
 %}
 
-以下代码摘自实验装置的配置脚本，展示了如何在靶的下游放置一个很薄的计分平面。
-每当粒子穿过该平面时，GEMC 就会记录一次 %%flux%% 命中。
+以下装置配置代码片段展示了如何在靶的下游放置一个很薄的计分平面。
+每当有粒子穿过该平面时，GEMC 就会记录一次 %%flux%% 击中。
 
 ```python
 # Place a thin scoring plane downstream of the target.
@@ -174,9 +175,9 @@ gvolume.publish(cfg)
 
 ## GEMC 工作流程
 
-只需描述一次实验装置，之后即可根据需要反复修改，无需重新编译任何代码。
+只需描述一次实验装置，之后便可随时修改，无需重新编译任何代码。
 GEMC 将几何结构和材料存储在独立于模拟引擎的 ASCII 或 SQLite 数据库中。
-你可以在不同的束流条件下复用同一个模型，也可以只修改一个组件，保持其余部分不变。
+你可以在同一个模型中使用不同的束流，也可以只修改一个组件，保持其余部分不变。
 
 {% include figure.html
 src="/assets/images/gemcArchitecture.svg"
@@ -197,12 +198,12 @@ GEMC 以 ASCII、CSV、JSON 或 ROOT 格式保存结果。使用 `gemc-analyzer`
 
 <br/><br/>
 
-## 几何变体与运行（Run）
+## 几何变体与运行编号
 
-可以使用字符串（%%variation%%）或整数（%%run%%）标记同一基础几何结构的不同版本。
+同一基础几何结构的不同版本可以用字符串（%%variation%%）或整数（%%run%%）来标记。
 这些标记可用于在不同配置下运行 GEMC，或记录几何结构随时间的演变。
-例如，在 CLAS12 中，我们使用 `rga_fall2018`、`rgm_summer2022` 等标记来选择实验配置，
-使用 %%run%% 来选择相应的标定常数。
+例如，在 CLAS12 中，我们使用 `rga_fall2018`、`rgm_summer2022` 等标记来选择实验配置。
+%%run%% 则用于选择相应的标定常数。
 
 {% include figure.html
 src="/assets/images/clas12v.gif"
@@ -240,7 +241,7 @@ caption="The target moves while the rest of the CLAS12 Central Detector stays in
 </div>
 
 <p class="news-links">
-  <a href="{{ "/news/" | relative_url }}">所有动态</a>
+  <a href="{{ "/news/" | relative_url }}">全部动态</a>
   ·
   <a href="{{ "/feed.xml" | relative_url }}">RSS 订阅</a>
 </p>
@@ -255,7 +256,7 @@ caption="The target moves while the rest of the CLAS12 Central Detector stays in
 > Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated
 > Equipment* **959**, 163422 (2020). <https://doi.org/10.1016/j.nima.2020.163422>
 
-BibTeX：
+BibTeX:
 
 ```bibtex
 @article{UNGARO2020163422,
@@ -273,7 +274,7 @@ BibTeX：
 }
 ```
 
-Bibitem：
+Bibitem:
 
 ```latex
 \bibitem{UNGARO2020163422}
@@ -288,8 +289,8 @@ M. Ungaro and the CLAS Collaboration,
 ## 源代码与许可证
 
 [GEMC 源代码](https://github.com/gemc/src) 采用
-[Apache 许可证 2.0 版](/home/license/) 授权。署名信息和第三方致谢见 [NOTICE](/home/license/#notice)。
-该软件还依赖于若干采用独立许可证的第三方组件，
+[Apache 许可证 2.0 版](/home/license/)授权。有关署名和第三方致谢，请参阅 [NOTICE](/home/license/#notice)。
+该软件还依赖另行授权的第三方组件，
 包括 Geant4、CLHEP、Qt、ROOT、SQLite 和 Assimp。
 
 <br/><br/>
@@ -298,16 +299,18 @@ M. Ungaro and the CLAS Collaboration,
 
 ## Maurizio Ungaro 的个人寄语
 
-在设计 CLAS12 探测器时，我有幸与一群杰出的物理学家共事。
-他们每个人都精通复杂精密仪器的设计、原型制作、制造、测试和安装。
-我还记得大家在会上用铅笔在纸上勾画构想的情景。后来，在最终建成的仪器上，我仍能辨认出当初的那些线条，不禁为之赞叹。
+在参与 CLAS12 升级设计工作期间，我有幸与一群杰出的物理学家共事。
+他们每个人都熟悉如何运用最新技术设计复杂的探测器、制作原型，
+以及建造、测试和安装这些探测器。
+我至今还记得，开会时大家用铅笔在纸上勾勒出自己的构想。等到探测器建成并安装完毕，
+我在实验大厅里依然能辨认出当初那些铅笔线条的轮廓，不禁由衷赞叹。
 
-我希望他们能直接参与 Geant4 模拟，因为他们对几何结构和探测器响应有着第一手的了解。
-我希望他们能够创建一个几何体，试着调整它的位置或换用另一种材料，
-而不必先学习 Geant4 或 C++。
+我希望这些科学家能直接参与 Geant4 模拟，因为他们对几何结构和探测器响应有着第一手的了解。
+我希望他们无需先学习 Geant4 或 C++，就能构建一个几何体，
+试着移动它的位置，或换一种材料。
 
-这就是我着手开发 GEMC 的原因。无论你从事哪个领域的工作，我都希望它能帮助你推进项目、解答疑问。
+这就是我开始开发 GEMC 的原因。无论你从事哪个领域的工作，我都希望它能帮助你推进项目、解答疑问。
 
 如果你在研究或教学中使用 GEMC，我很想听听你正在做些什么。
-如果有任何地方不够清楚，或者你觉得有个示例会更有帮助，请[写信给我](mailto:{{ site.email }})。
+如果有不清楚的地方，或者你觉得提供示例会有所帮助，请[写信给我](mailto:{{ site.email }})。
 你也可以[报告问题](https://github.com/gemc/src/issues)。

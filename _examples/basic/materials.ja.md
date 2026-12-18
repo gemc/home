@@ -11,19 +11,20 @@ human_reviewed: false
 
 <br/>
 
-この例では、GEMC でマテリアルを定義する 4 つの方法を示します。すなわち、Geant4 の組み込みマテリアルを
-使う方法、元素を原子数で組み合わせてマテリアルを構成する方法、既存のマテリアルを質量分率で組み合わせて
-構成する方法、そしてシンチレーションやチェレンコフ放射のための光学特性を追加する方法です。
+水や混合物、あるいは光を放出する物質をどのように記述すればよいでしょうか。
+
+Geant4 の既存のマテリアルを使用するか、原子数または質量分率を指定して独自のマテリアルを定義します。
+さらに光学特性を追加すると、シンチレーション光やチェレンコフ光をシミュレートできます。
 
 <br/>
 
 {% assign example = site.data.examples | where: "title", "Materials" | first %}
-この例はブラウザ上で実行できます: [![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
+この例はブラウザで実行できます：[![{{ example.title }}]({{ example.badge }})]({{ example.binder }}){:target="_blank" rel="noopener noreferrer"} 
 
 ## クイックスタート
 
-この例をカレントディレクトリにコピーします。
-ジオメトリを作成して 10 イベントを実行するには:
+この例を現在のディレクトリにコピーします。
+ジオメトリを作成して 10 イベントを実行するには、次のコマンドを使用します。
 
 ```shell
 gemc-example basic/material
@@ -38,20 +39,20 @@ gemc materials.yaml -n=10
 
 ジオメトリは `materials.py` で定義されています。
 
-ワールド（%%root%% という名前のボックス）には、z 軸に沿って配置された 5 本の同一のチューブが含まれています。
-すべてのチューブは同じ形状で、直径 10 cm、厚さ 1 cm です。z = 0 から始まり、互いに 3 cm の間隔を
-あけて配置されています。各チューブは色とマテリアルの定義方法だけが異なります:
+ワールド（%%root%% という名前のボックス）内には、同じ形状のチューブが 5 本、z 軸に沿って配置されています。
+各チューブは直径 10 cm、厚さ 1 cm で、z = 0 から 3 cm の間隔を空けて並んでいます。
+異なるのは色とマテリアルの定義だけです。
 
 | チューブ | ボリューム名 | マテリアル | 定義方法 |
 |------|-------------|----------|-------------------|
-| 1 | %%tube_carbon%% | %%G4_C%% | Geant4 組み込み（グラファイト） |
+| 1 | %%tube_carbon%% | %%G4_C%% | Geant4 組み込み（黒鉛） |
 | 2 | %%tube_water%% | %%custom_water%% | 分子組成（H2O） |
 | 3 | %%tube_mixture%% | %%air_water_mixture%% | 質量分率（空気 80%、水 20%） |
-| 4 | %%tube_scintillator%% | %%my_scintillator%% | シンチレーション特性を持つ NaI 類似材料 |
-| 5 | %%tube_optical%% | %%optical_glass%% | 屈折率を持つ SiO2 |
+| 4 | %%tube_scintillator%% | %%my_scintillator%% | シンチレーション特性を持つ NaI に類似した物質 |
+| 5 | %%tube_optical%% | %%optical_glass%% | 屈折率を設定した SiO2 |
 
 
-インタラクティブビューア:
+インタラクティブビューア：
 
 <iframe
   src="{{ site.baseurl }}/assets/vtkjs-viewer.html?fileURL={{ site.baseurl }}/assets/images/examples/materials/material.vtksz"
@@ -69,21 +70,21 @@ gemc materials.yaml -n=10
 
 ### チューブ 1 — Geant4 組み込みマテリアル
 
-最も単純なケースでは、
+最も簡単な方法は、
 [Geant4 マテリアルデータベース](https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/Appendix/materialNames.html)
-に記載された名前を `gvolume.material` に直接割り当てます:
+に登録されている名前を `gvolume.material` に直接割り当てることです。
 
 ```python
 tube1.material = "G4_C"
 ```
 
-`GMaterial` オブジェクトは不要です。GEMC は実行時に名前を解決します。
+`GMaterial` オブジェクトは不要です。GEMC が実行時に名前を解決します。
 
 <br/>
 
 ### チューブ 2 — 分子組成
 
-`GMaterial` と `addNAtoms` を使用して、化学式中の原子とその個数を指定します:
+`GMaterial` と `addNAtoms` を使って、化学式に含まれる原子の種類とそれぞれの個数を指定します。
 
 ```python
 water = GMaterial("custom_water")
@@ -100,8 +101,8 @@ water.publish(cfg)
 
 ### チューブ 3 — 質量分率
 
-`addMaterialWithFractionalMass` を使用して、既存のマテリアルを質量分率で混合します。
-分率の合計はちょうど 1 になる必要があります:
+`addMaterialWithFractionalMass` を使って、質量分率を指定して既存のマテリアルを混合します。
+質量分率の合計はちょうど 1 になるようにしてください。
 
 ```python
 mixture = GMaterial("air_water_mixture")
@@ -116,8 +117,8 @@ mixture.publish(cfg)
 
 ### チューブ 4 — シンチレーション特性
 
-`photonEnergy` とシンチレーション関連のフィールドを設定して、光学光子の放出を有効にします。
-エネルギー依存のすべての量は、`photonEnergy` と同じ数のエントリを持つ必要があります:
+`photonEnergy` とシンチレーション関連のフィールドを設定すると、光学光子の放出が有効になります。
+エネルギーに依存する各物理量のデータ点数は、`photonEnergy` のデータ点数と一致させる必要があります。
 
 ```python
 scintillator = GMaterial("my_scintillator")
@@ -139,11 +140,11 @@ scintillator.publish(cfg)
 
 <br/>
 
-### チューブ 5 — 屈折率（チェレンコフ）
+### チューブ 5 — 屈折率（チェレンコフ放射）
 
-`photonEnergy`、`indexOfRefraction`、および必要に応じて `absorptionLength` を設定して、マテリアル内での
-チェレンコフ放射を有効にします。これは
-[チェレンコフの例](/home/examples/optical/cherenkov)で用いられている手法と同じです:
+`photonEnergy` と `indexOfRefraction` を設定し、必要に応じて `absorptionLength` も設定すると、
+マテリアル中でのチェレンコフ放射が有効になります。これは
+[チェレンコフ放射の例](/home/examples/optical/cherenkov) と同じ手法です。
 
 ```python
 optical_glass = GMaterial("optical_glass")
@@ -160,8 +161,8 @@ optical_glass.publish(cfg)
 
 ## 物理リスト
 
-シンチレーションとチェレンコフ放射からの光学光子が追跡されるように、YAML ファイルで
-`FTFP_BERT + G4OpticalPhysics` が選択されています。
+シンチレーションおよびチェレンコフ放射によって発生する光学光子を追跡するため、
+YAML ファイルで `FTFP_BERT + G4OpticalPhysics` が選択されています。
 
 ```yaml
 phys_list: FTFP_BERT + G4OpticalPhysics
@@ -173,7 +174,7 @@ phys_list: FTFP_BERT + G4OpticalPhysics
 
 ## ジェネレータ
 
-粒子の運動学的条件は YAML ファイルで定義されています:
+粒子の運動学的条件は YAML ファイルで定義されています。
 
 ```yaml
 gparticle:
@@ -185,19 +186,19 @@ gparticle:
     multiplicity: 1
 ```
 
-詳細については [内部ジェネレータのドキュメント]( /home/documentation/generator/internal ) も参照してください。
+詳細については、[内部ジェネレータのドキュメント]( /home/documentation/generator/internal ) も参照してください。
 
 <br/>
 
 ## 使い方
 
-### 検出器のビルド
+### 検出器の構築
 
 ```shell
 ./materials.py
 ```
 
-詳細については [ジオメトリのビルド]( /home/documentation/geometry/geometry_building ) も参照してください。
+詳細については、[ジオメトリの構築]( /home/documentation/geometry/geometry_building ) も参照してください。
 
 <br/>
 
@@ -207,15 +208,15 @@ gparticle:
 gemc materials.yaml -n=10
 ```
 
-シーンの注釈や装飾は `annotations.yaml` に保存されています。メインの YAML を単独で実行するとすっきりした
-表示になり、両方の YAML ファイルを渡すとラベルとスケールの装飾を含めることができます:
+シーンの注釈や装飾は `annotations.yaml` に保存されています。シンプルな表示にするにはメインの YAML ファイルだけを指定し、
+ラベルやスケールバーも表示するには両方の YAML ファイルを指定します。
 
 ```shell
 gemc materials.yaml -n=10
 gemc materials.yaml annotations.yaml -n=10
 ```
 
-インタラクティブに実行するには `-gui` を追加します。
+対話モードで実行するには `-gui` を追加します。
 
 <br/>
 
@@ -230,7 +231,7 @@ caption="Materials simulation: particles traversing the material samples."
 
 ## 出力
 
-YAML ファイルでは 2 つの出力ストリームが設定されています:
+YAML ファイルでは 2 つの出力ストリームが設定されています。
 
 ```yaml
 gstreamer:
@@ -238,4 +239,10 @@ gstreamer:
     filename: material
 ```
 
-詳細については [出力のドキュメント]( /home/documentation/output ) も参照してください。
+詳細については、[出力のドキュメント]( /home/documentation/output ) も参照してください。
+
+## 試してみよう
+
+- 組み込みの水の定義と、水素と酸素を使って作成した水の定義を比較してみましょう。それぞれの密度を確認してください。
+- 混合物の各成分の質量分率を、合計が 1 になるように変更してみましょう。変更後はどの成分が
+  質量の大部分を占めていますか。

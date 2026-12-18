@@ -1,8 +1,8 @@
 - title: Démarrage rapide
   header: Crée un système avec un détecteur simple et une cible
-  category: basique
+  category: basic
   link: /home/examples/basic/quickstart
-  display: true
+  display: false
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/basic/quickstart.ipynb
   badge: https://img.shields.io/badge/-quickstart-579aca.svg?logo=data:image/png;base64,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
   codespaces: https://codespaces.new/gemc/binder-tutorials?devcontainer_path=.devcontainer%2Fquickstart%2Fdevcontainer.json&quickstart=1
@@ -11,8 +11,9 @@
   pyvista-fast: false
   gallery: false
 - title: geant4 basic/b1
-  header: Reproduit l'exemple basic B1 de Geant4
-  category: basique
+  task: Measure absorbed dose in a water phantom
+  header: Où les rayons gamma déposent-ils de l'énergie lorsqu'ils traversent l'eau ?
+  category: basic
   link: /home/examples/basic/b1
   display: false
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/basic/b1.ipynb
@@ -27,8 +28,9 @@
   pevents: 20
   to_plot: dose
 - title: geant4 basic/b2
-  header: Reproduit l'exemple basic B2 de Geant4
-  category: basique
+  task: Track particles through five chambers
+  header: Lesquelles des cinq chambres enregistrent des particules après qu'un faisceau de protons a frappé une cible de plomb ?
+  category: basic
   link: /home/examples/basic/b2
   display: true
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/basic/b2.ipynb
@@ -43,8 +45,9 @@
   pevents: 1000
   to_plot: totEdep, E, delta_theta
 - title: CAD
-  header: Importe des maillages STL d'organes avec la fabrique CAD et enregistre la dose par organe
-  category: basique
+  task: Compare radiation doses in three organs
+  header: Quelle quantité de rayonnement provenant d'une source située à l'intérieur d'un modèle du foie atteint le cœur et les poumons ?
+  category: basic
   link: /home/examples/basic/cad
   display: true
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/basic/cad.ipynb
@@ -57,10 +60,11 @@
   pevents: 200
   to_plot: totEdep
 - title: Manipulations du générateur
-  header: 11 configurations de vertex et d'angles vérifiées avec des graphiques Analyzer
-  category: basique
+  task: Vary the beam position and direction
+  header: Comment répartir des particules sur une cible ou faire varier leurs directions ?
+  category: basic
   link: /home/examples/basic/generator_manipulations
-  display: true
+  display: false
   gallery: true
   source_dir: ../src/examples/basic/generator_manipulations
   vtksz: /home/assets/images/examples/generator_manipulations/generator_manipulations.vtksz
@@ -86,8 +90,9 @@
   - uniform_phi.yaml
   - phi_wraparound.yaml
 - title: Solides booléens
-  header: Construit des solides par soustraction, union et intersection à partir de volumes composants réutilisables
-  category: basique
+  task: Build complex shapes from simple solids
+  header: Comment percer un trou dans une plaque ou former une lentille à partir de deux sphères ?
+  category: basic
   link: /home/examples/basic/boolean_solids
   display: true
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/basic/boolean_solids.ipynb
@@ -98,8 +103,9 @@
   vtksz: /home/assets/images/examples/boolean_solids/boolean_solids.vtksz
   snevents: 10
 - title: Matériaux
-  header: Illustre les matériaux intégrés de Geant4, les compositions personnalisées et les propriétés optiques
-  category: basique
+  task: Choose materials for a detector
+  header: Comment décrire l'eau, un mélange ou un matériau qui émet de la lumière ?
+  category: basic
   link: /home/examples/basic/materials
   display: true
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/basic/materials.ipynb
@@ -110,9 +116,10 @@
   pyvista-fast: false
   gallery: true
   vtksz: /home/assets/images/examples/materials/material.vtksz
-- title: Tonneau de scintillateurs
-  header: 48 lattes scintillantes trapézoïdales recouvrant un tonneau cylindrique à l'aide de distribute_on_circle
-  category: basique
+- title: Baril de scintillateurs
+  task: Design a cylindrical particle detector
+  header: Comment disposer des lattes de scintillateur autour d'un cylindre sans laisser de grands espaces ?
+  category: basic
   link: /home/examples/basic/scintillator_barrel
   display: true
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/basic/scintillator_barrel.ipynb
@@ -127,16 +134,18 @@
   pevents: 1000
   to_plot: totEdep, E
 - title: PyVista
-  header: 'Illustre l''API de visualisation de géométrie de PyVista : formes, styles, couleurs et rotations'
-  category: basique
+  task: Inspect your detector in 3D
+  header: Les composants de votre détecteur s'assemblent-ils comme prévu ?
+  category: basic
   link: /home/examples/basic/pyvista
   display: false
   vtz_zoom: 0.3
   pyvista-fast: false
   vtksz: /home/assets/images/examples/pyvista/pyvista.vtksz
 - title: Flux simple
-  header: Enregistre les informations sur les trajectoires à l'aide de la numérisation flux
-  category: basique
+  task: Count particles crossing a surface
+  header: Quelles particules traversent un plan situé derrière une cible d'hydrogène liquide ?
+  category: basic
   link: /home/examples/basic/simple_flux
   display: false
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/basic/simple_flux.ipynb
@@ -151,35 +160,40 @@
   pevents: 10000
   to_plot: totEdep, E
 - title: Champ constant
-  header: Champ longitudinal uniforme affiché avec des lignes de champ
-  category: champs
+  task: View a uniform magnetic field
+  header: À quoi ressemble un champ uniforme orienté selon l'axe du faisceau ?
+  category: fields
   link: /home/examples/fields/constant
   display: false
   skip_asset_generation: true
 - title: Champ dipolaire
-  header: Champ dipolaire idéal affiché avec des lignes de champ
-  category: champs
+  task: Inspect a dipole field
+  header: Dans quelle direction pointe le champ magnétique à l'intérieur d'un dipôle ?
+  category: fields
   link: /home/examples/fields/dipole
   display: false
   skip_asset_generation: true
-- title: Carte de champ ASCII de solénoïde
+- title: Carte du champ d'un solénoïde au format ASCII
   gallery_title: Solenoid Field
-  header: Carte de champ ASCII cylindrique chargée avec le plugin asciimap
-  category: champs
+  task: Explore a solenoid field map
+  header: Comment le champ magnétique varie-t-il le long d'un solénoïde ?
+  category: fields
   link: /home/examples/fields/solenoid
   display: false
   skip_asset_generation: true
-- title: Carte de champ ASCII de tore
+- title: Carte du champ d'un tore au format ASCII
   gallery_title: Torus Field
-  header: Carte de champ ASCII segmentée en phi chargée avec le plugin asciimap
-  category: champs
+  task: Explore a torus field map
+  header: Comment le champ varie-t-il à travers un tore ?
+  category: fields
   link: /home/examples/fields/torus
   display: false
   gallery: false
   skip_asset_generation: true
 - title: Cherenkov
-  header: Présente l'activation du rayonnement Cherenkov dans un détecteur GEMC
-  category: optique
+  task: Compare Cherenkov light in three materials
+  header: Comment l'indice de réfraction influe-t-il sur la quantité et la direction de la lumière Cherenkov ?
+  category: optical
   link: /home/examples/optical/cherenkov
   display: true
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/optical/cherenkov.ipynb
@@ -204,8 +218,9 @@
     label: high_index_radiator
     name: highIndexRadiator
 - title: Miroirs
-  header: Présente des miroirs optiques polis, rugueux et semi-transparents dans des conditions identiques
-  category: optique
+  task: Compare how different surfaces reflect light
+  header: Comment la répartition de la lumière réfléchie change-t-elle lorsque vous rendez la surface d'un miroir rugueuse ?
+  category: optical
   link: /home/examples/optical/mirrors
   display: true
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/optical/mirrors.ipynb
@@ -230,8 +245,9 @@
     label: back
     name: back transmitted panel
 - title: Miroir parabolique
-  header: Focalise les photons optiques avec une fine coque de miroir G4Paraboloid
-  category: optique
+  task: Focus light with a parabolic mirror
+  header: Où converge un faisceau de rayons lumineux parallèles après réflexion sur un miroir parabolique ?
+  category: optical
   link: /home/examples/optical/parabolic_mirror
   display: true
   binder: https://mybinder.org/v2/gh/gemc/binder-tutorials/main?urlpath=lab/tree/notebooks/optical/parabolic_mirror.ipynb
@@ -244,7 +260,8 @@
   pevents: 1
 - title: DC
   gallery_title: CLAS12/DC
-  header: Géométrie de la chambre à dérive de CLAS12 construite à partir du code source de géométrie de clas12-systems
+  task: Trace tracks through CLAS12 drift chambers
+  header: Comment les chambres à dérive couvrent-elles la trajectoire d'une particule quittant la cible ?
   category: clas12
   link: /home/examples/clas12/dc
   display: false
@@ -265,7 +282,8 @@
   - -plugin_path=/opt/projects/gemc/clas12-systems/build
 - title: EC
   gallery_title: CLAS12/EC
-  header: Géométrie du calorimètre électromagnétique de CLAS12 construite à partir du code source de géométrie de clas12-systems
+  task: Explore the CLAS12 electromagnetic calorimeter
+  header: Comment les absorbeurs en plomb et les bandes de scintillateur sont-ils disposés dans chaque secteur ?
   category: clas12
   link: /home/examples/clas12/ec
   display: false
@@ -286,7 +304,8 @@
   - -plugin_path=/opt/projects/gemc/clas12-systems/build
 - title: PCAL
   gallery_title: CLAS12/PCAL
-  header: Géométrie du calorimètre de prégerbe de CLAS12 construite à partir du code source de géométrie de clas12-systems
+  task: Inspect the CLAS12 preshower layers
+  header: Comment les trois orientations des bandes permettent-elles de localiser les dépôts d'énergie ?
   category: clas12
   link: /home/examples/clas12/pcal
   display: false
@@ -306,7 +325,8 @@
   - -plugin_path=/opt/projects/gemc/clas12-systems/build
 - title: FTOF
   gallery_title: CLAS12/FTOF
-  header: Géométrie du détecteur de temps de vol vers l'avant de CLAS12 construite à partir du code source de géométrie de clas12-systems
+  task: Explore the CLAS12 time-of-flight panels
+  header: Comment les lattes de scintillateur couvrent-elles la partie avant du détecteur ?
   category: clas12
   link: /home/examples/clas12/ftof
   display: false
@@ -327,7 +347,8 @@
   - -plugin_path=/opt/projects/gemc/clas12-systems/build
 - title: LTCC
   gallery_title: CLAS12/LTCC
-  header: Compteur Cherenkov à bas seuil de CLAS12 combinant l'optique native des miroirs avec des cônes Winston CAD
+  task: Explore the CLAS12 low-threshold optics
+  header: Comment les miroirs et les collecteurs de lumière s'assemblent-ils dans un même secteur ?
   category: clas12
   link: /home/examples/clas12/ltcc
   display: false
@@ -344,7 +365,8 @@
   - -plugin_path=/opt/projects/gemc/clas12-systems/build
 - title: HTCC
   gallery_title: CLAS12/HTCC
-  header: Compteur Cherenkov à haut seuil de CLAS12 combinant l'optique native des miroirs avec des cônes de ligne de faisceau CAD
+  task: Follow the CLAS12 high-threshold optics
+  header: Comment les miroirs courbes guident-ils la lumière vers les tubes photomultiplicateurs ?
   category: clas12
   link: /home/examples/clas12/htcc
   display: false
@@ -361,7 +383,8 @@
   - -plugin_path=/opt/projects/gemc/clas12-systems/build
 - title: FT
   gallery_title: CLAS12/FT
-  header: 'forward tagger de CLAS12 : calorimètre PbWO4, hodoscope à scintillateurs et trajectographe Micromegas'
+  task: Inspect the CLAS12 Forward Tagger
+  header: Quels détecteurs une particule se déplaçant dans une direction proche de celle du faisceau peut-elle rencontrer ?
   category: clas12
   link: /home/examples/clas12/ft
   display: false

@@ -6,15 +6,17 @@ lang: fr
 human_reviewed: false
 ---
 
-# Visualisation de géométrie avec PyVista
+# Visualisation de la géométrie avec PyVista
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
-GEMC s'appuie sur [PyVista](https://docs.pyvista.org/) pour visualiser la géométrie des détecteurs
-directement depuis Python. La géométrie peut être affichée de façon interactive, exportée dans un fichier
-`.vtksz` pour un affichage web, ou rendue sous forme de capture d'écran. Consultez la
-[documentation de l'API PyVista](/home/documentation/api/pyvista_api) pour la référence complète de l'API.
+Les composants de votre détecteur s'assemblent-ils comme vous l'aviez prévu ?
+
+GEMC utilise [PyVista](https://docs.pyvista.org/) pour visualiser la géométrie du détecteur directement
+depuis Python. Vous pouvez explorer la géométrie de manière interactive, l'exporter au format `.vtksz`
+pour l'afficher dans un navigateur ou en faire une capture d'écran. Consultez la
+[documentation de référence complète de l'API PyVista](/home/documentation/api/pyvista_api).
 
 <br/>
 
@@ -28,7 +30,7 @@ cd pyvista
 ./gemc_pyvista.py
 ```
 
-Pour prévisualiser la géométrie de façon interactive (ouvre une fenêtre PyVista) :
+Pour prévisualiser la géométrie de manière interactive (ouverture d'une fenêtre PyVista) :
 
 ```shell
 ./gemc_pyvista.py -pv
@@ -38,10 +40,10 @@ Pour prévisualiser la géométrie de façon interactive (ouvre une fenêtre PyV
 
 ## Géométrie
 
-L'exemple définit quatre volumes dans `pyvista_basic_shapes.py` : une boîte conteneur transparente,
-un cylindre plein, une sphère et une petite boîte pivotée à l'intérieur du conteneur.
+L'exemple définit quatre volumes dans `pyvista_basic_shapes.py` : une boîte transparente servant de conteneur,
+un cylindre plein, une sphère et une petite boîte ayant subi une rotation à l'intérieur du conteneur.
 
-Visionneuse interactive :
+Visualiseur interactif :
 
 <iframe
   src="{{ site.baseurl }}/assets/vtkjs-viewer.html?fileURL={{ site.baseurl }}/assets/images/examples/pyvista/pyvista.vtksz"
@@ -73,3 +75,8 @@ gemc pyvista.yaml -n=10
 ```
 
 Ajoutez `-gui` pour une exécution interactive.
+
+## À essayer
+
+- Faites pivoter l'aperçu et vérifiez la position de chaque forme sous deux angles.
+- Modifiez l'opacité d'un volume extérieur. Pouvez-vous voir les éléments à l'intérieur ?

@@ -167,8 +167,10 @@ from the regional `it-it.yaml` catalog. Missing languages or messages fall back 
 
 The startup/version banner uses the same language catalogs. Version, calling/installation paths, release
 date, reference, homepage, author, and plugin-path labels are translated; their values remain parameter data.
-`gemc -v -language=it` honors the override before or after `-v`. Version remains an early action without
-reading YAML files; normal startup uses the fully parsed command-line/YAML settings.
+`-v`, `--v`, `-version`, and `--version` print only the version tag; `-vi`, `--vi`, `-version-info`, or
+`--version-info` print the full localized banner. `gemc --version-info -language=it` honors the override
+before or after the flag. These remain early actions without reading YAML files; normal startup uses the
+fully parsed command-line/YAML settings.
 
 `GLogger` looks up the translated template before inserting parameters. Numeric formatting, dynamic values,
 verbosity filtering, headers, colors, counters, and fatal exit codes retain their behavior. The language is

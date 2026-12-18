@@ -6,12 +6,14 @@ lang: it
 human_reviewed: false
 ---
 
-# Esempio della camera a deriva di CLAS12
+# Esempio delle camere a deriva di CLAS12
 <hr style="height:4px;border:0;background:#4a90e2;">
 
 <br/>
 
-Questo esempio mostra la geometria della camera a deriva di CLAS12 proveniente da `clas12-systems`.
+In che modo le camere a deriva coprono la traiettoria di una particella che esce dal bersaglio?
+
+Esplora la geometria delle camere a deriva di CLAS12 definita in `clas12-systems`.
 
 {% assign example = site.data.examples | where: "title", "DC" | first %}
 
@@ -19,7 +21,7 @@ Questo esempio mostra la geometria della camera a deriva di CLAS12 proveniente d
 
 ## Avvio rapido
 
-Dal repository `clas12-systems`, genera il database della geometria ed esegui una breve simulazione:
+Dal repository `clas12-systems`, crea il database della geometria ed esegui una breve simulazione:
 
 ```shell
 cd $GEMC_HOME/../clas12-systems/geometry_src/dc
@@ -32,13 +34,13 @@ gemc dc.yaml -n=1
 ## Geometria
 
 La geometria, mostrata di seguito, è definita in `geometry_src/dc/dc.py` e `geometry_src/dc/geometry.py`.
-Il costruttore della DC legge la factory di geometria locale di coatjava, converte le regioni e i superlayer della
-camera a deriva di CLAS12 in volumi GEMC e li memorizza in `gemc.db`.
+Il costruttore della geometria delle DC legge i dati dalla factory geometrica locale di coatjava, converte
+le regioni e i superlayer delle camere a deriva di CLAS12 in volumi GEMC e li salva in `gemc.db`.
 
-Il mondo (una scatola denominata %%root%%) contiene:
+Il volume mondo (un parallelepipedo denominato %%root%%) contiene:
 
-- sei settori di volumi madre delle regioni, denominati da %%region1_s1%% a %%region3_s6%%
-- sei settori di volumi dei superlayer, denominati da %%sl1_s1%% a %%sl6_s6%%
+- i volumi madre delle regioni, suddivisi in sei settori e denominati da %%region1_s1%% a %%region3_s6%%
+- i volumi dei superlayer, suddivisi in sei settori e denominati da %%sl1_s1%% a %%sl6_s6%%
 
 Visualizzatore interattivo:
 
@@ -55,9 +57,9 @@ Visualizzatore interattivo:
 
 <br/>
 
-## Lista di fisica
+## Lista dei processi fisici
 
-Per impostazione predefinita viene utilizzata `FTFP_BERT`, selezionata nel file YAML con `phys_list: FTFP_BERT`.
+Per impostazione predefinita viene usata `FTFP_BERT`, selezionata nel file YAML con `phys_list: FTFP_BERT`.
 
 {% include notes/physics-list-note.md %}
 
@@ -78,14 +80,13 @@ gparticle:
     delta_phi: 180*deg
 ```
 
-Vedi anche la [Documentazione del generatore interno]( /home/documentation/generator/internal ) per maggiori
-informazioni.
+Per maggiori informazioni, consulta anche la [documentazione del generatore interno]( /home/documentation/generator/internal ).
 
 <br/>
 
-## Digitizzazione
+## Digitalizzazione
 
-I volumi sensibili dei superlayer utilizzano il plugin di digitizzazione %%dc%% specifico di CLAS12.
+I volumi sensibili dei superlayer utilizzano il plugin di digitalizzazione %%dc%% specifico per CLAS12.
 Gli identificatori registrano i numeri di settore, superlayer, strato e filo:
 
 ```python
@@ -100,28 +101,27 @@ gvolume.set_identifier("sector", sector, "superlayer", superlayer, "layer", 1, "
 ### Costruzione del rivelatore
 
 Usa `geometry_src/dc/dc.py` per costruire il rivelatore. Per impostazione predefinita, la configurazione viene
-memorizzata in un file SQLite denominato `gemc.db`.
+salvata in un file SQLite denominato `gemc.db`.
 
-Vedi anche la [Costruzione della geometria]( /home/documentation/geometry/geometry_building ) per maggiori
-informazioni.
+Per maggiori informazioni, consulta anche [Costruzione della geometria]( /home/documentation/geometry/geometry_building ).
 
 <br/>
 
 ### Esecuzione di GEMC
 
-Il file `dc.yaml` può essere utilizzato per eseguire la simulazione con questa configurazione.
-Aggiungi `-gui` per eseguirla in modo interattivo:
+Usa il file `dc.yaml` per eseguire la simulazione con questa configurazione. Aggiungi `-gui` per avviarla
+in modalità interattiva:
 
 ```shell
 gemc dc.yaml -gui
 ```
 
-Modifica `dc.yaml` secondo necessità, in particolare per aggiungere particelle, controllare il numero di thread
-o cambiare l'output.
+Modifica `dc.yaml` secondo necessità, in particolare per aggiungere particelle, impostare il numero di thread
+o modificare l'output.
 
 <br/>
 
-## Esecuzione degli eventi
+## Simulazione degli eventi
 
 {% include figure.html
 src="/assets/images/examples/dc/gemc_view.png"
@@ -132,7 +132,7 @@ caption="CLAS12 DC simulation: generated electrons crossing the drift chamber ge
 
 ## Output
 
-L'opzione %%gstreamer%% seleziona i nomi dei file e i formati di output:
+L'opzione %%gstreamer%% consente di selezionare i nomi e i formati dei file di output:
 
 ```yaml
 gstreamer:
@@ -142,43 +142,48 @@ gstreamer:
     filename: dc
 ```
 
-Vedi anche la [Documentazione dell'output]( /home/documentation/output ) per maggiori informazioni.
+Per maggiori informazioni, consulta anche la [documentazione sull'output]( /home/documentation/output ).
 
 
-## Creazione di grafici con l'analizzatore GEMC
+## Creazione di grafici con GEMC Analyzer
 
-Esegui prima GEMC con 2.000 eventi. Il file YAML predefinito scrive i flussi CSV dell'analizzatore.
+Esegui prima GEMC con 2.000 eventi. La configurazione YAML predefinita genera i flussi di dati CSV per GEMC Analyzer.
 
 ```shell
 gemc dc.yaml -n=2000 -no_field=all -plugin_path=/opt/projects/gemc/clas12-systems/build
 ```
 
-Traccia l'energia totale depositata per hit:
+Traccia il grafico dell'energia totale depositata per hit:
 
 ```shell
 gemc-analyzer dc_t0_true_info.csv totalEDeposited --kind csv --data true_info
 ```
 
-![Energia totale depositata per hit nella DC][dc-analyzer_totEdep]{:width="70%"}
+![Energia totale depositata per hit nelle DC][dc-analyzer_totEdep]{:width="70%"}
 
 [dc-analyzer_totEdep]: /home/assets/images/examples/dc/analyzer_totEdep.png
 
-Traccia le posizioni degli hit, y in funzione di x:
+Traccia il grafico delle posizioni degli hit riportando y in funzione di x:
 
 ```shell
 gemc-analyzer dc_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins 80
 ```
 
-![Posizioni degli hit nella DC, y in funzione di x][dc-analyzer_yvsx]{:width="70%"}
+![Posizioni degli hit nelle DC, y in funzione di x][dc-analyzer_yvsx]{:width="70%"}
 
 [dc-analyzer_yvsx]: /home/assets/images/examples/dc/analyzer_yvsx.png
 
-Traccia il tempo TDC digitizzato:
+Traccia il grafico del tempo digitalizzato dal TDC:
 
 ```shell
 gemc-analyzer dc_t0_digitized.csv TDC_TDC --kind csv
 ```
 
-![Tempo TDC digitizzato della DC][dc-analyzer_tdc]{:width="70%"}
+![Tempo digitalizzato dal TDC nelle DC][dc-analyzer_tdc]{:width="70%"}
 
 [dc-analyzer_tdc]: /home/assets/images/examples/dc/analyzer_tdc.png
+
+## Prove da fare
+
+- Segui un settore dalla prima regione alla terza e identifica i suoi sei superlayer.
+- Varia l'angolo polare iniziale e confronta le regioni attraversate dalle tracce ai diversi angoli.

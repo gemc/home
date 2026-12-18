@@ -11,7 +11,9 @@ human_reviewed: false
 
 <br/>
 
-この例では、`clas12-systems` に含まれる CLAS12 ドリフトチェンバーのジオメトリを紹介します。
+ターゲットから飛び出した粒子の飛跡を、ドリフトチェンバーはどのようにカバーしているのでしょうか。
+
+`clas12-systems` の CLAS12 ドリフトチェンバーのジオメトリを見てみましょう。
 
 {% assign example = site.data.examples | where: "title", "DC" | first %}
 
@@ -19,7 +21,7 @@ human_reviewed: false
 
 ## クイックスタート
 
-`clas12-systems` リポジトリからジオメトリデータベースを構築し、短いシミュレーションを実行します。
+`clas12-systems` リポジトリでジオメトリデータベースを構築し、短いシミュレーションを実行します。
 
 ```shell
 cd $GEMC_HOME/../clas12-systems/geometry_src/dc
@@ -32,13 +34,13 @@ gemc dc.yaml -n=1
 ## ジオメトリ
 
 以下に示すジオメトリは、`geometry_src/dc/dc.py` と `geometry_src/dc/geometry.py` で定義されています。
-DC ビルダーはローカルの coatjava ジオメトリファクトリを読み込み、CLAS12 ドリフトチェンバーの領域と
-スーパーレイヤーを GEMC ボリュームに変換して、`gemc.db` に格納します。
+DC ビルダーはローカルの coatjava ジオメトリファクトリを読み込み、CLAS12 ドリフトチェンバーのリージョンと
+スーパーレイヤーを GEMC のボリュームに変換して、`gemc.db` に格納します。
 
 ワールド（%%root%% という名前のボックス）には、以下が含まれます。
 
-- %%region1_s1%% から %%region3_s6%% までの名前を持つ、6 セクター分の領域マザーボリューム
-- %%sl1_s1%% から %%sl6_s6%% までの名前を持つ、6 セクター分のスーパーレイヤーボリューム
+- %%region1_s1%% から %%region3_s6%% までの名前が付いた 6 セクター分のリージョンの母ボリューム
+- %%sl1_s1%% から %%sl6_s6%% までの名前が付いた 6 セクター分のスーパーレイヤーのボリューム
 
 インタラクティブビューア：
 
@@ -57,7 +59,7 @@ DC ビルダーはローカルの coatjava ジオメトリファクトリを読�
 
 ## 物理リスト
 
-デフォルトでは `FTFP_BERT` が使用され、YAML ファイル内で `phys_list: FTFP_BERT` によって選択されます。
+デフォルトの物理リストは `FTFP_BERT` で、YAML ファイルで `phys_list: FTFP_BERT` と指定されています。
 
 {% include notes/physics-list-note.md %}
 
@@ -65,7 +67,7 @@ DC ビルダーはローカルの coatjava ジオメトリファクトリを読�
 
 ## ジェネレータ
 
-粒子の運動学的条件は YAML ファイル内で定義されます。
+粒子の運動学的パラメータは YAML ファイルで定義されています。
 
 ```yaml
 gparticle:
@@ -78,14 +80,14 @@ gparticle:
     delta_phi: 180*deg
 ```
 
-詳細については、[内部ジェネレータのドキュメント]( /home/documentation/generator/internal ) も参照してください。
+詳細については [内部ジェネレータのドキュメント]( /home/documentation/generator/internal ) も参照してください。
 
 <br/>
 
 ## デジタイゼーション
 
-スーパーレイヤーの感応設定には、CLAS12 固有の %%dc%% デジタイゼーションプラグインを使用します。識別子には、セクター、
-スーパーレイヤー、レイヤー、ワイヤーの番号が記録されます。
+スーパーレイヤーの感応領域には、CLAS12 固有の %%dc%% デジタイゼーションプラグインが使用されます。識別子には
+セクター、スーパーレイヤー、レイヤー、ワイヤの番号が記録されます。
 
 ```python
 gvolume.digitization = "dc"
@@ -96,24 +98,24 @@ gvolume.set_identifier("sector", sector, "superlayer", superlayer, "layer", 1, "
 
 ## 使い方
 
-### ディテクタの構築
+### 検出器の構築
 
-ディテクタを構築するには `geometry_src/dc/dc.py` を使用します。デフォルトでは、セットアップは
-`gemc.db` という名前の SQLite ファイルに格納されます。
+検出器の構築には `geometry_src/dc/dc.py` を使用します。デフォルトでは、検出器の構成は `gemc.db` という名前の
+SQLite ファイルに格納されます。
 
-詳細については、[ジオメトリの構築]( /home/documentation/geometry/geometry_building ) も参照してください。
+詳細については [ジオメトリの構築]( /home/documentation/geometry/geometry_building ) も参照してください。
 
 <br/>
 
 ### GEMC の実行
 
-セットアップの実行には `dc.yaml` ファイルを使用できます。インタラクティブに実行するには `-gui` を追加します。
+この構成でシミュレーションを実行するには `dc.yaml` ファイルを使用できます。対話モードで実行するには `-gui` を追加します。
 
 ```shell
 gemc dc.yaml -gui
 ```
 
-必要に応じて `dc.yaml` を変更します。特に、粒子の追加、スレッド数の制御、出力の変更などを行えます。
+粒子の追加、スレッド数の調整、出力の変更など、必要に応じて `dc.yaml` を編集してください。
 
 <br/>
 
@@ -128,7 +130,7 @@ caption="CLAS12 DC simulation: generated electrons crossing the drift chamber ge
 
 ## 出力
 
-%%gstreamer%% オプションで出力ファイル名とフォーマットを選択します。
+%%gstreamer%% オプションで出力ファイル名と形式を選択します。
 
 ```yaml
 gstreamer:
@@ -138,12 +140,12 @@ gstreamer:
     filename: dc
 ```
 
-詳細については、[出力のドキュメント]( /home/documentation/output ) も参照してください。
+詳細については [出力のドキュメント]( /home/documentation/output ) も参照してください。
 
 
 ## GEMC アナライザによるプロット
 
-まず 2,000 イベントで GEMC を実行します。デフォルトの YAML ファイルはアナライザ用の CSV ストリームを書き出します。
+まず GEMC で 2,000 イベントを実行します。デフォルトの YAML 設定では、アナライザ用の CSV ストリームが出力されます。
 
 ```shell
 gemc dc.yaml -n=2000 -no_field=all -plugin_path=/opt/projects/gemc/clas12-systems/build
@@ -155,17 +157,17 @@ gemc dc.yaml -n=2000 -no_field=all -plugin_path=/opt/projects/gemc/clas12-system
 gemc-analyzer dc_t0_true_info.csv totalEDeposited --kind csv --data true_info
 ```
 
-![dc のヒットごとの総エネルギー付与量][dc-analyzer_totEdep]{:width="70%"}
+![DC のヒットごとの総エネルギー付与量][dc-analyzer_totEdep]{:width="70%"}
 
 [dc-analyzer_totEdep]: /home/assets/images/examples/dc/analyzer_totEdep.png
 
-ヒット位置の y 対 x をプロットします。
+ヒット位置の x 座標を横軸、y 座標を縦軸にしてプロットします。
 
 ```shell
 gemc-analyzer dc_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins 80
 ```
 
-![dc のヒット位置の y 対 x][dc-analyzer_yvsx]{:width="70%"}
+![DC のヒット位置の分布（横軸 x、縦軸 y）][dc-analyzer_yvsx]{:width="70%"}
 
 [dc-analyzer_yvsx]: /home/assets/images/examples/dc/analyzer_yvsx.png
 
@@ -175,6 +177,11 @@ gemc-analyzer dc_t0_true_info.csv --kind csv --data true_info --plot yvsx --bins
 gemc-analyzer dc_t0_digitized.csv TDC_TDC --kind csv
 ```
 
-![dc のデジタイズされた TDC 時間][dc-analyzer_tdc]{:width="70%"}
+![DC のデジタイズされた TDC 時間][dc-analyzer_tdc]{:width="70%"}
 
 [dc-analyzer_tdc]: /home/assets/images/examples/dc/analyzer_tdc.png
+
+## 試してみること
+
+- 1 つのセクターを第 1 リージョンから第 3 リージョンまで追い、その 6 つのスーパーレイヤーを特定してみましょう。
+- 初期極角を変更し、飛跡がどのリージョンを通過するかを比較してみましょう。

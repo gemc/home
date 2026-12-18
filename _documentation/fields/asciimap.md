@@ -91,10 +91,16 @@ grid index is computed from its coordinates and validated against the declared g
 | `interpolation` | `linear` | `linear` or `none` (nearest neighbour) |
 | `dir` | *(next to the YAML)* | Directory holding the map (see resolution below) |
 | `vx`, `vy`, `vz` | `0` | Map displacement: subtracted from the query point before lookup |
-| `rx`, `ry`, `rz` | `0*deg` | Map rotation applied to the returned field vector |
+| `rx`, `ry`, `rz` | `0*deg` | Map rotation about the map origin (grid and field vectors together) |
 
 `integration_stepper` and `minimum_step` are the usual
 [common keys](/home/documentation/fields/#common-keys).
+
+**Upcoming with the next release.** With nonzero `rx`, `ry`, or `rz` the map is treated as a rigid body
+rotated about its origin: the query point is transformed into the map frame before the grid bounds check
+and interpolation, and the sampled field is then rotated back to lab axes. Earlier releases rotated only
+the returned field vector and left the lookup grid fixed. To keep that behavior, rotate the field
+components in the input data and set all three angles to zero.
 
 <br/>
 
